@@ -3,18 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/LastStyle.css" rel="stylesheet">
     <script src="js/jquery-1.12.1.min.js"></script>
     <script src="js/fontAwesome.js"></script>
-    <script src="js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&family=Kufam:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&family=Kufam:ital,wght@0,400..900;1,400..900&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet">
     <link rel="icon" href="icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" type="image/icon type">
     <title>موسوعة الفن التشكيلي</title>
-  </head>
+</head>
 <body id="body">
   <div class="page-loader">
       <img class="spinner" src="icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" alt="موسوعة الفن التشكيلي">
@@ -174,7 +173,7 @@
       <div class="modal-body">
         <ul>
           <li>
-            <p class="hLine">&#9666; الصوت - (تشغيل/إيقاف):</p>
+            <p class="hLine">◂ الصوت - (تشغيل/إيقاف):</p>
             <button class="btn btn-secondary" id="setPause" onclick="setPlayBK()" >
               <i class="fa-solid fa-play"></i>
             </button>
@@ -184,12 +183,13 @@
             <audio id="audioBk" loop><source src="ogg/Beethoven-MoonlightSonata.ogg" type="audio/ogg"></audio>
 
           </li>
-          <p class="hLine">&#9666; تسجيل الخروج:</p>
-            <li>
-              <button class="btn btn-secondary" id="logOffEnyclopedia" onclick="logOff()">
-                <a href="index.html"><i style="color: #353535;" class="fa-solid fa-power-off"></i></a>
-              </button>
-            </li>
+
+            <p class="hLine">◂ تسجيل الخروج:</p>
+              <li>
+                <a href="index.html" class="btn btn-secondary" id="logOffEnyclopedia" onclick="logOff()">
+                  <i style="color: #353535;" class="fa-solid fa-power-off"></i>
+                </a>
+              </li>
         </ul>
       </div>
       <div class="modal-footer">
@@ -739,7 +739,7 @@
       <!--واجهة تحميل الصفحة-->
       
       
-      <script src="js/LastJs.js"></script>
+    <script src="js/LastJs.js?v=2"></script>
 
 </body>
 </html>

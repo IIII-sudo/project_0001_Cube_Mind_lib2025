@@ -1,374 +1,466 @@
-      body{
-        font-family: "El Messiri", serif;
-        font-optical-sizing: auto;
-        font-style: normal;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        -ms-user-select: none;
-        user-select: none;
-      }
-      .exampleInputPassword1, .exampleInputEmail1{
-        direction: rtl;
-      }
-      .nav{
-        padding-top: 30px;
-      }
-      .navHeaderFontStyle{
-        font-family: "El Messiri", serif;
-        /*font-family: "Reem Kufi", serif;*/
-        font-optical-sizing:larger;
-        font-style:normal;
-      }
-      .navbarEdit{
-        background-color:#353535!important;
-        color:#fff;
-        }
-    
-        .ListManu p{
-          font-weight: 400;
-          font-size: large;
-        }
-        .ListManu , .ListManu a{
-          direction: rtl;
-          text-decoration: none;
-        }
-        .offcanavasEdit{
-            --bs-border-width: 45px;
-            
-        }
-        .bar a{
-            color:black;
-        }
-        .editNavbar{
-            direction: rtl;
-            box-shadow: 2px 13px 27px -11px rgba(0,0,0,0.50);
-            -webkit-box-shadow: 2px 13px 27px -11px rgba(0,0,0,0.50);
-            -moz-box-shadow: 2px 13px 27px -11px rgba(0,0,0,0.50);
-        }
-        .offcanvas{
-            --bs-offcanvas-border-color: var(--bs-border-color-translucent);
-            --bs-offcanvas-border-color: rgb(255 255 255 / 0%);
-        }
-        .offcanvas-header{
-        background-color:#353535!important;
-        color: #fff;
-        box-shadow: 2px 13px 27px -8px rgba(0,0,0,0.50);
--webkit-box-shadow: 2px 13px 27px -8px rgba(0,0,0,0.50);
--moz-box-shadow: 2px 13px 27px -8px rgba(0,0,0,0.50);
-        }
-        .btn-close{
-        background-color:#fff!important;
-        color: #fff!important;
-        border-radius:20%;
-        }
-        .editH6{       
-          border-bottom: 1px solid;
-          border-color: #777;
-          padding: 10px;
-          width: 100%;
-        }
-        .disabledCat{
-          color: rgba(0, 0, 0, 0.425);
-          border-bottom: 1px solid;
-          padding: 10px;
-          width: 100%;
-        }
-        .detailsMainList{
-          margin: 20px;
-          font-weight: 500;
-        }
-        .detailsMainList a{
-          color: black;
-          font-weight: 400;
-        }
-        .MainEditList{
-          list-style: none;
-        }
-        .ListStyle{
-          list-style: circle;
-        }
-        .ulMainManue{
-            margin: 5px;
-            padding: 15px;
-        }
-        .ulMainManue li{
-          margin: 5px;
-          padding: 2px;
-        }
-        .ulMainManue{
-          list-style: none;
-        }
-        .textPragraph{
-          visibility: visible;
-          direction: rtl;          
-          padding: 10px;
-          margin: 20px;
-          font-size: 19px;
-        }
-        .table{
-          direction: rtl !important;
+/* ==========================================
+   1. الإعدادات العامة والخطوط
+   ========================================== */
+:root {
+  --main-dark: #353535;
+  --main-light: #ffffff;
+  --border-muted: #777777;
+}
 
-        }
-        .tableEdit{
-          font-weight: 500!important;
-          caption-side: bottom!important;
-          border-collapse: collapse!important;
-          padding: 15px;
-      }
-        .headerCatygoryName{
-          direction: rtl;
-          padding: 10px;
-          margin: 1%;
-          margin-top: 30px;
-          font-weight: bold;
-          text-decoration: none!important;
-        }
-        .headerCatygoryName> p{
-          text-decoration: none!important;
-        }
-        .btn-secondary{
-          background-color: #353535;
-        }
-        .tableLink{
-          text-decoration:none!important;
-          color: #fff!important;
-        }
-        #myBtn {
-          padding-top: 6px;
-          display: none;
-          position: fixed;
-          bottom: 120px;
-          left: 5px;
-          z-index: 99;
-          border: none;
-          outline: none;
-          background-color: #35353500;
-          cursor: pointer;
-          border-radius: 10px;
-          font-size: 40px;
-          color: #353535;
-        }
-        
-      .topBtn{
-        margin-top: 5%;
-      }
-      .modal{
-        direction: rtl;
-        margin-top:100px;
-      }
-      .modal-header{
-        background-color: #353535;
-        color: #fff;
-      }
-      .modal-body> ul> li{
-        list-style: none;
-        margin: 20px;
-      }
-      #setPause{
-        display: block;
-        width: 100%;
-        font-size: large;
-        padding-top:10px ;
+body {
+  font-family: "El Messiri", serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
 
-      }
-      #setPlay{
-        display: none;
-        width: 100%;
-        font-size: large;
-        padding-top:10px ;
-      }
-      #logOffEnyclopedia{
-        display: block;
-        width: 100%;
-        font-size: large;
-        padding-top:10px ;
-      }
-      #setLight{
-        display: none;
-        width: 100%;
-        font-size: large;
-        padding-top:10px ;
-      }
-      .EditSave{
-        width: 100%;
-      }
-      footer,.EditMainFooter, .iconsFooter,.alert{ 
-      box-shadow: 1px -12px 27px -8px rgba(0,0,0,0.50);
-      -webkit-box-shadow: 1px -12px 27px -8px rgba(0,0,0,0.50);
-      -moz-box-shadow: 1px -12px 27px -8px rgba(0,0,0,0.50);
-      }
-      .iconsFooter> i, .iconsFooter> a{
-        color: #fff;
-        padding: 7px;
-        font-size: x-large;
-        text-decoration: none;
-      }
-      .iconsFooter{
-        border-bottom: #fff solid 1px;
-        border-top: #fff solid 1px;
-        margin: 5px;
-        padding-top: 5px;
-      }
-      .footerEdit, .footerHeaderFontStyle{
-        background-color:#353535!important;
-        color:#fff;          
-        font-size: 15px;
-        direction: rtl;
-        text-align: center;
-        padding: 5px;
+/* ==========================================
+   2. الشريط العلوي والقوائم الجانبية (Navbar & Offcanvas)
+   ========================================== */
+.nav {
+  padding-top: 30px;
+}
 
-      }
-      .hLine{
-        border-bottom: 2px solid #3535;
-      }
-      .alert{
-        border: solid 2px #3535;
-      }
-      .mainArFooter{
-        direction: rtl;
-        text-decoration: none;
-        list-style: none;
-        border-bottom: #fff solid 1px;
-        border-top: #fff solid 1px;
-        width: 100%;
-        margin-top: 5px;
-        padding: 15px;
-      }
-      .mainArFooter> a{
-        text-decoration: none;
-        color: #fff;
-      }
-      .pad {
-        padding: 15px;
-        direction: rtl;
+.navHeaderFontStyle {
+  font-family: "El Messiri", serif;
+  font-style: normal;
+  margin: 0;
+}
 
-    }
-    .modal-content2{
-      background-color: #353535;
-      color: #fff;
-      width: auto;
-      border-radius: 10px;
-      border: 1px solid #fff;
-      padding: 20px;
-      display: flex;
-      margin: 50px;
-      
-    }
-    .modal-content{
-      background-color: #353535;
-      color: #fff;
+.navbarEdit {
+  background-color: var(--main-dark) !important;
+  color: var(--main-light);
+}
+
+.editNavbar {
+  direction: rtl;
+  box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.5);
+}
+
+.ListManu p {
+  font-weight: 400;
+  font-size: large;
+}
+
+.ListManu,
+.ListManu a {
+  direction: rtl;
+  text-decoration: none;
+}
+
+.offcanavasEdit {
+  --bs-border-width: 45px;
+}
+
+.bar a {
+  color: inherit; /* يتكيف تلقائياً مع الوضع الليلي والنهاري */
+}
+
+.offcanvas {
+  --bs-offcanvas-border-color: transparent;
+}
+
+.offcanvas-header {
+  background-color: var(--main-dark) !important;
+  color: var(--main-light);
+  box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
+}
+
+.btn-close {
+  background-color: var(--main-light) !important;
+  border-radius: 20%;
+}
+
+/* ==========================================
+   3. القوائم والمحتوى الرئيسي والجداول
+   ========================================== */
+.editH6 {
+  border-bottom: 1px solid var(--border-muted);
+  padding: 10px;
+  width: 100%;
+}
+
+.disabledCat {
+  color: rgba(128, 128, 128, 0.5);
+  border-bottom: 1px solid var(--border-muted);
+  padding: 10px;
+  width: 100%;
+}
+
+.detailsMainList {
+  margin: 20px;
+  font-weight: 500;
+}
+
+.detailsMainList a {
+  color: inherit;
+  font-weight: 400;
+}
+
+.MainEditList,
+.ulMainManue {
+  list-style: none;
+}
+
+.ListStyle {
+  list-style: circle;
+}
+
+.ulMainManue {
+  margin: 5px;
+  padding: 15px;
+}
+
+.ulMainManue li {
+  margin: 5px;
+  padding: 2px;
+}
+
+.textPragraph {
+  visibility: visible;
+  direction: rtl;
+  padding: 10px;
+  margin: 20px;
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.table {
+  direction: rtl !important;
+}
+
+.tableEdit {
+  font-weight: 500 !important;
+  caption-side: bottom !important;
+  border-collapse: collapse !important;
+  padding: 15px;
+}
+
+.headerCatygoryName {
+  direction: rtl;
+  padding: 10px;
+  margin: 30px 1% 1% 1%;
+  font-weight: bold;
+  text-decoration: none !important;
+}
+
+.headerCatygoryName > p {
+  text-decoration: none !important;
+}
+
+.btn-secondary {
+  background-color: var(--main-dark);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background-color: #4a4a4a;
+}
+
+.tableLink {
+  text-decoration: none !important;
+  color: var(--main-light) !important;
+}
+
+.pad {
+  padding: 15px;
+  direction: rtl;
+}
+
+.headerAlertPragraph {
+  background-color: var(--main-dark);
+  color: var(--main-light);
+  padding: 10px 15px;
+  border-radius: 10px;
+}
+
+.content1 {
+  max-width: 650px;
+  margin: 0 auto;
+  top: 35%;
+  position: relative;
+}
+
+.content1 h1 {
+  line-height: 1.5;
+  color: var(--main-light);
+  font-weight: 300;
+  text-align: center;
+  font-size: 3rem;
+  text-shadow: 0 2px 5px black;
+}
+
+/* ==========================================
+   4. الأزرار العائمة والنوافذ المنبثقة (Modals)
+   ========================================== */
+#myBtn {
+  padding-top: 6px;
+  display: none;
+  position: fixed;
+  bottom: 120px;
+  left: 15px;
+  z-index: 99;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  cursor: pointer;
+  border-radius: 10px;
+  font-size: 40px;
+  color: var(--main-dark);
+}
+
+.topBtn {
+  margin-top: 5%;
+}
+
+.modal {
+  direction: rtl;
+  margin-top: 100px;
+}
+
+.modal-header {
+  background-color: var(--main-dark);
+  color: var(--main-light);
+}
+
+.modal-body > ul > li {
+  list-style: none;
+  margin: 20px;
+}
+
+.modal-content {
+  background-color: var(--main-dark);
+  color: var(--main-light);
+}
+
+.modal-content > .modal-body > ul > li > .btn-secondary,
+.modal-footer > .btn-secondary {
+  background-color: var(--main-light) !important;
+  color: var(--main-dark) !important;
+}
+
+.modal-content2 {
+  background-color: var(--main-dark);
+  color: var(--main-light);
+  width: auto;
+  border-radius: 10px;
+  border: 1px solid var(--main-light);
+  padding: 20px;
+  display: flex;
+  margin: 50px;
+}
+
+.modal2 {
+  margin-top: 350px;
+}
+
+.modal-backdrop {
+  background-color: var(--main-light);
+}
+
+#setPause,
+#logOffEnyclopedia {
+  display: block;
+  width: 100%;
+  font-size: large;
+  padding-top: 10px;
+}
+
+#setPlay,
+#setLight {
+  display: none;
+  width: 100%;
+  font-size: large;
+  padding-top: 10px;
+}
+
+.EditSave {
+  width: 100%;
+}
+
+.spinner-grow {
+  padding: 20px;
+  margin: 20px;
+}
+
+.downloadTextUser {
+  padding: 5px;
+  text-align: center;
+  margin: 2px;
+}
+
+.joinWhatsupGroup {
+  background-color: var(--main-dark) !important;
+  color: var(--main-light) !important;
+  text-align: center !important;
+  direction: rtl !important;
+  text-decoration: none;
+}
+
+/* ==========================================
+   5. واجهة تسجيل الدخول والحقول
+   ========================================== */
+.loginBody {
+  background-color: var(--main-dark);
+}
+
+.loginForm {
+  direction: rtl;
+  background-color: var(--main-dark);
+  color: var(--main-light);
+  padding: 40px 50px;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+/* ضبط المسافات على الهواتف الصغيرة */
+@media (max-width: 576px) {
+  .loginForm {
+    padding: 25px 20px;
   }
-  .modal-content>.modal-body>ul>li>.btn-secondary,.modal-footer>.btn-secondary{
-    background-color: #fff!important;
-    color: #353535!important;
+}
+
+.hLine {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 8px;
+}
+
+.alert {
+  border: solid 1px rgba(255, 255, 255, 0.3);
+}
+
+.form-control {
+  direction: auto; /* يضبط الاتجاه تلقائياً حسب لغة الكتابة (عربي أو إنجليزي) */
+}
+
+.exampleInputPassword1,
+.exampleInputEmail1 {
+  direction: rtl;
+}
+
+.loginBtn {
+  width: 100%;
+  padding: 10px;
+  font-size: large;
+}
+
+.loginLink {
+  text-decoration: none !important;
+  color: var(--main-light);
+  font-size: large;
+}
+
+.linkLoginStyle {
+  color: var(--main-light);
+  padding: 10px;
+  display: block;
+}
+
+#CtlLog2 {
+  display: none;
+}
+
+/* ==========================================
+   6. التذييل وأيقونات التواصل (Footer)
+   ========================================== */
+footer,
+.EditMainFooter,
+.iconsFooter,
+.alert {
+  box-shadow: 0 -10px 25px -8px rgba(0, 0, 0, 0.5);
+}
+
+.footerEdit,
+.footerHeaderFontStyle {
+  background-color: var(--main-dark) !important;
+  color: var(--main-light);
+  font-size: 15px;
+  direction: rtl;
+  text-align: center;
+  padding: 5px;
+}
+
+.iconsFooter {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin: 5px;
+  padding: 5px 0;
+}
+
+.iconsFooter > i,
+.iconsFooter > a {
+  color: var(--main-light);
+  padding: 7px 10px;
+  font-size: x-large;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.iconsFooter > a:hover {
+  opacity: 0.75;
+}
+
+.mainArFooter {
+  direction: rtl;
+  text-decoration: none;
+  list-style: none;
+  border-bottom: 1px solid var(--main-light);
+  border-top: 1px solid var(--main-light);
+  width: 100%;
+  margin-top: 5px;
+  padding: 15px;
+}
+
+.mainArFooter > a {
+  text-decoration: none;
+  color: var(--main-light);
+}
+
+.linkSocialMedia {
+  text-align: center;
+}
+
+.linkSocialMedia > i,
+.linkSocialMedia > a {
+  color: var(--main-dark);
+  padding: 7px;
+  font-size: x-large;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* ==========================================
+   7. شاشة تحميل الصفحة (Preloader)
+   ========================================== */
+.page-loader {
+  overflow-y: hidden;
+  display: grid;
+  place-items: center; /* يوسط الشعار في منتصف الشاشة بدقة على كافة الأجهزة */
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: var(--main-dark);
+  margin: 0;
+  z-index: 10000;
+}
+
+.spinner {
+  width: 180px;
+  height: 180px;
+  animation: fade 2s infinite ease-in-out;
+}
+
+@keyframes fade {
+  0%, 100% {
+    opacity: 0;
   }
-    .spinner-grow{
-      padding: 20px;
-      margin: 20px;
-    }
-    .downloadTextUser{
-      padding: 5px;
-      text-align: center;
-      margin: 2px;
-    }
-    .modal2{
-      margin-top: 350px;
-    }
-    .joinWhatsupGroup{
-      background-color: #353535!important;
-      color: #fff!important;
-      text-align: center!important;
-      direction: rtl!important ;
-      text-decoration: none;
-    }
-    .headerAlertPragraph{
-      background-color:#353535;
-      color: #fff;
-      padding:10px 10px 10px 0px;
-      border-radius: 10px;
-    }
-
-    
-
-    .content1 {
-      max-width: 650px;
-      margin: 0 auto;
-      top: 35%;
-      position: relative;
-      h1 {
-        line-height: 1.5;
-        color: white;
-        font-weight: 300;
-        text-align: center;
-        font-size: 3rem;
-        text-shadow: 0 2px 5px black;
-      }
-    }
-    
-    .form-control{
-      direction: ltr;
-    }
-    /* PRELOADER CSS */
-    .page-loader{
-      overflow-y: hidden;
-      display: grid;
-      width: 100%;
-      height: 100vh;
-      position: fixed;
-      background: #353535;
-      margin: 0;
-      z-index: 10000;
-    }
-    
-    /* SPINNER ANIMATION */
-    .spinner {
-      position: relative;
-      top: 35%;
-      width: 200px;
-      height: 200px;
-      margin: 0 auto;
-      animation: fade  2.0s infinite ease-in-out;
-    }
-    @keyframes fade {
-      0%,100% { opacity: 0 }
-      50% { opacity: 1 }
-    }
-    .loginForm{
-      direction: rtl;
-      background-color: #353535;
-      color: #fff;
-      padding: 50px;
-    }
-    .loginBody{
-      background-color: #353535;
-    }
-    .loginBtn{
-      width: 100%;
-    } 
-    .loginLink{
-      text-decoration: none!important;
-      color: #fff;
-      font-size: large;
-    }
-    .linkSocialMedia> i,.linkSocialMedia> a{
-      color: #353535;
-      padding: 7px;
-      font-size: x-large;
-      text-decoration: none;
-      text-align: center;
-    }
-    .linkSocialMedia{
-      text-align: center;
-    }
-    .linkLoginStyle{
-      color: #fff;
-      padding: 20px;
-    }
-    .modal-backdrop{
-      background-color: #fff;
-    }
-    #CtlLog2{
-      display: none;
-    }
-
-    
+  50% {
+    opacity: 1;
+  }
+}

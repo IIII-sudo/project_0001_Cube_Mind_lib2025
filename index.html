@@ -1,127 +1,134 @@
 <!DOCTYPE html>
-<html lang="Ar">
+<html lang="ar" dir="rtl">
 <head>
-  <!-- test edit -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/LastStyle.css" rel="stylesheet">
     <script src="js/jquery-1.12.1.min.js"></script>
     <script src="js/fontAwesome.js"></script>
-    <script src="js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&family=Kufam:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&family=Kufam:ital,wght@0,400..900;1,400..900&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet">
     <link rel="icon" href="icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" type="image/icon type">
     <title>موسوعة الفن التشكيلي</title>
 </head>
-<div class="page-loader">
-    <img class="spinner" src="icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" alt="موسوعة الفن التشكيلي">
-</div>
 <body id="body" class="loginBody">
+
+    <!-- شاشة تحميل الصفحة -->
+    <div class="page-loader">
+        <img class="spinner" src="icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" alt="موسوعة الفن التشكيلي">
+    </div>
+
+    <!-- الشريط العلوي -->
     <nav class="navbar navbarEdit fixed-top bg-body-tertiary editNavbar" id="setNightMood">
         <div class="container-fluid">
-          <a class="navbar-brand">
-            <h4 class="navbarEdit navHeaderFontStyle">
-              موسوعة الفن التشكيلي
-            </h4>
-          </a>
+            <a class="navbar-brand" href="#">
+                <h4 class="navbarEdit navHeaderFontStyle">
+                    موسوعة الفن التشكيلي
+                </h4>
+            </a>
         </div>
-      </nav>
-      <br><br>
-<div id="CtlLog">
-      <div class="loginForm">
-        <div class="mb-3">
-            <h5 class="hLine">&#9666; تسجيل الدخول:</h5><br>
-          <label for="exampleInputEmail1" class="form-label">اسم المستخدم</label>
-          <input  name="text" id="usr" value=""  class="form-control" aria-describedby="emailHelp" required>
-        </div>
-        <div class="mb-3">
-          <label for="exampleInputPassword1" class="form-label">كلمة المرور</label>
-          <input type="password" value="" name="pwd" id="pwd" class="form-control" required>
-        </div>
-        <button type="submit" class="btn btn-secondary loginBtn" onclick="getLogin()">
-          <a class="loginLink">تسجيل الدخول</a>
-        </button>
-       <div id="errorMSG"></div>
-       <br>
-       <button type="submit" class="btn btn-secondary loginBtn">
-        <a style="text-decoration: none;" class="linkLoginStyle" href="creatAccountNewMember.html">إنشاء حساب</a>
-      </button>
-      
-       <br><br>
-            <div class="loginPragraph">
-              <h5 class="hLine">&#9666; لا تملك حساب!</h5>
-              <p>بإستطاعة الجميع زيارة و تصفح محتويات الموسوعة بصفة زائر وذلك ضمن صلاحيات محدودة.</p>
-        </div>
-        <button type="submit" class="btn btn-secondary loginBtn" onclick="gestUser()">
-            <a class="loginLink">المتابعة كزائر</a>
-        </button>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="mt-5 pt-4 mb-5 pb-5">
+        
+        <!-- نموذج تسجيل الدخول -->
+        <div id="CtlLog">
+            <div class="loginForm">
+                <div class="mb-3">
+                    <h5 class="hLine mb-3">◂ تسجيل الدخول:</h5>
+                    <label for="usr" class="form-label">اسم المستخدم</label>
+                    <input type="text" name="text" id="usr" value="" class="form-control" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="pwd" class="form-label">كلمة المرور</label>
+                    <input type="password" value="" name="pwd" id="pwd" class="form-control" required>
+                </div>
+                
+                <button type="button" class="btn btn-secondary loginBtn loginLink" onclick="getLogin()">
+                    تسجيل الدخول
+                </button>
+                
+                <div id="errorMSG" class="mt-2"></div>
+                
+                <a href="creatAccountNewMember.html" class="btn btn-secondary loginBtn linkLoginStyle mt-3 text-decoration-none">
+                    إنشاء حساب
+                </a>
+                
+                <div class="loginPragraph mt-4">
+                    <h5 class="hLine">◂ ألا تملك حسابًا؟</h5>
+                    <p>باستطاعة الجميع زيارة محتويات الموسوعة وتصفحها بصفة زائر، وذلك ضمن صلاحيات محدودة.</p>
+                </div>
+                
+                <button type="button" class="btn btn-secondary loginBtn loginLink" onclick="gestUser()">
+                    المتابعة كزائر
+                </button>
             </div>
-</div>      
-
-<!--Another-->
-<div id="CtlLog2">
-  <div class="loginForm">
-  <h5 class="hLine">&#9666; تم حظر تسجيل الدخول:</h5><br>
-  <div class="alert alert-danger" role="alert">
-    عدة محاولات تسجيل دخول خاطئة تؤدي لحظر تسجيل الدخول، حاول من جديد لاحقاً.
-  </div>
-   <br><br>
-        <div class="loginPragraph">
-          <h5 class="hLine">&#9666; متابعة بصفة زائر:</h5>
-          <p>بإستطاعة الجميع زيارة و تصفح محتويات الموسوعة بصفة زائر وذلك ضمن صلاحيات محدودة.</p>
-    </div>
-    <button type="submit" class="btn btn-secondary loginBtn" onclick="gestUser()">
-        <a class="loginLink">المتابعة كزائر</a>
-    </button>
         </div>
-</div>      
 
+        <!-- واجهة حظر تسجيل الدخول -->
+        <div id="CtlLog2">
+            <div class="loginForm">
+                <h5 class="hLine mb-3">◂ تم حظر تسجيل الدخول:</h5>
+                <div class="alert alert-danger" role="alert">
+                    تؤدي محاولات تسجيل الدخول الخاطئة المتكررة إلى حظر تسجيل الدخول، يُرجى المحاولة من جديد لاحقًا.
+                </div>
+                
+                <div class="loginPragraph mt-4">
+                    <h5 class="hLine">◂ المتابعة بصفة زائر:</h5>
+                    <p>باستطاعة الجميع زيارة محتويات الموسوعة وتصفحها بصفة زائر، وذلك ضمن صلاحيات محدودة.</p>
+                </div>
+                
+                <button type="button" class="btn btn-secondary loginBtn loginLink" onclick="gestUser()">
+                    المتابعة كزائر
+                </button>
+            </div>
+        </div>
 
+    </main>
 
-<br><br><br><br><br>
-<br><br><br><br><br>
+    <!-- التذييل -->
       <footer class="footerEdit fixed-bottom bg-body-tertiary">
         <div class="footerEdit">
            <span id="year" onload="getFullYear()"></span>  © جميع الحقوق محفوظة | موسوعة الفن التشكيلي
         </div>
         <div class="container-fluid">          
 
-           <div class="iconsFooter">
-             <!-- Facebook -->
-              <a href="https://www.facebook.com/share/1BWjsyTcZH/">
-                <i class="fab fa-facebook-f"></i>
-              </a>
+          <div class="iconsFooter">
+            <!-- Facebook -->
+             <a href="https://www.facebook.com/share/1BWjsyTcZH/">
+               <i class="fab fa-facebook-f"></i>
+             </a>
 
-             <!-- Google -->
-              <a href="mailto:encyclopedia.fineart@gmail.com">
-                 <i class="fab fa-google"></i>
-              </a> 
-             <!-- Instagram -->
-                <a href="https://www.instagram.com/encyclopedia_of_fine_arts">
-                   <i class="fab fa-instagram"></i>
-                </a> 
-             <!-- Pinterest -->
-                <a href="https://pin.it/4zRYb8le2">
-                   <i class="fab fa-pinterest"></i>
-                </a>
-             <!-- Youtube -->
-                <a href="https://youtube.com/@encyclopedia_of_fine_arts">
-                   <i class="fab fa-youtube"></i>
-                </a> 
-             <!-- Whatsapp -->
-                <a href="https://wa.me/+963958961441?text=مرحباً" target="_blank">
-                  <i class="fab fa-whatsapp"></i>
-                </a>           
-          </div>
+            <!-- Google -->
+             <a href="mailto:encyclopedia.fineart@gmail.com">
+                <i class="fab fa-google"></i>
+             </a> 
+            <!-- Instagram -->
+               <a href="https://www.instagram.com/encyclopedia_of_fine_arts">
+                  <i class="fab fa-instagram"></i>
+               </a> 
+            <!-- Pinterest -->
+               <a href="https://pin.it/4zRYb8le2">
+                  <i class="fab fa-pinterest"></i>
+               </a>
+            <!-- Youtube -->
+               <a href="https://youtube.com/@encyclopedia_of_fine_arts">
+                  <i class="fab fa-youtube"></i>
+               </a> 
+            <!-- Whatsapp -->
+               <a href="https://wa.me/+963958961441?text=مرحباً">
+                 <i class="fab fa-whatsapp"></i>
+               </a>           
+         </div>
 
       </footer>
-      <!--واجهة تحميل الصفحة-->
-      
-      
-      <script src="js/LastJs.js"></script>
 
+    <!-- ملفات الجافاسكربت -->
+    <script src="js/LastJs.js?v=2"></script>
 </body>
 </html>

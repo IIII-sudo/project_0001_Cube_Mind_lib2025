@@ -1,347 +1,267 @@
-// معرف زر السحاب
-let mybutton = document.getElementById("myBtn");
-//معرفات ضبط واجهة الإعدادات 
-let setPause = document.getElementById("setPause");
-let setPlay = document.getElementById("setPlay");
-let audioBk = document.getElementById("audioBk");
-let logOut = document.getElementById("logOffEnyclopedia");
-let body = document.getElementById("body");
-let setNightMood = document.getElementById("setNightMood");
-let downloadModal = document.getElementById("exampleModal2");
-let pwd = document.getElementById("pwd");
-let usr = document.getElementById("usr");
-let getname = document.getElementById('getfullname');
-let getbirth = document.getElementById('birth');
-let getsertifcat = document.getElementById('sertifcat');
-let getphone = document.getElementById('phoneNumber');
-let getmail = document.getElementById('mailUsr');
-let logPopOnError = document.getElementById('');
-let errorMSG = document.getElementById('errorMSG');
-let CtlLog = document.getElementById('CtlLog');
-let CtlLog2 = document.getElementById('CtlLog2');
-let spcUsrx = document.getElementById('x');
-let spcUsrxx = document.getElementById('xx');
-let spcUsrxxx = document.getElementById('xxx');
-let spcUsrxxxx = document.getElementById('xxxx');
-let spcUsrxxxxx = document.getElementById('xxxxx');
-let spcUsrxxxxxx = document.getElementById('xxxxxx');
-let spcUsrxxxxxxx = document.getElementById('xxxxxxx');
-let spcUsrxxxxxxxx = document.getElementById('xxxxxxxx');
-let spcUsrxxxxxxxxx = document.getElementById('xxxxxxxxx');
-let spcUsrxxxxxxxxxx = document.getElementById('xxxxxxxxxx');
-let spcUsrxxxxxxxxxxx = document.getElementById('xxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxxxxxxxxxxxxx');
-let spcUsrxxxxxxxxxxxxxxxxxxxxxxxxxxx = document.getElementById('xxxxxxxxxxxxxxxxxxxxxxxxxxx');
-
+// ==========================================
+// 1. دوال إدارة ملفات تعريف الارتباط (Cookies)
+// ==========================================
 function setCookie(cname, cvalue, exdays) {
     const d = new Date();
     d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
-    let expires = "expires="+d.toUTCString();
-    document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
-  }
-  
-  function getCookie(cname) {
-    let name = cname + "=";
-    let ca = document.cookie.split(';');
-    for(let i = 0; i < ca.length; i++) {
-      let c = ca[i];
-      while (c.charAt(0) == ' ') {
-        c = c.substring(1);
-      }
-      if (c.indexOf(name) == 0) {
-        return c.substring(name.length, c.length);
-      }
+    const expires = "expires=" + d.toUTCString();
+    document.cookie = `${cname}=${cvalue};${expires};path=/`;
+}
+
+function getCookie(cname) {
+    const name = cname + "=";
+    const ca = document.cookie.split(';');
+    for (let i = 0; i < ca.length; i++) {
+        let c = ca[i].trim();
+        if (c.indexOf(name) === 0) {
+            return c.substring(name.length, c.length);
+        }
     }
     return "";
-  }
-  
-  function checkCookie() {
-    let user = getCookie("username");
-    if (user != "") {
-      alert("Welcome again " + user);
+}
+
+// ==========================================
+// 2. شاشة تحميل الصفحة وتحديث السنة
+// ==========================================
+$('html, body').css({
+    'overflow': 'hidden',
+    'height': '100%'
+});
+
+$(window).on('load', function () {
+    setTimeout(function () {
+        $('.page-loader').fadeOut('slow');
+        $('html, body').css({
+            'overflow': 'auto',
+            'height': 'auto'
+        });
+    }, 1000);
+});
+
+const yearElement = document.getElementById("year");
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
+// ==========================================
+// 3. زر الصعود للأعلى (زر السحاب)
+// ==========================================
+const mybutton = document.getElementById("myBtn");
+
+window.onscroll = function () {
+    if (!mybutton) return;
+    if (document.body.scrollTop > 5 || document.documentElement.scrollTop > 5) {
+        mybutton.style.display = "block";
     } else {
-      user = prompt("Please enter your name:", "");
-      if (user != "" && user != null) {
-        setCookie("username", user, 365);
-      }
+        mybutton.style.display = "none";
     }
-  }
-
-//الأكواد البرمجية و الوظائف
-// برمجة زر السحاب
-window.onscroll = function() {scrollFunction()};
-function scrollFunction() {
-  if (document.body.scrollTop > 5 || document.documentElement.scrollTop > 5) {
-    mybutton.style.display = "block";
-  } else {
-    mybutton.style.display = "none";
-  }
 };
+
 function topFunction() {
-  document.body.scrollTop = 0; // For Safari
-  document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
-};
-//برمجة قائمة الإعدادات
-function setPlayBK(){
-  setPause.style.display="none";
-  setPlay.style.display="block";
-  audioBk.play();
-  document.cookie = `audio=play; max-age=${12*30*24*60*60}; path=/`;
-};
-function setPauseBK(){
-  setPause.style.display="block";
-  setPlay.style.display="none";
-  audioBk.pause();
-  document.cookie = `audio=pause; max-age=${12*30*24*60*60}; path=/`;
-
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
 }
 
-//الوضع الليلي
-function setNight(){
-  nightMood.style.display="none";
-  lightMood.style.display="block";
-  body.style.color="#fff";
-  body.style.background="#353535";
-  document.cookie = `theme=night; max-age=${12*30*24*60*60}; path=/`;
+// ==========================================
+// 4. التحكم بالموسيقى والمظهر (الليلي / النهاري)
+// ==========================================
+const setPause = document.getElementById("setPause");
+const setPlay = document.getElementById("setPlay");
+const audioBk = document.getElementById("audioBk");
+const body = document.getElementById("body");
+const nightMood = document.getElementById("nightMood");
+const lightMood = document.getElementById("lightMood");
+
+function setPlayBK() {
+    if (setPause) setPause.style.display = "none";
+    if (setPlay) setPlay.style.display = "block";
+    if (audioBk) audioBk.play().catch(() => {}); // تجنب خطأ المتصفح عند منع التشغيل التلقائي
+    setCookie("audio", "play", 360);
 }
-// الوضع النهاري
-function setLight(){
-  nightMood.style.display="block";
-  lightMood.style.display="none";
-  body.style.color="#353535";
-  body.style.background="#fff";
-  document.cookie = `theme=light; max-age=${12*30*24*60*60}; path=/`;
+
+function setPauseBK() {
+    if (setPause) setPause.style.display = "block";
+    if (setPlay) setPlay.style.display = "none";
+    if (audioBk) audioBk.pause();
+    setCookie("audio", "pause", 360);
 }
-// السنة
-document.getElementById("year").innerHTML = new Date().getFullYear();
 
+function setNight() {
+    if (nightMood) nightMood.style.display = "none";
+    if (lightMood) lightMood.style.display = "block";
+    if (body) {
+        body.style.color = "#fff";
+        body.style.background = "#353535";
+    }
+    setCookie("theme", "night", 360);
+}
 
+function setLight() {
+    if (nightMood) nightMood.style.display = "block";
+    if (lightMood) lightMood.style.display = "none";
+    if (body) {
+        body.style.color = "#353535";
+        body.style.background = "#fff";
+    }
+    setCookie("theme", "light", 360);
+}
 
-window.onload = function checkCookie() {
-//موسيقى
-    let audioBk = document.getElementById("audioBk");
-    let musicValue = getCookie("audio");
-    if (musicValue == "play") {
-        setPause.style.display="none";
-        setPlay.style.display="block";
-        audioBk.play();
-    } 
-    else {
-     setPause.style.display="block";
-      setPlay.style.display="none";
-      audioBk.pause();
-      }
-
-      let spcUsrValue = getCookie("loginUsr");
-      if (spcUsrValue == "adminMohammadOdayNeen") {
-        spcUsrx.style.display="block";
-        spcUsrxx.style.display="block";
-        spcUsrxxx.style.display="block";
-        spcUsrxxxx.style.display="block";
-        spcUsrxxxxx.style.display="block";
-        spcUsrxxxxxx.style.display="block";
-        spcUsrxxxxxxx.style.display="block";
-        spcUsrxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxxxxxxxxxxxxx.style.display="block";
-        spcUsrxxxxxxxxxxxxxxxxxxxxxxxxxxx.style.display="block";
-      } 
-      else if (spcUsrValue == "randome") {
-        spcUsrx.style.display="none";
-        spcUsrxx.style.display="none";
-        spcUsrxxx.style.display="none";
-        spcUsrxxxx.style.display="none";
-        spcUsrxxxxx.style.display="none";
-        spcUsrxxxxxx.style.display="none";
-        spcUsrxxxxxxx.style.display="none";
-        spcUsrxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-        spcUsrxxxxxxxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-        
-        } else {
-          spcUsrx.style.display="none";
-          spcUsrxx.style.display="none";
-          spcUsrxxx.style.display="none";
-          spcUsrxxxx.style.display="none";
-          spcUsrxxxxx.style.display="none";
-          spcUsrxxxxxx.style.display="none";
-          spcUsrxxxxxxx.style.display="none";
-          spcUsrxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxxxxxxxxxxxxx.style.display="none";
-          spcUsrxxxxxxxxxxxxxxxxxxxxxxxxxxx.style.display="none";
+// ==========================================
+// 5. إدارة صلاحيات العناصر عند تحميل الصفحة
+// ==========================================
+function toggleAdminElements(displayStyle) {
+    // يمر على جميع العناصر من 'x' إلى 27 حرف 'x' دون تكرار الكود
+    for (let count = 1; count <= 27; count++) {
+        const elementId = "x".repeat(count);
+        const el = document.getElementById(elementId);
+        if (el) {
+            el.style.display = displayStyle;
         }
-  }
- 
+    }
+}
 
+window.addEventListener("load", function () {
+    // 1. استعادة حالة الموسيقى
+    if (audioBk && setPause && setPlay) {
+        const musicValue = getCookie("audio");
+        if (musicValue === "play") {
+            setPause.style.display = "none";
+            setPlay.style.display = "block";
+            audioBk.play().catch(() => {});
+        } else {
+            setPause.style.display = "block";
+            setPlay.style.display = "none";
+            audioBk.pause();
+        }
+    }
 
-$(window).on('load',function(){
-	setTimeout(function(){ // allowing 3 secs to fade out loader
-	$('.page-loader').fadeOut('slow');
-  $('html, body').css({
-    'overflow': 'auto',
-    'height': 'auto'
-  })
-	},1000);
+    // 2. استعادة حالة المظهر (الليلي أو النهاري)
+    const themeValue = getCookie("theme");
+    if (themeValue === "night") {
+        setNight();
+    } else if (themeValue === "light") {
+        setLight();
+    }
+
+    // 3. التحقق من حالة تسجيل الدخول والصلاحيات
+    const spcUsrValue = getCookie("loginUsr");
+    const CtlLog = document.getElementById("CtlLog");
+    const CtlLog2 = document.getElementById("CtlLog2");
+
+    // إذا كان المستخدم محظوراً من الدخول، تبقى واجهة الحظر ظاهرة حتى مع تحديث الصفحة
+    if (spcUsrValue === "err" && CtlLog && CtlLog2) {
+        CtlLog.style.display = "none";
+        CtlLog2.style.display = "block";
+    }
+
+    // إظهار أو إخفاء عناصر المشرف بناءً على الكوكيز
+    if (spcUsrValue === "adminMohammadOdayNeen") {
+        toggleAdminElements("block");
+    } else {
+        toggleAdminElements("none");
+    }
 });
 
- $('html, body').css({
-  'overflow': 'hidden',
-  'height': '100%'
-});
+// ==========================================
+// 6. دوال تسجيل الدخول، الخروج، وإنشاء الحساب
+// ==========================================
+let loginAttempts = 0;
 
+function getLogin() {
+    const pwd = document.getElementById("pwd");
+    const usr = document.getElementById("usr");
+    const errorMSG = document.getElementById("errorMSG");
+    const CtlLog = document.getElementById("CtlLog");
+    const CtlLog2 = document.getElementById("CtlLog2");
 
-let i = 0;
+    if (!pwd || !usr) return;
 
-function getLogin(){
-  let  x = pwd.value;
-  let  y = usr.value;
+    // تنظيف المدخلات من المسافات الزائدة وتوحيد أحرف اسم المستخدم
+    const cleanUser = usr.value.trim().toLowerCase();
+    const cleanPass = pwd.value.trim();
 
-  if ((x == "mod@admin") && (y == "mod@admin")){
-    window.open('main.html', '_self');
-    document.cookie = `loginUsr=adminMohammadOdayNeen; max-age=${12*30*24*60*60}; path=/`;
-  } else {
-    i ++;
-    errorMSG.innerHTML = `<br><div class="alert alert-danger" role="alert">اسم المستخدم أو كلمة المرور غير صحيحة</div>`
-    setTimeout(function() {
-      errorMSG.innerHTML = ``;
-  }, 1500);
-    if (i == 3){
-      document.cookie = `loginUsr=err; max-age=${12*30*24*60*60}; path=/`;
-      CtlLog.style.display='none';
-      CtlLog2.style.display='block';
-    }}
-  };
-function gestUser(){
-  document.cookie = `loginUsr=randome; max-age=${12*30*24*60*60}; path=/`;
-  window.open('main.html', '_self');
+    if (cleanPass === "MhOdayNeen@2026" && cleanUser === "@Admin") {
+        setCookie("loginUsr", "adminMohammadOdayNeen", 360);
+        window.location.href = "main.html"; // طريقة أكثر موثوقية للانتقال من window.open
+    } else {
+        loginAttempts++;
+        if (errorMSG) {
+            errorMSG.innerHTML = `<div class="alert alert-danger mt-2" role="alert">اسم المستخدم أو كلمة المرور غير صحيحة.</div>`;
+            setTimeout(() => { errorMSG.innerHTML = ""; }, 2000);
+        }
+        if (loginAttempts >= 3) {
+            setCookie("loginUsr", "err", 360);
+            if (CtlLog) CtlLog.style.display = "none";
+            if (CtlLog2) CtlLog2.style.display = "block";
+        }
+    }
 }
 
-function getOut(){
-  document.cookie = `loginUsr=randome; max-age=${12*30*24*60*60}; path=/`;
-  window.open('index.html', '_self');
+function gestUser() {
+    setCookie("loginUsr", "randome", 360);
+    window.open("main.html", "_self");
 }
-function getSignUp(){
-  let u1 = getname.value;
-  let u2 = getbirth.value;
-  let u3 = getsertifcat.value;
-  let u4 = getphone.value;
-  let u5 = getmail.value;
-  if ((u1 != "") && (u2 != "") && (u3 != "") && (u4 != "") && (u5 != "")){
-    window.open('https://wa.me/+963958961441?text=  مرحباً استاذ محمد عدي نين، أود أن أتقدم بطلب تسجيل في منصة - موسوعة الفن التشكيلي - وفق البيانات:'+'%0a%0aالإسم الكامل:   '+'%0a'+u1+'%0a%0a المواليد:   '+'%0a'+u2+'%0a%0aالتحصيل العلمي:   '+'%0a'+u3+'%0a%0aرقم الهاتف:   '+'%0a'+u4+'%0a%0aالبريد الإلكتروني: '+'%0a'+u5, '_self');
-  } else {
-    document.cookie = `loginFeild=x; max-age=${12*30*24*60*60}; path=/`;
-    errorMSG.innerHTML = `<br><div class="alert alert-danger" role="alert">من فضلك قم بملئ جميع الحقول المطلوبة.</div>`
-    setTimeout(function() {
-      errorMSG.innerHTML = ``;
-  }, 3500);
-  } 
+
+function getOut() {
+    setCookie("loginUsr", "randome", 360);
+    window.open("index.html", "_self");
 }
-function logOff(){
-  document.cookie = `loginUsr=; max-age=${12*30*24*60*60}; path=/`;
+
+function logOff() {
+    setCookie("loginUsr", "", 360);
 }
+
+function getSignUp() {
+    const getname = document.getElementById("getfullname");
+    const getbirth = document.getElementById("birth");
+    const getsertifcat = document.getElementById("sertifcat");
+    const getphone = document.getElementById("phoneNumber");
+    const getmail = document.getElementById("mailUsr");
+    const errorMSG = document.getElementById("errorMSG");
+
+    if (!getname || !getbirth || !getsertifcat || !getphone || !getmail) return;
+
+    const u1 = getname.value.trim();
+    const u2 = getbirth.value.trim();
+    const u3 = getsertifcat.value.trim();
+    const u4 = getphone.value.trim();
+    const u5 = getmail.value.trim();
+
+    if (u1 !== "" && u2 !== "" && u3 !== "" && u4 !== "" && u5 !== "") {
+        const msg = `مرحباً أستاذ محمد عدي نين، أود أن أتقدم بطلب تسجيل في منصة - موسوعة الفن التشكيلي - وفق البيانات:%0a%0aالاسم الكامل:%0a${u1}%0a%0aالمواليد:%0a${u2}%0a%0aالتحصيل العلمي:%0a${u3}%0a%0aرقم الهاتف:%0a${u4}%0a%0aالبريد الإلكتروني:%0a${u5}`;
+        window.open(`https://wa.me{msg}`, "_self");
+    } else {
+        setCookie("loginFeild", "x", 360);
+        if (errorMSG) {
+            errorMSG.innerHTML = `<div class="alert alert-danger mt-2" role="alert">من فضلك قم بملء جميع الحقول المطلوبة.</div>`;
+            setTimeout(() => { errorMSG.innerHTML = ""; }, 3500);
+        }
+    }
+}
+
+// ==========================================
+// 7. نسخ رابط المحفظة والحماية الأساسية
+// ==========================================
 function copyLinkWallet() {
-  // Get the text field
-  let copyText = document.getElementById("walletID");
-  let copiedID = document.getElementById('copiedID');
-  // Select the text field
-  copyText.select();
-  copyText.setSelectionRange(0, 99999); // For mobile devices
+    const copyText = document.getElementById("walletID");
+    const copiedID = document.getElementById("copiedID");
+    if (!copyText) return;
 
-   // Copy the text inside the text field
-  navigator.clipboard.writeText(copyText.value);
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(copyText.value);
 
-  // Alert the copied text
-  copiedID.innerHTML = `<button class="btn btn-secondary">تم نسخ رابط المحفظة</button>`
+    if (copiedID) {
+        copiedID.innerHTML = `<button type="button" class="btn btn-secondary">تم نسخ رابط المحفظة</button>`;
+    }
 }
 
-// Disable right-click with an alert
-document.addEventListener('contextmenu', function(e) {
-  // alert("تحذير: الموقع محمي بحقوق الملكية!");
-   e.preventDefault();
- });
- 
- // Disable specific keyboard shortcuts
- document.onkeydown = function(e) {
-   if (e.keyCode == 123) { // Disable F12
-     return false;
-   }
-   if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) { // Disable Ctrl+Shift+I
-     return false;
-   }
-   if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) { // Disable Ctrl+Shift+C
-     return false;
-   }
-   if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) { // Disable Ctrl+Shift+J
-     return false;
-   }
-   if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) { // Disable Ctrl+U
-     return false;
-   }
-   if (e.ctrlKey && e.keyCode == 'S'.charCodeAt(0)) { // Disable Ctrl+S
-     return false;
-   }
- };
+document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+});
+
+document.onkeydown = function (e) {
+    if (e.keyCode === 123) return false; // F12
+    if (e.ctrlKey && e.shiftKey && ["I", "C", "J"].includes(String.fromCharCode(e.keyCode))) return false;
+    if (e.ctrlKey && ["U", "S"].includes(String.fromCharCode(e.keyCode))) return false;
+};
