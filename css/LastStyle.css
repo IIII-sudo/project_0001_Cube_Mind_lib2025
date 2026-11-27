@@ -316,7 +316,9 @@ body {
   max-width: 550px;
   margin: 0 auto;
 }
-
+.loginForm>.mb-3>input{
+  direction: ltr;
+}
 /* ضبط المسافات على الهواتف الصغيرة */
 @media (max-width: 576px) {
   .loginForm {

@@ -180,7 +180,7 @@ function getLogin() {
     const cleanUser = usr.value.trim().toLowerCase();
     const cleanPass = pwd.value.trim();
 
-    if (cleanPass === "MhOdayNeen@2026" && cleanUser === "@Admin") {
+    if (cleanPass === "MhOdayNeen@2026" && cleanUser === "@admin") {
         setCookie("loginUsr", "adminMohammadOdayNeen", 360);
         window.location.href = "main.html"; // طريقة أكثر موثوقية للانتقال من window.open
     } else {
