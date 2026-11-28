@@ -11,14 +11,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&family=Kufam:ital,wght@0,400..900;1,400..900&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet">
-    <link rel="icon" href="icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" type="image/icon type">
+    <link rel="icon" href="icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" type="image/png">
     <title>موسوعة الفن التشكيلي</title>
 </head>
 <body id="body" class="loginBody">
 
     <!-- شاشة تحميل الصفحة -->
     <div class="page-loader">
-        <img class="spinner" src="icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" alt="موسوعة الفن التشكيلي">
+        <img type="image/png" class="spinner" src="icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" alt="موسوعة الفن التشكيلي">
     </div>
 
     <!-- الشريط العلوي -->
@@ -43,22 +43,28 @@
                     <label for="usr" class="form-label">اسم المستخدم</label>
                     <input type="text" name="text" id="usr" value="" class="form-control" required>
                 </div>
-                
+                                
                 <div class="mb-3">
                     <label for="pwd" class="form-label">كلمة المرور</label>
-                    <input type="password" value="" name="pwd" id="pwd" class="form-control" required>
+                    <div class="password-wrapper">
+                        <input type="password" value="" name="pwd" id="pwd" class="form-control" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('pwd', this)" aria-label="إظهار كلمة المرور">
+                            <i class="fa fa-eye"></i>
+                        </button>
+                    </div>
                 </div>
+
                 
                 <button type="button" class="btn btn-secondary loginBtn loginLink" onclick="getLogin()">
                     تسجيل الدخول
                 </button>
                 
-                <div id="errorMSG" class="mt-2"></div>
-                
                 <a href="creatAccountNewMember.html" class="btn btn-secondary loginBtn linkLoginStyle mt-3 text-decoration-none">
                     إنشاء حساب
                 </a>
                 
+                <div id="errorMSG" class="mt-2"></div>
+
                 <div class="loginPragraph mt-4">
                     <h5 class="hLine">◂ ألا تملك حسابًا؟</h5>
                     <p>باستطاعة الجميع زيارة محتويات الموسوعة وتصفحها بصفة زائر، وذلك ضمن صلاحيات محدودة.</p>
@@ -130,5 +136,22 @@
 
     <!-- ملفات الجافاسكربت -->
     <script src="js/LastJs.js?v=2"></script>
+    <script>
+        function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon = btn.querySelector("i");
+    
+    if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    }
+}
+
+    </script>
 </body>
 </html>

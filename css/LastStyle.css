@@ -11,6 +11,8 @@ body {
   font-family: "El Messiri", serif;
   font-optical-sizing: auto;
   font-style: normal;
+  background-color: var(--main-dark); /* #353535 */
+  color: var(--main-light);           /* #ffffff */
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
@@ -25,12 +27,6 @@ body {
   padding-top: 30px;
 }
 
-.navHeaderFontStyle {
-  font-family: "El Messiri", serif;
-  font-style: normal;
-  margin: 0;
-}
-
 .navbarEdit {
   background-color: var(--main-dark) !important;
   color: var(--main-light);
@@ -38,7 +34,63 @@ body {
 
 .editNavbar {
   direction: rtl;
+  overflow: hidden;
   box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* الخط السفلي اللامع للشريط العلوي */
+.editNavbar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(
+    to left,
+    transparent 0%,
+    transparent 35%,
+    rgba(255, 255, 255, 0.35) 45%,
+    #ffffff 50%,
+    rgba(255, 255, 255, 0.35) 55%,
+    transparent 65%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  animation: unifiedShineRTL 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* عنوان الشريط العلوي المتزامن مع اللمعان */
+.navHeaderFontStyle {
+  font-family: "El Messiri", serif;
+  font-style: normal;
+  margin: 0;
+  font-weight: 700;
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.65) 35%,
+    rgba(255, 255, 255, 0.85) 45%,
+    #ffffff 50%,
+    rgba(255, 255, 255, 0.85) 55%,
+    rgba(255, 255, 255, 0.65) 65%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+  background-size: 250% 100%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: unifiedShineRTL 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes unifiedShineRTL {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
 }
 
 .ListManu p {
@@ -57,48 +109,145 @@ body {
 }
 
 .bar a {
-  color: inherit; /* يتكيف تلقائياً مع الوضع الليلي والنهاري */
+  color: inherit;
 }
 
-.offcanvas {
+/* ==========================================
+   القائمة الجانبية (Offcanvas) وإصلاح خط الظل
+   ========================================== */
+.offcanvas-backdrop {
+  background-color: rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(3px);
+  transition: opacity 0.35s ease !important;
+}
+
+.offcanvas,
+.offcanvas.offcanvas-end,
+.offcanvas.offcanvas-start {
   --bs-offcanvas-border-color: transparent;
+  background-color: var(--main-dark) !important;
+  color: var(--main-light) !important;
+  border: none !important;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.75) !important;
 }
 
 .offcanvas-header {
   background-color: var(--main-dark) !important;
   color: var(--main-light);
-  box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
-.btn-close {
-  background-color: var(--main-light) !important;
-  border-radius: 20%;
+.offcanvas-body {
+  background-color: transparent !important;
+  color: var(--main-light) !important;
+  padding: 20px !important;
+}
+
+/* شريط التمرير داخل القائمة الجانبية */
+.offcanvas-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.offcanvas-body::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.offcanvas-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+}
+
+.offcanvas-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* زر الإغلاق (X) في القائمة الجانبية */
+.offcanvas-header .btn-close {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  filter: invert(1) grayscale(100%) brightness(200%);
+  border-radius: 8px !important;
+  opacity: 0.75;
+  transition: opacity 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.offcanvas-header .btn-close:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.25) !important;
+  transform: rotate(90deg);
+}
+
+/* العناوين الرئيسية في القائمة الجانبية */
+.editH6 {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  padding: 10px 14px !important;
+  margin-top: 8px;
+  width: 100%;
+  border-radius: 10px;
+  border-bottom: none !important;
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 100%
+  );
+  box-shadow: inset -3px 0 0 rgba(255, 255, 255, 0.65);
+}
+
+/* الأقسام غير المتاحة في القائمة */
+.disabledCat {
+  color: rgba(255, 255, 255, 0.32) !important;
+  padding: 10px 14px !important;
+  margin-top: 6px;
+  width: 100%;
+  border-radius: 10px;
+  border-bottom: none !important;
+  background: rgba(255, 255, 255, 0.02);
+  cursor: not-allowed;
+}
+
+/* روابط القائمة الجانبية وحركة الانزلاق الناعمة */
+.ListManu a,
+.ulMainManue a,
+.detailsMainList a,
+.offcanvas-body a {
+  display: block;
+  color: rgba(255, 255, 255, 0.82) !important;
+  padding: 8px 14px;
+  margin: 4px 0;
+  border-radius: 8px;
+  text-decoration: none !important;
+  transition: transform 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+}
+
+.ListManu a:hover,
+.ulMainManue a:hover,
+.detailsMainList a:hover,
+.offcanvas-body a:hover {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.07);
+  transform: translateX(-5px);
+}
+
+.offcanvas-body summary {
+  color: rgba(255, 255, 255, 0.9) !important;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.offcanvas-body summary:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  transform: translateX(-3px);
 }
 
 /* ==========================================
-   3. القوائم والمحتوى الرئيسي والجداول
+   3. القوائم والمحتوى الرئيسي والجداول والتبويبات
    ========================================== */
-.editH6 {
-  border-bottom: 1px solid var(--border-muted);
-  padding: 10px;
-  width: 100%;
-}
-
-.disabledCat {
-  color: rgba(128, 128, 128, 0.5);
-  border-bottom: 1px solid var(--border-muted);
-  padding: 10px;
-  width: 100%;
-}
-
 .detailsMainList {
   margin: 20px;
   font-weight: 500;
-}
-
-.detailsMainList a {
-  color: inherit;
-  font-weight: 400;
 }
 
 .MainEditList,
@@ -120,13 +269,26 @@ body {
   padding: 2px;
 }
 
-.textPragraph {
-  visibility: visible;
-  direction: rtl;
-  padding: 10px;
-  margin: 20px;
-  font-size: 19px;
-  line-height: 1.8;
+/* ضبط التبويبات (Tabs) */
+.nav-tabs {
+  border-bottom-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.nav-tabs .nav-link {
+  color: rgba(255, 255, 255, 0.7) !important;
+  border: none;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-tabs .nav-link:hover {
+  color: #ffffff !important;
+}
+
+.nav-tabs .nav-link.active {
+  background-color: #3f3f3f !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-bottom-color: #3f3f3f !important;
 }
 
 .table {
@@ -152,15 +314,6 @@ body {
   text-decoration: none !important;
 }
 
-.btn-secondary {
-  background-color: var(--main-dark);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.btn-secondary:hover {
-  background-color: #4a4a4a;
-}
-
 .tableLink {
   text-decoration: none !important;
   color: var(--main-light) !important;
@@ -169,13 +322,6 @@ body {
 .pad {
   padding: 15px;
   direction: rtl;
-}
-
-.headerAlertPragraph {
-  background-color: var(--main-dark);
-  color: var(--main-light);
-  padding: 10px 15px;
-  border-radius: 10px;
 }
 
 .content1 {
@@ -193,116 +339,589 @@ body {
   font-size: 3rem;
   text-shadow: 0 2px 5px black;
 }
+/* ==========================================
+   تحديد وتأثير حركي لعناوين التدرج (الإختصاصات، التقانات، الفكر...)
+   ========================================== */
+.offcanvas-body details > summary,
+.detailsMainList summary,
+.ulMainManue summary,
+.offcanvas-body .ListManu summary {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 600;
+  padding: 10px 16px !important;
+  margin: 8px 0 !important;
+  border-radius: 10px;
+  cursor: pointer;
+  list-style: none;
+  
+  /* تحديد زجاجي ناعم يميز التدرج عن الخلفية */
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset -2.5px 0 0 rgba(255, 255, 255, 0.45);
+  
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+/* إخفاء السهم الافتراضي للمتصفح وإضافة سهم أنيق يدور عند الفتح */
+.offcanvas-body details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.offcanvas-body details > summary::after {
+  content: "◂";
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+}
+
+/* تدوير السهم للأسفل وتوهج الإطار عند فتح القسم */
+.offcanvas-body details[open] > summary {
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset -3.5px 0 0 #ffffff, 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.offcanvas-body details[open] > summary::after {
+  transform: rotate(-90deg);
+  color: #ffffff;
+}
+
+/* تأثير التفاعل والانزلاق اللطيف عند تمرير المؤشر */
+.offcanvas-body details > summary:hover {
+  transform: translateX(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  box-shadow: inset -3px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+/* حركة ظهور ناعمة للعناصر الداخلية عند فتح التدرج */
+.offcanvas-body details[open] > ul,
+.offcanvas-body details[open] > div {
+  animation: calmSilkAppear 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  padding-right: 12px;
+  border-right: 1px dashed rgba(255, 255, 255, 0.15);
+  margin-right: 8px;
+}
+/* ==========================================
+   تجميل رأس القائمة الجانبية (القائمة الرئيسية)
+   ========================================== */
+.offcanvas-header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2d2d2d 0%, var(--main-dark) 100%) !important;
+  padding: 18px 22px !important;
+  border-bottom: none !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* شريط إضاءة سفلي ناعم يتلاشى على الأطراف */
+.offcanvas-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  height: 1.5px;
+  background: linear-gradient(
+    to left,
+    transparent 0%,
+    rgba(255, 255, 255, 0.25) 30%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 255, 255, 0.25) 70%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  animation: unifiedShineRTL 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* عنوان «القائمة الرئيسية» بتأثير اللمعان المعدني المتناسق */
+.offcanvas-title {
+  font-family: "El Messiri", serif;
+  font-weight: 700 !important;
+  font-size: 21px !important;
+  margin: 0;
+  letter-spacing: 0.3px;
+  
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.7) 35%,
+    #ffffff 50%,
+    rgba(255, 255, 255, 0.7) 65%,
+    rgba(255, 255, 255, 0.7) 100%
+  );
+  background-size: 250% 100%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: unifiedShineRTL 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* تحسين زر الإغلاق (X) ليتكامل مع العنوان */
+.offcanvas-header .btn-close {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  filter: invert(1) grayscale(100%) brightness(200%);
+  border-radius: 10px !important;
+  padding: 8px !important;
+  opacity: 0.8;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.offcanvas-header .btn-close:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg);
+}
 
 /* ==========================================
-   4. الأزرار العائمة والنوافذ المنبثقة (Modals)
+   4. البطاقات النصية الفاخرة وعناوينها (.textPragraph)
    ========================================== */
+.alert-light.textPragraph,
+.textPragraph {
+  visibility: visible;
+  position: relative;
+  overflow: hidden;
+  direction: rtl;
+  background: linear-gradient(145deg, #3e3e3e 0%, #383838 100%) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+  padding: 28px 32px !important;
+  margin: 20px auto !important;
+  font-size: 18.5px;
+  line-height: 2;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25) !important;
+  animation: calmSilkAppear 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.5s ease,
+              border-color 0.5s ease;
+}
+
+.textPragraph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 35%,
+    rgba(255, 255, 255, 0.025) 45%,
+    rgba(255, 255, 255, 0.055) 50%,
+    rgba(255, 255, 255, 0.025) 55%,
+    transparent 65%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  animation: gentleCardSilkSweep 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes gentleCardSilkSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.alert-light.textPragraph:hover,
+.textPragraph:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32) !important;
+}
+
+/* العنوان الرئيسي داخل البطاقة */
+.headerAlertPragraph {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 22px !important;
+  margin-bottom: 22px !important;
+  border-radius: 12px !important;
+  font-size: 22px !important;
+  color: #ffffff !important;
+  border: none !important;
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.03) 65%,
+    transparent 100%
+  ) !important;
+  box-shadow: inset -3.5px 0 0 rgba(255, 255, 255, 0.75);
+}
+
+.headerAlertPragraph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    transparent 0%,
+    transparent 35%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 65%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  animation: gentleCardSilkSweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* العناوين الفرعية داخل البطاقة (بدون خطوط سفلية) */
+.textPragraph .hLine {
+  display: inline-block;
+  padding: 6px 18px !important;
+  margin-top: 8px !important;
+  margin-bottom: 10px !important;
+  border-radius: 10px !important;
+  font-size: 19px !important;
+  color: #ffffff !important;
+  border: none !important;
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.07) 0%,
+    transparent 100%
+  ) !important;
+  box-shadow: inset -2.5px 0 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.textPragraph .hLine:hover {
+  transform: translateX(-4px);
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 100%
+  ) !important;
+  box-shadow: inset -3px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+.headerAlertPragraph strong,
+.textPragraph .hLine strong {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  color: inherit !important;
+}
+
+/* لون الروابط النصية داخل البطاقات */
+.textPragraph a {
+  color: #e6c88a !important;
+  text-decoration: none !important;
+  font-weight: 700;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.textPragraph a:hover {
+  color: #ffffff !important;
+  text-shadow: 0 0 8px rgba(230, 200, 138, 0.5);
+}
+
+/* ==========================================
+   5. الأزرار واللمعان المعدني للحواف
+   ========================================== */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes metalBorderShine {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.loginBtn,
+.btn-secondary {
+  position: relative;
+  border: 1.5px solid transparent !important;
+  background: 
+    linear-gradient(var(--main-dark), var(--main-dark)) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.1) 70%,
+      #ffffff 85%,
+      rgba(255, 255, 255, 0.1) 100%
+    ) border-box !important;
+  animation: metalBorderShine 3s linear infinite;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.loginBtn:hover,
+.btn-secondary:hover {
+  background: 
+    linear-gradient(#4a4a4a, #4a4a4a) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.2) 65%,
+      #ffffff 85%,
+      rgba(255, 255, 255, 0.2) 100%
+    ) border-box !important;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+
+/* زر الصعود للأعلى بحواف بيضاء متحركة */
 #myBtn {
-  padding-top: 6px;
   display: none;
   position: fixed;
-  bottom: 120px;
-  left: 15px;
+  bottom: 110px;
+  left: 20px;
   z-index: 99;
-  border: none;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  line-height: 37px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid transparent !important;
   outline: none;
-  background-color: transparent;
   cursor: pointer;
-  border-radius: 10px;
-  font-size: 40px;
-  color: var(--main-dark);
+  color: #ffffff !important;
+  background: 
+    linear-gradient(#353535, #4d4d4d) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.06) 65%,
+      #ffffff 85%,
+      rgba(255, 255, 255, 0.06) 100%
+    ) border-box !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+  animation: metalBorderShine 3.5s linear infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#myBtn::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+}
+
+#myBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
 }
 
 .topBtn {
   margin-top: 5%;
 }
 
+/* ==========================================
+   6. التصميم النهائي والنظيف لنافذة الإعدادات (Modals)
+   ========================================== */
 .modal {
   direction: rtl;
-  margin-top: 100px;
+  margin-top: 80px;
 }
 
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.72) !important;
+  backdrop-filter: blur(4px);
+}
+
+.modal-backdrop.show {
+  opacity: 1 !important;
+}
+
+/* إعادة الخلفية الداكنة الأنيقة للنافذة */
+.modal-content {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #3c3c3c 0%, #2d2d2d 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+  animation: calmSilkAppear 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* رأس النافذة: ◄ الإعدادات: */
 .modal-header {
-  background-color: var(--main-dark);
-  color: var(--main-light);
+  position: relative;
+  background: rgba(0, 0, 0, 0.2) !important;
+  color: #ffffff !important;
+  padding: 18px 24px !important;
+  border-bottom: none !important;
+}
+
+.modal-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  height: 1.5px;
+  background: linear-gradient(
+    to left,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+}
+
+.modal-header h4,
+.modal-title {
+  font-weight: 700 !important;
+  font-size: 20px !important;
+  color: #ffffff !important;
+  margin: 0;
+}
+
+/* جسم النافذة بدون إطارات مزدحمة */
+.modal-body {
+  padding: 24px 28px !important;
+}
+
+.modal-body > ul {
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
 .modal-body > ul > li {
   list-style: none;
-  margin: 20px;
+  margin: 0 0 20px 0 !important;
+  padding: 0 0 20px 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  font-weight: 600;
+  font-size: 16.5px;
+  color: rgba(255, 255, 255, 0.9) !important;
 }
 
-.modal-content {
-  background-color: var(--main-dark);
-  color: var(--main-light);
+.modal-body > ul > li:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
 }
 
-.modal-content > .modal-body > ul > li > .btn-secondary,
-.modal-footer > .btn-secondary {
-  background-color: var(--main-light) !important;
-  color: var(--main-dark) !important;
+/* عناوين الخيارات */
+.modal-body > ul > li > label,
+.modal-body > ul > li > p,
+.modal-body > ul > li > span,
+.modal-body > ul > h5,
+.modal-body > ul > h6 {
+  display: block;
+  font-weight: 600;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.88) !important;
+  margin-bottom: 12px !important;
 }
 
-.modal-content2 {
-  background-color: var(--main-dark);
-  color: var(--main-light);
-  width: auto;
-  border-radius: 10px;
-  border: 1px solid var(--main-light);
-  padding: 20px;
-  display: flex;
-  margin: 50px;
+/* أزرار الإعدادات بحواف معدنية لامعة وعرض كامل */
+.modal-content .btn-secondary,
+#setPause,
+#setPlay,
+#logOffEnyclopedia,
+.EditSave {
+  width: 100% !important;
+  margin-top: 8px !important;
+  padding: 11px 16px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  text-align: center;
+  border: 1.5px solid transparent !important;
+  background: 
+    linear-gradient(#353535, #434343) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.12) 70%,
+      #ffffff 85%,
+      rgba(255, 255, 255, 0.12) 100%
+    ) border-box !important;
+  animation: metalBorderShine 3.5s linear infinite;
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
 }
 
-.modal2 {
-  margin-top: 350px;
+.modal-content .btn-secondary *,
+#setPause *,
+#setPlay *,
+#logOffEnyclopedia *,
+.EditSave * {
+  color: #ffffff !important;
 }
 
-.modal-backdrop {
-  background-color: var(--main-light);
+.modal-content .btn-secondary:hover,
+#setPause:hover,
+#setPlay:hover,
+#logOffEnyclopedia:hover,
+.EditSave:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.22) !important;
+}
+
+#logOffEnyclopedia:hover {
+  background: 
+    linear-gradient(rgba(160, 35, 48, 0.45), #3a3535) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(255, 77, 94, 0.2) 0%,
+      rgba(255, 77, 94, 0.2) 70%,
+      #ff4d5e 85%,
+      rgba(255, 77, 94, 0.2) 100%
+    ) border-box !important;
+  box-shadow: 0 6px 18px rgba(255, 77, 94, 0.25) !important;
+}
+
+/* تذييل النافذة وزر حفظ */
+.modal-footer {
+  background: rgba(0, 0, 0, 0.15) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 16px 24px !important;
+}
+
+.modal-footer .EditSave,
+.modal-footer .btn-secondary {
+  margin-top: 0 !important;
 }
 
 #setPause,
 #logOffEnyclopedia {
   display: block;
-  width: 100%;
-  font-size: large;
-  padding-top: 10px;
 }
 
 #setPlay,
 #setLight {
   display: none;
-  width: 100%;
-  font-size: large;
-  padding-top: 10px;
 }
 
-.EditSave {
-  width: 100%;
-}
-
-.spinner-grow {
-  padding: 20px;
-  margin: 20px;
-}
-
-.downloadTextUser {
-  padding: 5px;
-  text-align: center;
-  margin: 2px;
-}
-
-.joinWhatsupGroup {
-  background-color: var(--main-dark) !important;
-  color: var(--main-light) !important;
-  text-align: center !important;
-  direction: rtl !important;
-  text-decoration: none;
-}
 
 /* ==========================================
-   5. واجهة تسجيل الدخول والحقول
+   7. واجهة تسجيل الدخول والحقول
    ========================================== */
 .loginBody {
   background-color: var(--main-dark);
@@ -316,32 +935,17 @@ body {
   max-width: 550px;
   margin: 0 auto;
 }
-.loginForm>.mb-3>input{
-  direction: ltr;
-}
-/* ضبط المسافات على الهواتف الصغيرة */
+
 @media (max-width: 576px) {
   .loginForm {
     padding: 25px 20px;
   }
 }
 
-.hLine {
-  border-bottom: 2px solid rgba(255, 255, 255, 0.25);
-  padding-bottom: 8px;
-}
-
-.alert {
-  border: solid 1px rgba(255, 255, 255, 0.3);
-}
-
-.form-control {
-  direction: auto; /* يضبط الاتجاه تلقائياً حسب لغة الكتابة (عربي أو إنجليزي) */
-}
-
-.exampleInputPassword1,
-.exampleInputEmail1 {
-  direction: rtl;
+.form-control,
+.loginForm input {
+  direction: ltr !important;
+  text-align: left !important;
 }
 
 .loginBtn {
@@ -367,15 +971,125 @@ body {
 }
 
 /* ==========================================
-   6. التذييل وأيقونات التواصل (Footer)
+   8. التنبيهات التحذيرية فائقة النعومة (Alerts)
+   ========================================== */
+.alert {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 12px !important;
+  padding: 16px 20px !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+  line-height: 1.7;
+  font-weight: 500;
+  z-index: 1;
+  animation: calmSilkAppear 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: box-shadow 0.6s ease, border-color 0.6s ease;
+}
+
+@keyframes calmSilkAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-fade-out {
+  animation: calmSilkDisappear 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  pointer-events: none;
+}
+
+@keyframes calmSilkDisappear {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* تنبيه الخطأ مع ضباب أحمر ناعم جداً من اليمين لليسار */
+.alert-danger {
+  background-color: rgba(38, 35, 36, 0.92) !important;
+  color: #f8d7da !important;
+  border-right: 2.5px solid rgba(255, 77, 94, 0.65) !important;
+}
+
+.alert-danger::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  bottom: -50%;
+  right: -60%;
+  width: 220%;
+  background: 
+    radial-gradient(ellipse at 70% 50%, rgba(255, 77, 94, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse at 45% 50%, rgba(220, 53, 69, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 25% 50%, rgba(180, 20, 40, 0.10) 0%, transparent 55%);
+  filter: blur(28px);
+  z-index: -1;
+  pointer-events: none;
+  animation: ultraSoftSmokeRTL 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes ultraSoftSmokeRTL {
+  0% {
+    transform: translateX(30%) scale(0.98);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateX(0%) scale(1.03);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(-30%) scale(0.98);
+    opacity: 0.15;
+  }
+}
+
+.alert-danger:hover {
+  border-color: rgba(255, 77, 94, 0.25) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+}
+
+.alert-warning {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.12) 0%, rgba(40, 40, 40, 0.88) 100%) !important;
+  color: #ffe69c !important;
+  border-right: 3px solid rgba(255, 193, 7, 0.75) !important;
+}
+
+.alert-success {
+  background: linear-gradient(135deg, rgba(25, 135, 84, 0.14) 0%, rgba(40, 40, 40, 0.88) 100%) !important;
+  color: #a3cfbb !important;
+  border-right: 3px solid rgba(32, 201, 151, 0.75) !important;
+}
+
+.alert-info {
+  background: linear-gradient(135deg, rgba(13, 202, 240, 0.12) 0%, rgba(40, 40, 40, 0.88) 100%) !important;
+  color: #9eeaf9 !important;
+  border-right: 3px solid rgba(13, 202, 240, 0.75) !important;
+}
+
+/* ==========================================
+   9. التذييل والوميض المركزي (Footer)
+   ========================================== */
+/* ==========================================
+   9. التذييل: وميض الأيقونات والخطين العلوي والسفلي من المركز
    ========================================== */
 footer,
 .EditMainFooter,
-.iconsFooter,
-.alert {
+.iconsFooter {
   box-shadow: 0 -10px 25px -8px rgba(0, 0, 0, 0.5);
 }
 
+footer.footerEdit,
 .footerEdit,
 .footerHeaderFontStyle {
   background-color: var(--main-dark) !important;
@@ -386,41 +1100,172 @@ footer,
   padding: 5px;
 }
 
+/* حاوية الأيقونات والخطين العلوي والسفلي */
 .iconsFooter {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   margin: 5px;
   padding: 5px 0;
+  overflow: hidden;
 }
 
+/* الخط العلوي والسفلي اللامع (ينتشر من المركز ويتلاشى على الحواف) */
+.iconsFooter::before,
+.iconsFooter::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.25) 25%,
+    #ffffff 50%,
+    rgba(255, 255, 255, 0.25) 75%,
+    transparent 100%
+  );
+  transform: translateX(-50%) scaleX(0);
+  opacity: 0;
+  animation: centerLineExpand 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.iconsFooter::before {
+  top: 0;
+}
+
+.iconsFooter::after {
+  bottom: 0;
+}
+
+@keyframes centerLineExpand {
+  0% {
+    transform: translateX(-50%) scaleX(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(-50%) scaleX(1.1);
+    opacity: 0;
+  }
+}
+
+/* وميض أيقونات التواصل الاجتماعي بتتابع ناعم من المركز للحواف */
 .iconsFooter > i,
 .iconsFooter > a {
-  color: var(--main-light);
+  color: rgba(255, 255, 255, 0.6);
   padding: 7px 10px;
   font-size: x-large;
   text-decoration: none;
-  transition: opacity 0.2s ease;
+  animation: iconCenterGlow 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.iconsFooter > a:hover {
-  opacity: 0.75;
+.iconsFooter > a:nth-child(3),
+.iconsFooter > a:nth-child(4) {
+  animation-delay: 0.1s;
 }
 
+.iconsFooter > a:nth-child(2),
+.iconsFooter > a:nth-child(5) {
+  animation-delay: 0.35s;
+}
+
+.iconsFooter > a:nth-child(1),
+.iconsFooter > a:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+@keyframes iconCenterGlow {
+  0%, 100% {
+    color: rgba(255, 255, 255, 0.6);
+    text-shadow: none;
+  }
+  35% {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.75);
+  }
+}
+
+/* ==========================================
+   بطاقات مستقلة بخصوصية عالية لكل رابط (بدون أسهم جانبية)
+   ========================================== */
 .mainArFooter {
   direction: rtl;
-  text-decoration: none;
   list-style: none;
-  border-bottom: 1px solid var(--main-light);
-  border-top: 1px solid var(--main-light);
   width: 100%;
-  margin-top: 5px;
-  padding: 15px;
+  margin-top: 25px;
+  padding: 5px 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
-.mainArFooter > a {
-  text-decoration: none;
-  color: var(--main-light);
+/* تحويل كل رابط إلى بطاقة مستقلة بحدودها ولمعانها الخاص */
+.mainArFooter a,
+.mainArFooter > li > a {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 13px 18px !important;
+  margin: 12px 0 !important;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.9) !important;
+  text-decoration: none !important;
+  font-weight: 600;
+  font-size: 16.5px;
+  
+  /* خلفية زجاجية مستقلة بإطار رفيع */
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* لمعة حريرية خاصة تعبر كل بطاقة بشكل مستقل */
+.mainArFooter a::before,
+.mainArFooter > li > a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 35%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 65%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  animation: unifiedShineRTL 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* تأخير زمني للبطاقة الثانية لتبدو مستقلة في حركتها عن الأولى */
+.mainArFooter > li:nth-child(2) > a::before,
+.mainArFooter a:nth-of-type(2)::before {
+  animation-delay: 2.2s;
+}
+
+/* تفاعل غني ومميز لكل بطاقة عند تمرير الماوس */
+.mainArFooter a:hover,
+.mainArFooter > li > a:hover {
+  color: #ffffff !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35), inset -3.5px 0 0 #ffffff;
+  transform: translateY(-2px);
+}
+
 
 .linkSocialMedia {
   text-align: center;
@@ -435,34 +1280,316 @@ footer,
   text-align: center;
 }
 
+
 /* ==========================================
-   7. شاشة تحميل الصفحة (Preloader)
+   10. شاشة تحميل الصفحة الاحترافية (Preloader)
    ========================================== */
 .page-loader {
-  overflow-y: hidden;
-  display: grid;
-  place-items: center; /* يوسط الشعار في منتصف الشاشة بدقة على كافة الأجهزة */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 100vh;
   position: fixed;
-  top: 0;
-  left: 0;
-  background: var(--main-dark);
+  inset: 0;
+  background: radial-gradient(circle at center, #3e3e3e 0%, var(--main-dark) 75%);
   margin: 0;
   z-index: 10000;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.65s ease;
 }
 
+/* كلاس الإخفاء السلس عند اكتمال تحميل الصفحة */
+.page-loader.loader-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* حركة تنفس وهالة ضوئية ناعمة للشعار */
 .spinner {
-  width: 180px;
-  height: 180px;
-  animation: fade 2s infinite ease-in-out;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  animation: logoBreathingGlow 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-@keyframes fade {
+@keyframes logoBreathingGlow {
   0%, 100% {
-    opacity: 0;
+    opacity: 0.45;
+    transform: scale(0.95);
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.08));
   }
   50% {
     opacity: 1;
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.35));
   }
 }
+
+/* ==========================================
+   تنسيق زر إظهار/إخفاء كلمة المرور
+   ========================================== */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 42px !important;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #555555;
+  font-size: 17px;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.toggle-password:hover {
+  color: #111111;
+  transform: scale(1.1);
+}
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+/* ==========================================
+   تجميل أيقونات التواصل الاجتماعي داخل بطاقة المؤسس
+   ========================================== */
+.linkSocialMedia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 0;
+}
+
+.linkSocialMedia > i,
+.linkSocialMedia > a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 !important;
+  border-radius: 50%;
+  font-size: 19px !important;
+  text-decoration: none !important;
+  
+  /* لون أبيض نقي فوق خلفية زجاجية داكنة */
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.35s ease,
+              color 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+/* تأثير التوهج الأبيض والطفو الناعم عند تمرير الماوس */
+.linkSocialMedia > i:hover,
+.linkSocialMedia > a:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.28);
+  transform: translateY(-3px) scale(1.06);
+}
+/* ==========================================
+   تجميل الجداول وقوائم الكتب والدراسات بالهوية الداكنة
+   ========================================== */
+.table {
+  direction: rtl !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  background-color: transparent !important;
+  border-collapse: separate !important;
+  border-spacing: 0 8px !important; /* مسافة أنيقة تفصل كل صف عن الآخر */
+  margin-top: 15px;
+}
+
+/* رأس الجدول (الترقيم / العنوان / الرابط) */
+.table thead th {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  padding: 14px 18px !important;
+  border: none !important;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.table thead th:first-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.table thead th:last-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+/* صفوف الجدول بتصميم بطاقات زجاجية داكنة */
+.table tbody tr {
+  background: linear-gradient(145deg, #3e3e3e 0%, #393939 100%) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* تفاعل ناعم عند تمرير المؤشر فوق أي كتاب أو دراسة */
+.table tbody tr:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(145deg, #464646 0%, #3f3f3f 100%) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+/* خلايا الجدول (تجاوز خلفية Bootstrap البيضاء) */
+.table > :not(caption) > * > * {
+  background-color: transparent !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  padding: 14px 18px !important;
+  vertical-align: middle !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* تدوير حواف الصفوف وتلوين عمود الترقيم */
+.table tbody tr td:first-child {
+  border-right: 3px solid rgba(255, 255, 255, 0.45) !important;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  font-weight: 700;
+  color: #e6c88a !important; /* لون ذهبي هادئ للترقيم */
+}
+
+.table tbody tr td:last-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  text-align: center;
+}
+
+/* تجميل زر "تحميل" بحركة إطار معدني أبيض بطيئة وناعمة */
+.table .btn,
+.table .btn-dark,
+.table .btn-secondary {
+  position: relative;
+  display: inline-block;
+  padding: 7px 22px !important;
+  border-radius: 8px !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  border: 1.5px solid transparent !important;
+  
+  /* خلفية داكنة مع شريط لمعان أبيض يدور ببطء على الحواف فقط */
+  background: 
+    linear-gradient(#353535, #434343) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.08) 70%,
+      rgba(255, 255, 255, 0.9) 85%,
+      rgba(255, 255, 255, 0.08) 100%
+    ) border-box !important;
+    
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  animation: metalBorderShine 5.5s linear infinite; /* سرعة بطيئة وهادئة */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* إبقاء الرابط الداخلي بدون أي إطار لمنع الازدواجية */
+.tableLink,
+.table .btn > a {
+  display: inline-block;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+/* تفاعل ناعم عند تمرير الماوس */
+.table .btn:hover,
+.table .btn-dark:hover,
+.table .btn-secondary:hover {
+  background: #ffffff !important;
+  color: var(--main-dark) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+  transform: scale(1.04);
+}
+/* ==========================================
+   تجميل شريط المسار (Breadcrumb) فوق الجداول
+   ========================================== */
+.headerCatygoryName {
+  position: relative;
+  overflow: hidden;
+  direction: rtl;
+  padding: 12px 20px !important;
+  margin: 25px auto 15px auto !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  font-size: 16.5px !important;
+  text-decoration: none !important;
+  
+  /* إظهار النص باللون الأبيض الواضح */
+  color: rgba(255, 255, 255, 0.92) !important;
+  
+  /* خلفية زجاجية داكنة تتدرج وتتلاشى بنعومة نحو اليسار */
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.025) 65%,
+    transparent 100%
+  ) !important;
+  
+  /* شريط ارتكاز جانبي أبيض مع ظل خفيف */
+  box-shadow: inset -3.5px 0 0 rgba(255, 255, 255, 0.75), 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* لمعة حريرية هادئة تعبر المسار من اليمين إلى اليسار */
+.headerCatygoryName::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    transparent 0%,
+    transparent 35%,
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.05) 55%,
+    transparent 65%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  animation: unifiedShineRTL 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.headerCatygoryName > p,
+.headerCatygoryName * {
+  margin: 0 !important;
+  color: inherit !important;
+  text-decoration: none !important;
+}
+

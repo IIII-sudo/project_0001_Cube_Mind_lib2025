@@ -20,35 +20,59 @@ function getCookie(cname) {
     return "";
 }
 
-// ==========================================
-// 2. شاشة تحميل الصفحة وتحديث السنة
-// ==========================================
-$('html, body').css({
-    'overflow': 'hidden',
-    'height': '100%'
-});
-
-$(window).on('load', function () {
-    setTimeout(function () {
-        $('.page-loader').fadeOut('slow');
-        $('html, body').css({
-            'overflow': 'auto',
-            'height': 'auto'
-        });
-    }, 1000);
-});
-
-const yearElement = document.getElementById("year");
-if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
+// دالة لمسح جميع الكوكيز المخزنة في الموقع بالكامل
+function clearAllCookies() {
+    const cookies = document.cookie.split(";");
+    for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i];
+        const eqPos = cookie.indexOf("=");
+        const name = eqPos > -1 ? cookie.substr(0, eqPos).trim() : cookie.trim();
+        if (name) {
+            document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+            document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC;`;
+        }
+    }
+    localStorage.clear();
+    sessionStorage.clear();
 }
+// ==========================================
+// 2. شاشة تحميل الصفحة وتحديث السنة (مع حماية ضد التجمد)
+// ==========================================
+function hidePageLoader() {
+    const loader = document.querySelector('.page-loader');
+    if (loader) {
+        loader.style.transition = 'opacity 0.5s ease';
+        loader.style.opacity = '0';
+        setTimeout(() => {
+            loader.style.display = 'none';
+        }, 500);
+    }
+    document.documentElement.style.overflow = 'auto';
+    document.documentElement.style.height = 'auto';
+    document.body.style.overflow = 'auto';
+    document.body.style.height = 'auto';
+}
+
+window.addEventListener('load', () => setTimeout(hidePageLoader, 600));
+setTimeout(hidePageLoader, 1500);
+
+document.addEventListener("DOMContentLoaded", function () {
+    const yearElement = document.getElementById("year");
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
+    const mybutton = document.getElementById("myBtn");
+    if (mybutton && mybutton.classList.contains("fa-chevron-circle-up")) {
+        mybutton.classList.replace("fa-chevron-circle-up", "fa-chevron-up");
+    }
+});
 
 // ==========================================
 // 3. زر الصعود للأعلى (زر السحاب)
 // ==========================================
-const mybutton = document.getElementById("myBtn");
-
 window.onscroll = function () {
+    const mybutton = document.getElementById("myBtn");
     if (!mybutton) return;
     if (document.body.scrollTop > 5 || document.documentElement.scrollTop > 5) {
         mybutton.style.display = "block";
@@ -61,32 +85,48 @@ function topFunction() {
     document.body.scrollTop = 0;
     document.documentElement.scrollTop = 0;
 }
-
 // ==========================================
-// 4. التحكم بالموسيقى والمظهر (الليلي / النهاري)
+// 4. التحكم بالموسيقى واستمرارها بين الصفحات والمجلدات
 // ==========================================
-const setPause = document.getElementById("setPause");
-const setPlay = document.getElementById("setPlay");
-const audioBk = document.getElementById("audioBk");
-const body = document.getElementById("body");
-const nightMood = document.getElementById("nightMood");
-const lightMood = document.getElementById("lightMood");
-
 function setPlayBK() {
+    const setPause = document.getElementById("setPause");
+    const setPlay = document.getElementById("setPlay");
+    const audioBk = document.getElementById("audioBk");
+
     if (setPause) setPause.style.display = "none";
     if (setPlay) setPlay.style.display = "block";
-    if (audioBk) audioBk.play().catch(() => {}); // تجنب خطأ المتصفح عند منع التشغيل التلقائي
+    
+    localStorage.setItem("musicState", "play");
     setCookie("audio", "play", 360);
+
+    if (audioBk) {
+        audioBk.play().catch(() => {});
+    }
 }
 
 function setPauseBK() {
+    const setPause = document.getElementById("setPause");
+    const setPlay = document.getElementById("setPlay");
+    const audioBk = document.getElementById("audioBk");
+
     if (setPause) setPause.style.display = "block";
     if (setPlay) setPlay.style.display = "none";
-    if (audioBk) audioBk.pause();
+    
+    localStorage.setItem("musicState", "pause");
     setCookie("audio", "pause", 360);
+
+    if (audioBk) {
+        audioBk.pause();
+        localStorage.setItem("audioCurrentTime", audioBk.currentTime);
+        setCookie("audioTime", audioBk.currentTime, 360);
+    }
 }
 
 function setNight() {
+    const nightMood = document.getElementById("nightMood");
+    const lightMood = document.getElementById("lightMood");
+    const body = document.getElementById("body");
+
     if (nightMood) nightMood.style.display = "none";
     if (lightMood) lightMood.style.display = "block";
     if (body) {
@@ -97,6 +137,10 @@ function setNight() {
 }
 
 function setLight() {
+    const nightMood = document.getElementById("nightMood");
+    const lightMood = document.getElementById("lightMood");
+    const body = document.getElementById("body");
+
     if (nightMood) nightMood.style.display = "block";
     if (lightMood) lightMood.style.display = "none";
     if (body) {
@@ -105,12 +149,10 @@ function setLight() {
     }
     setCookie("theme", "light", 360);
 }
-
 // ==========================================
-// 5. إدارة صلاحيات العناصر عند تحميل الصفحة
+// 5. إدارة الصلاحيات، الصوت، والمظهر عند تحميل الصفحة
 // ==========================================
 function toggleAdminElements(displayStyle) {
-    // يمر على جميع العناصر من 'x' إلى 27 حرف 'x' دون تكرار الكود
     for (let count = 1; count <= 27; count++) {
         const elementId = "x".repeat(count);
         const el = document.getElementById(elementId);
@@ -121,51 +163,107 @@ function toggleAdminElements(displayStyle) {
 }
 
 window.addEventListener("load", function () {
-    // 1. استعادة حالة الموسيقى
-    if (audioBk && setPause && setPlay) {
-        const musicValue = getCookie("audio");
+    const setPause = document.getElementById("setPause");
+    const setPlay = document.getElementById("setPlay");
+    const audioBk = document.getElementById("audioBk");
+
+    // 1. استعادة حالة الموسيقى وموضع التشغيل
+    const musicValue = localStorage.getItem("musicState") || getCookie("audio");
+    const savedTime = parseFloat(localStorage.getItem("audioCurrentTime") || getCookie("audioTime") || 0);
+
+    if (audioBk) {
+        audioBk.addEventListener("timeupdate", function () {
+            if (!audioBk.paused) {
+                localStorage.setItem("audioCurrentTime", audioBk.currentTime);
+            }
+        });
+
+        window.addEventListener("beforeunload", function () {
+            localStorage.setItem("audioCurrentTime", audioBk.currentTime);
+            setCookie("audioTime", audioBk.currentTime, 360);
+        });
+
+        if (!isNaN(savedTime) && savedTime > 0) {
+            audioBk.currentTime = savedTime;
+        }
+
         if (musicValue === "play") {
-            setPause.style.display = "none";
-            setPlay.style.display = "block";
-            audioBk.play().catch(() => {});
+            if (setPause) setPause.style.display = "none";
+            if (setPlay) setPlay.style.display = "block";
+
+            audioBk.play().catch(() => {
+                const unlockAudio = () => {
+                    if (localStorage.getItem("musicState") === "play") {
+                        audioBk.play().catch(() => {});
+                    }
+                    ["click", "touchstart", "keydown", "scroll"].forEach(evt =>
+                        document.removeEventListener(evt, unlockAudio)
+                    );
+                };
+                ["click", "touchstart", "keydown", "scroll"].forEach(evt =>
+                    document.addEventListener(evt, unlockAudio, { once: true })
+                );
+            });
         } else {
-            setPause.style.display = "block";
-            setPlay.style.display = "none";
+            if (setPause) setPause.style.display = "block";
+            if (setPlay) setPlay.style.display = "none";
             audioBk.pause();
         }
     }
 
-    // 2. استعادة حالة المظهر (الليلي أو النهاري)
+    // 2. استعادة حالة المظهر (الليلي #353535 هو الافتراضي)
     const themeValue = getCookie("theme");
-    if (themeValue === "night") {
-        setNight();
-    } else if (themeValue === "light") {
+    if (themeValue === "light") {
         setLight();
+    } else {
+        setNight();
     }
 
-    // 3. التحقق من حالة تسجيل الدخول والصلاحيات
-    const spcUsrValue = getCookie("loginUsr");
+    // 3. التحقق من حالة تسجيل الدخول والصلاحيات (يدعم المجلدات الفرعية والفتح المحلي)
+    const spcUsrValue = localStorage.getItem("loginUsr") || getCookie("loginUsr");
     const CtlLog = document.getElementById("CtlLog");
     const CtlLog2 = document.getElementById("CtlLog2");
 
-    // إذا كان المستخدم محظوراً من الدخول، تبقى واجهة الحظر ظاهرة حتى مع تحديث الصفحة
+    if (spcUsrValue === "adminMohammadOdayNeen" && CtlLog) {
+        window.location.href = "main.html";
+        return;
+    }
+
     if (spcUsrValue === "err" && CtlLog && CtlLog2) {
         CtlLog.style.display = "none";
         CtlLog2.style.display = "block";
     }
 
-    // إظهار أو إخفاء عناصر المشرف بناءً على الكوكيز
     if (spcUsrValue === "adminMohammadOdayNeen") {
         toggleAdminElements("block");
     } else {
         toggleAdminElements("none");
     }
 });
-
 // ==========================================
-// 6. دوال تسجيل الدخول، الخروج، وإنشاء الحساب
+// 6. دوال تسجيل الدخول، الخروج، إظهار كلمة المرور، وإنشاء الحساب
 // ==========================================
 let loginAttempts = 0;
+
+function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon = btn ? btn.querySelector("i") : null;
+    if (!input) return;
+
+    if (input.type === "password") {
+        input.type = "text";
+        if (icon) {
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        }
+    } else {
+        input.type = "password";
+        if (icon) {
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+    }
+}
 
 function getLogin() {
     const pwd = document.getElementById("pwd");
@@ -176,21 +274,31 @@ function getLogin() {
 
     if (!pwd || !usr) return;
 
-    // تنظيف المدخلات من المسافات الزائدة وتوحيد أحرف اسم المستخدم
     const cleanUser = usr.value.trim().toLowerCase();
     const cleanPass = pwd.value.trim();
 
     if (cleanPass === "MhOdayNeen@2026" && cleanUser === "@admin") {
         setCookie("loginUsr", "adminMohammadOdayNeen", 360);
-        window.location.href = "main.html"; // طريقة أكثر موثوقية للانتقال من window.open
+        localStorage.setItem("loginUsr", "adminMohammadOdayNeen");
+        window.location.href = "main.html";
     } else {
         loginAttempts++;
         if (errorMSG) {
             errorMSG.innerHTML = `<div class="alert alert-danger mt-2" role="alert">اسم المستخدم أو كلمة المرور غير صحيحة.</div>`;
-            setTimeout(() => { errorMSG.innerHTML = ""; }, 2000);
+            const alertBox = errorMSG.querySelector('.alert');
+
+            setTimeout(() => {
+                if (alertBox) alertBox.classList.add('alert-fade-out');
+            }, 2500);
+
+            setTimeout(() => {
+                errorMSG.innerHTML = "";
+            }, 3150);
         }
+
         if (loginAttempts >= 3) {
             setCookie("loginUsr", "err", 360);
+            localStorage.setItem("loginUsr", "err");
             if (CtlLog) CtlLog.style.display = "none";
             if (CtlLog2) CtlLog2.style.display = "block";
         }
@@ -199,16 +307,18 @@ function getLogin() {
 
 function gestUser() {
     setCookie("loginUsr", "randome", 360);
+    localStorage.setItem("loginUsr", "randome");
     window.open("main.html", "_self");
 }
 
 function getOut() {
-    setCookie("loginUsr", "randome", 360);
-    window.open("index.html", "_self");
+    clearAllCookies();
+    window.location.href = "index.html";
 }
 
 function logOff() {
-    setCookie("loginUsr", "", 360);
+    clearAllCookies();
+    window.location.href = "index.html";
 }
 
 function getSignUp() {
@@ -234,11 +344,16 @@ function getSignUp() {
         setCookie("loginFeild", "x", 360);
         if (errorMSG) {
             errorMSG.innerHTML = `<div class="alert alert-danger mt-2" role="alert">من فضلك قم بملء جميع الحقول المطلوبة.</div>`;
-            setTimeout(() => { errorMSG.innerHTML = ""; }, 3500);
+            const alertBox = errorMSG.querySelector('.alert');
+            setTimeout(() => {
+                if (alertBox) alertBox.classList.add('alert-fade-out');
+            }, 3000);
+            setTimeout(() => {
+                errorMSG.innerHTML = "";
+            }, 3650);
         }
     }
 }
-
 // ==========================================
 // 7. نسخ رابط المحفظة والحماية الأساسية
 // ==========================================
