@@ -1,5 +1,5 @@
 // ==========================================
-// 1. دوال إدارة ملفات تعريف الارتباط (Cookies)
+// 1. دوال إدارة ملفات تعريف الارتباط والتخزين الآمن للأندرويد
 // ==========================================
 function setCookie(cname, cvalue, exdays) {
     const d = new Date();
@@ -20,7 +20,19 @@ function getCookie(cname) {
     return "";
 }
 
-// دالة لمسح جميع الكوكيز المخزنة في الموقع بالكامل
+function saveStorage(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+    setCookie(key, value, 360);
+}
+
+function readStorage(key) {
+    try {
+        return localStorage.getItem(key) || getCookie(key);
+    } catch (e) {
+        return getCookie(key);
+    }
+}
+
 function clearAllCookies() {
     const cookies = document.cookie.split(";");
     for (let i = 0; i < cookies.length; i++) {
@@ -32,9 +44,12 @@ function clearAllCookies() {
             document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC;`;
         }
     }
-    localStorage.clear();
-    sessionStorage.clear();
+    try {
+        localStorage.clear();
+        sessionStorage.clear();
+    } catch (e) {}
 }
+
 // ==========================================
 // 2. شاشة تحميل الصفحة وتحديث السنة (مع حماية ضد التجمد)
 // ==========================================
@@ -96,7 +111,7 @@ function setPlayBK() {
     if (setPause) setPause.style.display = "none";
     if (setPlay) setPlay.style.display = "block";
     
-    localStorage.setItem("musicState", "play");
+    saveStorage("musicState", "play");
     setCookie("audio", "play", 360);
 
     if (audioBk) {
@@ -112,12 +127,12 @@ function setPauseBK() {
     if (setPause) setPause.style.display = "block";
     if (setPlay) setPlay.style.display = "none";
     
-    localStorage.setItem("musicState", "pause");
+    saveStorage("musicState", "pause");
     setCookie("audio", "pause", 360);
 
     if (audioBk) {
         audioBk.pause();
-        localStorage.setItem("audioCurrentTime", audioBk.currentTime);
+        saveStorage("audioCurrentTime", audioBk.currentTime);
         setCookie("audioTime", audioBk.currentTime, 360);
     }
 }
@@ -133,7 +148,7 @@ function setNight() {
         body.style.color = "#fff";
         body.style.background = "#353535";
     }
-    setCookie("theme", "night", 360);
+    saveStorage("theme", "night");
 }
 
 function setLight() {
@@ -147,7 +162,7 @@ function setLight() {
         body.style.color = "#353535";
         body.style.background = "#fff";
     }
-    setCookie("theme", "light", 360);
+    saveStorage("theme", "light");
 }
 // ==========================================
 // 5. إدارة الصلاحيات، الصوت، والمظهر عند تحميل الصفحة
@@ -168,18 +183,18 @@ window.addEventListener("load", function () {
     const audioBk = document.getElementById("audioBk");
 
     // 1. استعادة حالة الموسيقى وموضع التشغيل
-    const musicValue = localStorage.getItem("musicState") || getCookie("audio");
-    const savedTime = parseFloat(localStorage.getItem("audioCurrentTime") || getCookie("audioTime") || 0);
+    const musicValue = readStorage("musicState") || getCookie("audio");
+    const savedTime = parseFloat(readStorage("audioCurrentTime") || getCookie("audioTime") || 0);
 
     if (audioBk) {
         audioBk.addEventListener("timeupdate", function () {
             if (!audioBk.paused) {
-                localStorage.setItem("audioCurrentTime", audioBk.currentTime);
+                saveStorage("audioCurrentTime", audioBk.currentTime);
             }
         });
 
         window.addEventListener("beforeunload", function () {
-            localStorage.setItem("audioCurrentTime", audioBk.currentTime);
+            saveStorage("audioCurrentTime", audioBk.currentTime);
             setCookie("audioTime", audioBk.currentTime, 360);
         });
 
@@ -193,7 +208,7 @@ window.addEventListener("load", function () {
 
             audioBk.play().catch(() => {
                 const unlockAudio = () => {
-                    if (localStorage.getItem("musicState") === "play") {
+                    if (readStorage("musicState") === "play") {
                         audioBk.play().catch(() => {});
                     }
                     ["click", "touchstart", "keydown", "scroll"].forEach(evt =>
@@ -212,15 +227,15 @@ window.addEventListener("load", function () {
     }
 
     // 2. استعادة حالة المظهر (الليلي #353535 هو الافتراضي)
-    const themeValue = getCookie("theme");
+    const themeValue = readStorage("theme");
     if (themeValue === "light") {
         setLight();
     } else {
         setNight();
     }
 
-    // 3. التحقق من حالة تسجيل الدخول والصلاحيات (يدعم المجلدات الفرعية والفتح المحلي)
-    const spcUsrValue = localStorage.getItem("loginUsr") || getCookie("loginUsr");
+    // 3. التحقق من حالة تسجيل الدخول والصلاحيات
+    const spcUsrValue = readStorage("loginUsr");
     const CtlLog = document.getElementById("CtlLog");
     const CtlLog2 = document.getElementById("CtlLog2");
 
@@ -278,8 +293,7 @@ function getLogin() {
     const cleanPass = pwd.value.trim();
 
     if (cleanPass === "MhOdayNeen@2026" && cleanUser === "@admin") {
-        setCookie("loginUsr", "adminMohammadOdayNeen", 360);
-        localStorage.setItem("loginUsr", "adminMohammadOdayNeen");
+        saveStorage("loginUsr", "adminMohammadOdayNeen");
         window.location.href = "main.html";
     } else {
         loginAttempts++;
@@ -297,8 +311,7 @@ function getLogin() {
         }
 
         if (loginAttempts >= 3) {
-            setCookie("loginUsr", "err", 360);
-            localStorage.setItem("loginUsr", "err");
+            saveStorage("loginUsr", "err");
             if (CtlLog) CtlLog.style.display = "none";
             if (CtlLog2) CtlLog2.style.display = "block";
         }
@@ -306,9 +319,8 @@ function getLogin() {
 }
 
 function gestUser() {
-    setCookie("loginUsr", "randome", 360);
-    localStorage.setItem("loginUsr", "randome");
-    window.open("main.html", "_self");
+    saveStorage("loginUsr", "randome");
+    window.location.href = "main.html";
 }
 
 function getOut() {
@@ -339,9 +351,9 @@ function getSignUp() {
 
     if (u1 !== "" && u2 !== "" && u3 !== "" && u4 !== "" && u5 !== "") {
         const msg = `مرحباً أستاذ محمد عدي نين، أود أن أتقدم بطلب تسجيل في منصة - موسوعة الفن التشكيلي - وفق البيانات:%0a%0aالاسم الكامل:%0a${u1}%0a%0aالمواليد:%0a${u2}%0a%0aالتحصيل العلمي:%0a${u3}%0a%0aرقم الهاتف:%0a${u4}%0a%0aالبريد الإلكتروني:%0a${u5}`;
-        window.open(`https://wa.me{msg}`, "_self");
+        window.location.href = `https://wa.me{msg}`;
     } else {
-        setCookie("loginFeild", "x", 360);
+        saveStorage("loginFeild", "x");
         if (errorMSG) {
             errorMSG.innerHTML = `<div class="alert alert-danger mt-2" role="alert">من فضلك قم بملء جميع الحقول المطلوبة.</div>`;
             const alertBox = errorMSG.querySelector('.alert');
@@ -354,6 +366,7 @@ function getSignUp() {
         }
     }
 }
+
 // ==========================================
 // 7. نسخ رابط المحفظة والحماية الأساسية
 // ==========================================
