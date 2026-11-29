@@ -226,12 +226,12 @@ window.addEventListener("load", function () {
         }
     }
 
-    // 2. استعادة حالة المظهر (الليلي #353535 هو الافتراضي)
+    // 2. استعادة حالة المظهر (النهاري هو الافتراضي)
     const themeValue = readStorage("theme");
-    if (themeValue === "light") {
-        setLight();
-    } else {
+    if (themeValue === "night") {
         setNight();
+    } else {
+        setLight();
     }
 
     // 3. التحقق من حالة تسجيل الدخول والصلاحيات
