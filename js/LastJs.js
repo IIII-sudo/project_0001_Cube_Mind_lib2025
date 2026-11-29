@@ -412,7 +412,7 @@ function getLogin() {
                 updateLockMessage(expiryTimestamp, CtlLog2);
             }
         } else if (errorMSG) {
-            errorMSG.innerHTML = `<div class="alert alert-danger mt-2" role="alert">اسم المستخدم أو كلمة المرور غير صحيحة. (المتبقي: ${remainingAttempts} محاولات قبل الحظر لمدة أسبوع)</div>`;
+            errorMSG.innerHTML = `<div class="alert alert-danger mt-2" role="alert">اسم المستخدم أو كلمة المرور غير صحيحة. (المتبقي: ${remainingAttempts} محاولات)</div>`;
             const alertBox = errorMSG.querySelector('.alert');
 
             setTimeout(() => {
