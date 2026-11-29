@@ -34,12 +34,15 @@ function readStorage(key) {
 }
 
 function clearAllCookies() {
+    const savedLock = readStorage("loginLockUntil");
+    const savedAttempts = readStorage("loginAttemptsCount");
+
     const cookies = document.cookie.split(";");
     for (let i = 0; i < cookies.length; i++) {
         const cookie = cookies[i];
         const eqPos = cookie.indexOf("=");
         const name = eqPos > -1 ? cookie.substr(0, eqPos).trim() : cookie.trim();
-        if (name) {
+        if (name && name !== "loginLockUntil" && name !== "loginAttemptsCount") {
             document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
             document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC;`;
         }
@@ -48,6 +51,9 @@ function clearAllCookies() {
         localStorage.clear();
         sessionStorage.clear();
     } catch (e) {}
+
+    if (savedLock) saveStorage("loginLockUntil", savedLock);
+    if (savedAttempts) saveStorage("loginAttemptsCount", savedAttempts);
 }
 
 // ==========================================
@@ -84,7 +90,6 @@ document.addEventListener("DOMContentLoaded", function () {
         mybutton.classList.replace("fa-chevron-circle-up", "fa-chevron-up");
     }
 
-    // عند الضغط على زر التحميل: إبقاء اللودر مخفياً وإغلاق مودال الانتظار تلقائياً بعد بدء التنزيل
     const downloadTriggers = document.querySelectorAll('[data-bs-target="#exampleModal2"], .table .btn, .tableLink');
     downloadTriggers.forEach(btn => {
         btn.addEventListener('click', function () {
@@ -98,7 +103,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
-
 
 // ==========================================
 // 3. زر الصعود للأعلى (زر السحاب)
@@ -117,8 +121,9 @@ function topFunction() {
     document.body.scrollTop = 0;
     document.documentElement.scrollTop = 0;
 }
+
 // ==========================================
-// 4. التحكم بالموسيقى واستمرارها بين الصفحات والمجلدات
+// 4. التحكم بالمظهر (الوضع الليلي والنهاري)
 // ==========================================
 function toggleThemeSwitch(checkbox) {
     if (checkbox.checked) {
@@ -163,6 +168,15 @@ function setLight() {
     }
     saveStorage("theme", "light");
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+    const themeValue = readStorage("theme");
+    if (themeValue === "night") {
+        setNight();
+    } else {
+        setLight();
+    }
+});
 
 // ==========================================
 // 5. إدارة الصلاحيات، الصوت، والمظهر عند تحميل الصفحة
@@ -234,19 +248,34 @@ window.addEventListener("load", function () {
         setLight();
     }
 
-    // 3. التحقق من حالة تسجيل الدخول والصلاحيات
+    // 3. التحقق من حالة تسجيل الدخول، الحظر الأسبوعي، والصلاحيات
     const spcUsrValue = readStorage("loginUsr");
+    const lockUntil = parseInt(readStorage("loginLockUntil") || "0", 10);
     const CtlLog = document.getElementById("CtlLog");
     const CtlLog2 = document.getElementById("CtlLog2");
+
+    if (lockUntil > Date.now()) {
+        toggleAdminElements("none");
+        if (CtlLog && CtlLog2) {
+            CtlLog.style.display = "none";
+            CtlLog2.style.display = "block";
+            updateLockMessage(lockUntil, CtlLog2);
+        }
+        return;
+    } else if (lockUntil !== 0 && lockUntil <= Date.now()) {
+        try {
+            localStorage.removeItem("loginLockUntil");
+            localStorage.removeItem("loginAttemptsCount");
+            localStorage.removeItem("loginUsr");
+        } catch (e) {}
+        setCookie("loginLockUntil", "", -1);
+        setCookie("loginAttemptsCount", "", -1);
+        setCookie("loginUsr", "", -1);
+    }
 
     if (spcUsrValue === "adminMohammadOdayNeen" && CtlLog) {
         window.location.href = "main.html";
         return;
-    }
-
-    if (spcUsrValue === "err" && CtlLog && CtlLog2) {
-        CtlLog.style.display = "none";
-        CtlLog2.style.display = "block";
     }
 
     if (spcUsrValue === "adminMohammadOdayNeen") {
@@ -255,10 +284,62 @@ window.addEventListener("load", function () {
         toggleAdminElements("none");
     }
 });
+
 // ==========================================
-// 6. دوال تسجيل الدخول، الخروج، إظهار كلمة المرور، وإنشاء الحساب
+// 6. دوال تسجيل الدخول، الحظر الأسبوعي، الخروج، وإنشاء الحساب
 // ==========================================
-let loginAttempts = 0;
+let loginAttempts = parseInt(readStorage("loginAttemptsCount") || "0", 10);
+let lockCountdownInterval = null;
+
+function updateLockMessage(lockUntil, container) {
+    if (!container) return;
+
+    const targetBox = container.querySelector(".alert") || container;
+    let timeNote = targetBox.querySelector(".lock-timer-note");
+
+    if (!timeNote) {
+        timeNote = document.createElement("div");
+        timeNote.className = "lock-timer-note mt-2 fw-bold text-center";
+        timeNote.style.color = "#ff4d5e";
+        timeNote.style.fontSize = "20px";
+        timeNote.style.direction = "ltr";
+        timeNote.style.textAlign = "center";
+        timeNote.style.width = "100%";
+        targetBox.appendChild(timeNote);
+    }
+
+    const renderTime = () => {
+        const remainingMs = lockUntil - Date.now();
+        if (remainingMs <= 0) {
+            if (lockCountdownInterval) clearInterval(lockCountdownInterval);
+            timeNote.textContent = "00:00:00";
+            try {
+                localStorage.removeItem("loginLockUntil");
+                localStorage.removeItem("loginAttemptsCount");
+                localStorage.removeItem("loginUsr");
+            } catch (e) {}
+            setCookie("loginLockUntil", "", -1);
+            setCookie("loginAttemptsCount", "", -1);
+            setCookie("loginUsr", "", -1);
+            window.location.reload();
+            return;
+        }
+
+        const totalHours = Math.floor(remainingMs / (1000 * 60 * 60));
+        const minutes = Math.floor((remainingMs % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((remainingMs % (1000 * 60)) / 1000);
+
+        const hh = String(totalHours).padStart(2, "0");
+        const mm = String(minutes).padStart(2, "0");
+        const ss = String(seconds).padStart(2, "0");
+
+        timeNote.textContent = `${hh}:${mm}:${ss}`;
+    };
+
+    renderTime();
+    if (lockCountdownInterval) clearInterval(lockCountdownInterval);
+    lockCountdownInterval = setInterval(renderTime, 1000);
+}
 
 function togglePassword(inputId, btn) {
     const input = document.getElementById(inputId);
@@ -289,16 +370,49 @@ function getLogin() {
 
     if (!pwd || !usr) return;
 
+    const lockUntil = parseInt(readStorage("loginLockUntil") || "0", 10);
+    if (lockUntil > Date.now()) {
+        if (CtlLog) CtlLog.style.display = "none";
+        if (CtlLog2) {
+            CtlLog2.style.display = "block";
+            updateLockMessage(lockUntil, CtlLog2);
+        }
+        return;
+    }
+
     const cleanUser = usr.value.trim().toLowerCase();
     const cleanPass = pwd.value.trim();
 
     if (cleanPass === "MhOdayNeen@2026" && cleanUser === "@admin") {
+        loginAttempts = 0;
+        try {
+            localStorage.removeItem("loginAttemptsCount");
+            localStorage.removeItem("loginLockUntil");
+        } catch (e) {}
+        setCookie("loginAttemptsCount", "", -1);
+        setCookie("loginLockUntil", "", -1);
+
         saveStorage("loginUsr", "adminMohammadOdayNeen");
         window.location.href = "main.html";
     } else {
         loginAttempts++;
-        if (errorMSG) {
-            errorMSG.innerHTML = `<div class="alert alert-danger mt-2" role="alert">اسم المستخدم أو كلمة المرور غير صحيحة.</div>`;
+        saveStorage("loginAttemptsCount", loginAttempts);
+        const remainingAttempts = 3 - loginAttempts;
+
+        if (loginAttempts >= 3) {
+            const oneWeekMs = 7 * 24 * 60 * 60 * 1000;
+            const expiryTimestamp = Date.now() + oneWeekMs;
+
+            saveStorage("loginUsr", "err");
+            saveStorage("loginLockUntil", expiryTimestamp);
+
+            if (CtlLog) CtlLog.style.display = "none";
+            if (CtlLog2) {
+                CtlLog2.style.display = "block";
+                updateLockMessage(expiryTimestamp, CtlLog2);
+            }
+        } else if (errorMSG) {
+            errorMSG.innerHTML = `<div class="alert alert-danger mt-2" role="alert">اسم المستخدم أو كلمة المرور غير صحيحة. (المتبقي: ${remainingAttempts} محاولات قبل الحظر لمدة أسبوع)</div>`;
             const alertBox = errorMSG.querySelector('.alert');
 
             setTimeout(() => {
@@ -309,12 +423,6 @@ function getLogin() {
                 errorMSG.innerHTML = "";
             }, 3150);
         }
-
-        if (loginAttempts >= 3) {
-            saveStorage("loginUsr", "err");
-            if (CtlLog) CtlLog.style.display = "none";
-            if (CtlLog2) CtlLog2.style.display = "block";
-        }
     }
 }
 
@@ -322,9 +430,11 @@ function gestUser() {
     saveStorage("loginUsr", "randome");
     window.location.href = "main.html";
 }
+
 function getCancel() {
     window.location.href = "index.html";
 }
+
 function getOut() {
     clearAllCookies();
     window.location.href = "index.html";
@@ -353,7 +463,7 @@ function getSignUp() {
 
     if (u1 !== "" && u2 !== "" && u3 !== "" && u4 !== "" && u5 !== "") {
         const msg = `مرحباً أستاذ محمد عدي نين، أود أن أتقدم بطلب تسجيل في منصة - موسوعة الفن التشكيلي - وفق البيانات:%0a%0aالاسم الكامل:%0a${u1}%0a%0aالمواليد:%0a${u2}%0a%0aالتحصيل العلمي:%0a${u3}%0a%0aرقم الهاتف:%0a${u4}%0a%0aالبريد الإلكتروني:%0a${u5}`;
-        window.location.href = `https://wa.me{msg}`;
+        window.location.href = `https://wa.me/?text=${msg}`;
     } else {
         saveStorage("loginFeild", "x");
         if (errorMSG) {
@@ -395,6 +505,7 @@ document.onkeydown = function (e) {
     if (e.ctrlKey && e.shiftKey && ["I", "C", "J"].includes(String.fromCharCode(e.keyCode))) return false;
     if (e.ctrlKey && ["U", "S"].includes(String.fromCharCode(e.keyCode))) return false;
 };
+
 // ==========================================
 // 8. إغلاق مودال الانتظار (#exampleModal2) تلقائياً بعد بدء التحميل
 // ==========================================
@@ -422,5 +533,4 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
-// إغلاق المودال فوراً إذا عاد المستخدم للصفحة بزر الرجوع
 window.addEventListener("pageshow", closeWaitModal);
