@@ -51,18 +51,8 @@ function clearAllCookies() {
 }
 
 // ==========================================
-// 2. شاشة تحميل الصفحة والانتظار عند التحميل (مع حماية ضد التجمد)
+// 2. شاشة تحميل الصفحة وإغلاق مودال الانتظار تلقائياً
 // ==========================================
-function showPageLoader() {
-    const loader = document.querySelector('.page-loader');
-    if (loader) {
-        loader.classList.remove('loader-hidden');
-        loader.style.display = 'flex';
-        loader.style.opacity = '1';
-        loader.style.visibility = 'visible';
-    }
-}
-
 function hidePageLoader() {
     const loader = document.querySelector('.page-loader');
     if (loader) {
@@ -79,35 +69,8 @@ function hidePageLoader() {
     document.body.style.height = 'auto';
 }
 
-// منع ظهور اللودر وإغلاق مودال الانتظار تلقائياً عند الضغط على زر التحميل
-document.addEventListener("DOMContentLoaded", function () {
-    const downloadTriggers = document.querySelectorAll('[data-bs-target="#exampleModal2"], .table .btn, .tableLink');
-    downloadTriggers.forEach(btn => {
-        btn.addEventListener('click', function () {
-            // إبقاء اللودر مخفياً تماماً
-            const loader = document.querySelector('.page-loader');
-            if (loader) {
-                loader.style.display = 'none';
-                loader.classList.add('loader-hidden');
-            }
-
-            // إغلاق مودال "يرجى الإنتظار..." تلقائياً بعد بدء التحميل بـ 1.8 ثانية
-            setTimeout(() => {
-                const waitModalEl = document.getElementById("exampleModal2");
-                if (waitModalEl && typeof bootstrap !== "undefined") {
-                    const instance = bootstrap.Modal.getInstance(waitModalEl);
-                    if (instance) instance.hide();
-                }
-            }, 1800);
-        });
-    });
-});
-
-
 window.addEventListener('load', () => setTimeout(hidePageLoader, 500));
 setTimeout(hidePageLoader, 1500);
-
-// إخفاء شاشة الانتظار تلقائياً عند العودة للصفحة بزر الرجوع في المتصفح
 window.addEventListener('pageshow', hidePageLoader);
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -121,12 +84,17 @@ document.addEventListener("DOMContentLoaded", function () {
         mybutton.classList.replace("fa-chevron-circle-up", "fa-chevron-up");
     }
 
-    // تفعيل شاشة الانتظار عند الضغط على أي زر تحميل وإغلاقها تلقائياً بعد بدء التنزيل
-    const downloadButtons = document.querySelectorAll('.table .btn, .tableLink');
-    downloadButtons.forEach(btn => {
+    // عند الضغط على زر التحميل: إبقاء اللودر مخفياً وإغلاق مودال الانتظار تلقائياً بعد بدء التنزيل
+    const downloadTriggers = document.querySelectorAll('[data-bs-target="#exampleModal2"], .table .btn, .tableLink');
+    downloadTriggers.forEach(btn => {
         btn.addEventListener('click', function () {
-            showPageLoader();
-            setTimeout(hidePageLoader, 1500);
+            const loader = document.querySelector('.page-loader');
+            if (loader) {
+                loader.style.display = 'none';
+                loader.classList.add('loader-hidden');
+            }
+
+            setTimeout(closeWaitModal, 1800);
         });
     });
 });
