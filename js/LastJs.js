@@ -103,48 +103,26 @@ function topFunction() {
 // ==========================================
 // 4. التحكم بالموسيقى واستمرارها بين الصفحات والمجلدات
 // ==========================================
-function setPlayBK() {
-    const setPause = document.getElementById("setPause");
-    const setPlay = document.getElementById("setPlay");
-    const audioBk = document.getElementById("audioBk");
-
-    if (setPause) setPause.style.display = "none";
-    if (setPlay) setPlay.style.display = "block";
-    
-    saveStorage("musicState", "play");
-    setCookie("audio", "play", 360);
-
-    if (audioBk) {
-        audioBk.play().catch(() => {});
-    }
-}
-
-function setPauseBK() {
-    const setPause = document.getElementById("setPause");
-    const setPlay = document.getElementById("setPlay");
-    const audioBk = document.getElementById("audioBk");
-
-    if (setPause) setPause.style.display = "block";
-    if (setPlay) setPlay.style.display = "none";
-    
-    saveStorage("musicState", "pause");
-    setCookie("audio", "pause", 360);
-
-    if (audioBk) {
-        audioBk.pause();
-        saveStorage("audioCurrentTime", audioBk.currentTime);
-        setCookie("audioTime", audioBk.currentTime, 360);
+function toggleThemeSwitch(checkbox) {
+    if (checkbox.checked) {
+        setLight();
+    } else {
+        setNight();
     }
 }
 
 function setNight() {
     const nightMood = document.getElementById("nightMood");
     const lightMood = document.getElementById("lightMood");
-    const body = document.getElementById("body");
+    const toggleSwitch = document.getElementById("themeToggleSwitch");
+    const body = document.body;
 
     if (nightMood) nightMood.style.display = "none";
     if (lightMood) lightMood.style.display = "block";
+    if (toggleSwitch) toggleSwitch.checked = false;
+
     if (body) {
+        body.classList.remove("light-theme");
         body.style.color = "#fff";
         body.style.background = "#353535";
     }
@@ -154,16 +132,21 @@ function setNight() {
 function setLight() {
     const nightMood = document.getElementById("nightMood");
     const lightMood = document.getElementById("lightMood");
-    const body = document.getElementById("body");
+    const toggleSwitch = document.getElementById("themeToggleSwitch");
+    const body = document.body;
 
     if (nightMood) nightMood.style.display = "block";
     if (lightMood) lightMood.style.display = "none";
+    if (toggleSwitch) toggleSwitch.checked = true;
+
     if (body) {
-        body.style.color = "#353535";
-        body.style.background = "#fff";
+        body.classList.add("light-theme");
+        body.style.color = "#2b2b2b";
+        body.style.background = "#f4f5f7";
     }
     saveStorage("theme", "light");
 }
+
 // ==========================================
 // 5. إدارة الصلاحيات، الصوت، والمظهر عند تحميل الصفحة
 // ==========================================

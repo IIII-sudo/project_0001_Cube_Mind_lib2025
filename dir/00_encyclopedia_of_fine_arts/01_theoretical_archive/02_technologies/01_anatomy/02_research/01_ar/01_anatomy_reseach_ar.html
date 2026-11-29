@@ -18,10 +18,22 @@
   <div class="page-loader">
     <img class="spinner" src="../../../../../../../icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" alt="موسوعة الفن التشكيلي">
 </div>
-    <nav class="navbar navbarEdit fixed-top bg-body-tertiary editNavbar">
-        <div class="container-fluid">
-          <a class="navbar-brand">
-            <h4 class="navbarEdit navHeaderFontStyle">موسوعة الفن التشكيلي | الأبحاث</h4>
+<!-- الشريط العلوي -->
+<nav class="navbar navbarEdit fixed-top bg-body-tertiary editNavbar" id="setNightMood">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <h4 class="navbarEdit navHeaderFontStyle">
+                موسوعة الفن التشكيلي
+            </h4>
+        </a>
+
+        <!-- زر الخروج -->
+        <a onclick="logOff()" href="../../../../../../../index.html" class="navbar-logout-btn" title="تسجيل الخروج" >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>خروج</span>
+        </a>
+    </div>
+</nav>| الأبحاث</h4>
           </a>
         </div>
       </nav>
@@ -37,10 +49,7 @@
             <h6>الأرشيف</h6>
           </a>
         </li>
-        <li class="nav-item bar">
-          <a class="nav-link" type="button"  data-bs-toggle="modal" data-bs-target="#exampleModal">
-            <h6>إعدادات</h6>
-          </a>
+
         </li>
       </ul>
        <!--القسم-->
@@ -228,40 +237,7 @@
     </div>
   </div>
 </div>
-<!-- المودال -->
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h4 class="modal-title fs-5" id="exampleModalLabel"><strong>&#9668; الإعدادات:</strong></h4>
-      </div>
-      <div class="modal-body">
-        <ul>
-          <li>
-            <p>&#9666; الصوت - (تشغيل/إيقاف):</p>
-            <button class="btn btn-secondary" id="setPause" onclick="setPlayBK()">
-              <i class="fa-solid fa-play"></i>
-            </button>
-            <button class="btn btn-secondary" id="setPlay" onclick="setPauseBK()">
-               <i class="fa-solid fa-pause"></i>
-            </button>
-            <audio id="audioBk" loop><source src="../../../../../../../ogg/Beethoven-MoonlightSonata.ogg" type="audio/ogg"></audio>
 
-          </li>
-          <p class="hLine">&#9666; تسجيل الخروج:</p>
-            <li>
-              <button class="btn btn-secondary" id="logOffEnyclopedia" onclick="logOff()">
-                <a href="../../../../../../../index.html"><i style="color: #353535;" class="fa-solid fa-power-off"></i></a>
-              </button>
-            </li>
-        </ul>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary EditSave" data-bs-dismiss="modal">حفظ</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 
 

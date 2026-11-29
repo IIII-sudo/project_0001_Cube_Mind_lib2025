@@ -15,10 +15,22 @@
     <title>موسوعة الفن التشكيلي</title>
 </head>
 <body>
-    <nav class="navbar navbarEdit fixed-top bg-body-tertiary editNavbar">
-        <div class="container-fluid">
-          <a class="navbar-brand">
-            <h4 class="navbarEdit navHeaderFontStyle">موسوعة الفن التشكيلي | الدراسات</h4>
+<!-- الشريط العلوي -->
+<nav class="navbar navbarEdit fixed-top bg-body-tertiary editNavbar" id="setNightMood">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <h4 class="navbarEdit navHeaderFontStyle">
+                موسوعة الفن التشكيلي
+            </h4>
+        </a>
+
+        <!-- زر الخروج -->
+        <a onclick="logOff()" href="../../../../../../../index.html" class="navbar-logout-btn" title="تسجيل الخروج" >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>خروج</span>
+        </a>
+    </div>
+</nav>| الدراسات</h4>
           </a>
         </div>
       </nav>
@@ -34,10 +46,7 @@
             <h6>الأرشيف</h6>
           </a>
         </li>
-        <li class="nav-item bar">
-          <a class="nav-link" type="button"  data-bs-toggle="modal" data-bs-target="#exampleModal">
-            <h6>إعدادات</h6>
-          </a>
+
         </li>
       </ul>
       
@@ -147,10 +156,7 @@
 
 
 
-        <!--زر سحاب-->
-        <div class="topBtn">
-          <button onclick="topFunction()" id="myBtn" title="Go to top" class="fa fa-chevron-circle-up" aria-hidden="true"></button>
-          </div>
+<button onclick="topFunction()" id="myBtn" title="Go to top" class="fa-solid fa-bookmark" aria-hidden="true"></button>
 <!--القائمة الرئيسية-->
 <div class="offcanvas offcanvas-start offcanavasEdit" data-bs-scroll="true" tabindex="-1" id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
   <div class="offcanvas-header">

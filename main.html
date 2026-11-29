@@ -18,15 +18,34 @@
   <div class="page-loader">
       <img class="spinner" src="icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" alt="موسوعة الفن التشكيلي">
   </div>
-    <nav class="navbar navbarEdit fixed-top bg-body-tertiary editNavbar" id="setNightMood">
-        <div class="container-fluid">
-          <a class="navbar-brand">
+<!-- الشريط العلوي -->
+<nav class="navbar navbarEdit fixed-top bg-body-tertiary editNavbar" id="setNightMood">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
             <h4 class="navbarEdit navHeaderFontStyle">
-              موسوعة الفن التشكيلي
+                موسوعة الفن التشكيلي
             </h4>
-          </a>
+        </a>
+
+        <!-- أدوات الشريط العلوي: زر السحاب للمظهر + زر الخروج -->
+        <div class="navbar-actions">
+            <label class="theme-switch" title="تبديل الوضع الليلي / النهاري">
+                <input type="checkbox" id="themeToggleSwitch" onchange="toggleThemeSwitch(this)">
+                <span class="theme-slider">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </span>
+            </label>
+
+            <button type="button" onclick="logOff()" class="navbar-logout-btn" title="تسجيل الخروج">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>خروج</span>
+            </button>
         </div>
-      </nav>
+    </div>
+</nav>
+
+
       <br>
       <br>
       <br>
@@ -39,10 +58,7 @@
             <h6>الأرشيف</h6>
           </a>
         </li>
-        <li class="nav-item bar">
-          <a class="nav-link" type="button"  data-bs-toggle="modal" data-bs-target="#exampleModal">
-            <h6>إعدادات</h6>
-          </a>
+
         </li>
       </ul>
 
@@ -163,42 +179,8 @@
       </div>
       <br><br><br><br><br>
       <br><br><br><br><br>
-<!-- المودال -->
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h4 class="modal-title fs-5" id="exampleModalLabel"><strong>&#9668; الإعدادات:</strong></h4>
-      </div>
-      <div class="modal-body">
-        <ul>
-          <li>
-            <p class="hLine">◂ الصوت - (تشغيل/إيقاف):</p>
-            <button class="btn btn-secondary" id="setPause" onclick="setPlayBK()" >
-              <i class="fa-solid fa-play"></i>
-            </button>
-            <button class="btn btn-secondary" id="setPlay" onclick="setPauseBK()">
-               <i class="fa-solid fa-pause"></i>
-            </button>
-            <audio id="audioBk" loop><source src="ogg/Beethoven-MoonlightSonata.ogg" type="audio/ogg"></audio>
 
-          </li>
-
-            <p class="hLine">◂ تسجيل الخروج:</p>
-              <li>
-                <a href="index.html" class="btn btn-secondary" id="logOffEnyclopedia" onclick="logOff()">
-                  <i style="color: #353535;" class="fa-solid fa-power-off"></i>
-                </a>
-              </li>
-        </ul>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary EditSave" data-bs-dismiss="modal">حفظ</button>
-      </div>
-    </div>
-  </div>
-</div>
-<button onclick="topFunction()" id="myBtn" title="Go to top" class="fa fa-chevron-up" aria-hidden="true"></button>
+<button onclick="topFunction()" id="myBtn" title="Go to top" class="fa-solid fa-bookmark" aria-hidden="true"></button>
 
       <!--القائمة الرئيسية-->
       <div class="offcanvas offcanvas-start offcanavasEdit" data-bs-scroll="true" tabindex="-1" id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">

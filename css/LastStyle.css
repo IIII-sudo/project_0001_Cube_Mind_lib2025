@@ -1,3 +1,222 @@
+/* حاوية الأزرار في الشريط العلوي */
+.navbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==========================================
+   زر السحاب (Toggle Switch) للوضع الليلي والنهاري
+   ========================================== */
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 62px;
+  height: 32px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.theme-slider {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* الكرة المتحركة داخل السحاب */
+.theme-slider::before {
+  content: "";
+  position: absolute;
+  height: 24px;
+  width: 24px;
+  right: 3px;
+  bottom: 3px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+  z-index: 2;
+}
+
+.theme-slider .moon-icon {
+  font-size: 13px;
+  color: #e6c88a;
+  z-index: 1;
+}
+
+.theme-slider .sun-icon {
+  font-size: 13px;
+  color: #f39c12;
+  z-index: 1;
+}
+
+/* حالة التفعيل (الوضع النهاري) */
+.theme-switch input:checked + .theme-slider {
+  background-color: rgba(53, 53, 53, 0.12);
+  border-color: rgba(53, 53, 53, 0.25);
+}
+
+.theme-switch input:checked + .theme-slider::before {
+  transform: translateX(-30px);
+  background-color: #353535;
+}
+
+/* ==========================================
+   تخصيص ألوان الوضع النهاري (body.light-theme)
+   ========================================== */
+body.light-theme {
+  --main-dark: #f4f5f7;
+  --main-light: #2b2b2b;
+  background-color: #f4f5f7 !important;
+  color: #2b2b2b !important;
+}
+
+body.light-theme .navbarEdit,
+body.light-theme footer.footerEdit,
+body.light-theme .footerEdit {
+  background-color: #ffffff !important;
+  color: #2b2b2b !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .navHeaderFontStyle {
+  background: none !important;
+  color: #2b2b2b !important;
+  -webkit-text-fill-color: #2b2b2b !important;
+}
+
+body.light-theme .navbar-logout-btn {
+  color: #2b2b2b !important;
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .navbar-logout-btn:hover {
+  color: #d93848 !important;
+  background: rgba(255, 77, 94, 0.1);
+  border-color: rgba(255, 77, 94, 0.4);
+}
+
+body.light-theme .alert-light.textPragraph,
+body.light-theme .textPragraph {
+  background-color: #ffffff !important;
+  color: #2b2b2b !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-theme .headerAlertPragraph,
+body.light-theme .textPragraph .hLine,
+body.light-theme .headerCatygoryName {
+  color: #1f1f1f !important;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.06) 0%, transparent 100%) !important;
+  box-shadow: inset -3.5px 0 0 #353535 !important;
+}
+
+body.light-theme .nav-tabs .nav-link {
+  color: #555555 !important;
+}
+
+body.light-theme .nav-tabs .nav-link.active {
+  background-color: #ffffff !important;
+  color: #1f1f1f !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+body.light-theme .table tbody tr {
+  background-color: #ffffff !important;
+}
+
+body.light-theme .table > :not(caption) > * > * {
+  color: #2b2b2b !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+body.light-theme .table tbody tr td:first-child {
+  color: #9c7225 !important;
+  border-right-color: #353535 !important;
+}
+
+body.light-theme .iconsFooter > i,
+body.light-theme .iconsFooter > a,
+body.light-theme .linkSocialMedia > a {
+  color: #444444 !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+/* أيقونة المستخدم الدائرية أعلى نموذج تسجيل الدخول */
+.user-login-avatar {
+  text-align: center;
+  margin-bottom: 18px;
+    margin-top: 18px;
+}
+
+.user-login-avatar i {
+  font-size: 90px;
+  color: rgba(255, 255, 255, 0.85);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.user-login-avatar i:hover {
+  color: #ffffff;
+  transform: scale(1.04);
+}
+/* زر الخروج داخل الشريط العلوي */
+.navbar-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border-radius: 10px;
+  font-family: "El Messiri", serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navbar-logout-btn i {
+  font-size: 15px;
+  transform: scaleX(-1); /* عكس اتجاه أيقونة الباب ليناسب الاتجاه العربي */
+}
+
+.navbar-logout-btn:hover {
+  color: #ff8a93 !important;
+  background: rgba(255, 77, 94, 0.12);
+  border-color: rgba(255, 77, 94, 0.45);
+  box-shadow: 0 4px 15px rgba(255, 77, 94, 0.15);
+}
+
+/* في شاشات الجوال الصغيرة يظهر كأيقونة فقط للحفاظ على مساحة العنوان */
+@media (max-width: 480px) {
+  .navbar-logout-btn span {
+    display: none;
+  }
+  .navbar-logout-btn {
+    padding: 8px 11px;
+  }
+}
+
 /* ==========================================
    1. الإعدادات العامة والخطوط
    ========================================== */
@@ -553,7 +772,7 @@ body {
   z-index: 99;
   width: 40px;
   height: 40px;
-  font-size: 20px;
+  font-size: 23px;
   line-height: 37px;
   padding: 0;
   border-radius: 50%;
@@ -1057,4 +1276,151 @@ footer.footerEdit,
     opacity: 1;
     transform: scale(1.03);
   }
+}
+/* ==========================================
+   تخصيص القائمة الجانبية (Offcanvas) في الوضع النهاري
+   ========================================== */
+body.light-theme .offcanvas,
+body.light-theme .offcanvas.offcanvas-end,
+body.light-theme .offcanvas.offcanvas-start {
+  background-color: #ffffff !important;
+  color: #2b2b2b !important;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.15) !important;
+}
+
+body.light-theme .offcanvas-header {
+  background: linear-gradient(180deg, #f0f2f5 0%, #ffffff 100%) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-theme .offcanvas-title {
+  color: #1f1f1f !important;
+}
+
+body.light-theme .offcanvas-header .btn-close {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+  filter: none !important; /* لإعادة أيقونة الإغلاق للون الأسود */
+}
+
+/* العناوين الرئيسية داخل القائمة الجانبية */
+body.light-theme .editH6 {
+  color: #1f1f1f !important;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.06) 0%, transparent 100%) !important;
+  box-shadow: inset -3px 0 0 #353535 !important;
+}
+
+/* الأقسام المعطلة */
+body.light-theme .disabledCat {
+  color: rgba(0, 0, 0, 0.35) !important;
+  background: rgba(0, 0, 0, 0.03) !important;
+}
+
+/* الروابط داخل القائمة الجانبية */
+body.light-theme .ListManu a,
+body.light-theme .ulMainManue a,
+body.light-theme .detailsMainList a,
+body.light-theme .offcanvas-body a {
+  color: #333333 !important;
+}
+
+body.light-theme .ListManu a:hover,
+body.light-theme .ulMainManue a:hover,
+body.light-theme .detailsMainList a:hover,
+body.light-theme .offcanvas-body a:hover {
+  color: #000000 !important;
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* القوائم المنسدلة (details > summary) */
+body.light-theme .offcanvas-body details > summary,
+body.light-theme .detailsMainList summary,
+body.light-theme .ulMainManue summary,
+body.light-theme .offcanvas-body .ListManu summary {
+  color: #1f1f1f !important;
+  background: rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  box-shadow: inset -2.5px 0 0 rgba(0, 0, 0, 0.5) !important;
+}
+
+body.light-theme .offcanvas-body details > summary::after {
+  color: rgba(0, 0, 0, 0.6) !important;
+}
+
+body.light-theme .offcanvas-body details[open] > summary {
+  background: rgba(0, 0, 0, 0.07) !important;
+  border-color: rgba(0, 0, 0, 0.2) !important;
+  box-shadow: inset -3.5px 0 0 #1f1f1f !important;
+}
+
+body.light-theme .offcanvas-body details[open] > ul,
+body.light-theme .offcanvas-body details[open] > div {
+  border-right-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+/* بطاقات التذييل السفلية ("من نحن" و "حول الموسوعة") */
+body.light-theme .mainArFooter a,
+body.light-theme .mainArFooter > li > a {
+  color: #1f1f1f !important;
+  background: rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+body.light-theme .mainArFooter a:hover,
+body.light-theme .mainArFooter > li > a:hover {
+  color: #000000 !important;
+  background: rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(0, 0, 0, 0.3) !important;
+  box-shadow: inset -3.5px 0 0 #1f1f1f !important;
+}
+/* ==========================================
+   توضيح الأزرار وحقول الإدخال في الوضع النهاري
+   ========================================== */
+
+/* 1. أزرار تسجيل الدخول، إنشاء حساب، المتابعة كزائر، والإعدادات */
+body.light-theme .loginBtn,
+body.light-theme .modal-content .btn-secondary,
+body.light-theme #setPause,
+body.light-theme #setPlay,
+body.light-theme #logOffEnyclopedia,
+body.light-theme .EditSave {
+  color: #1f1f1f !important;
+  font-weight: 700 !important;
+  background: 
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(53, 53, 53, 0.25) 0%,
+      rgba(53, 53, 53, 0.25) 70%,
+      #353535 85%,
+      rgba(53, 53, 53, 0.25) 100%
+    ) border-box !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* تأثير التمرير بالماوس على الأزرار في الوضع النهاري */
+body.light-theme .loginBtn:hover,
+body.light-theme .modal-content .btn-secondary:hover,
+body.light-theme #setPause:hover,
+body.light-theme #setPlay:hover,
+body.light-theme #logOffEnyclopedia:hover,
+body.light-theme .EditSave:hover {
+  background: #353535 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16) !important;
+}
+
+/* 2. توضيح حدود حقول الإدخال (اسم المستخدم وكلمة المرور) */
+body.light-theme .form-control,
+body.light-theme .loginForm input {
+  background-color: #ffffff !important;
+  color: #1f1f1f !important;
+  border: 1.5px solid rgba(53, 53, 53, 0.28) !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-theme .form-control:focus,
+body.light-theme .loginForm input:focus {
+  border-color: #353535 !important;
+  box-shadow: 0 0 0 3px rgba(53, 53, 53, 0.12) !important;
 }
