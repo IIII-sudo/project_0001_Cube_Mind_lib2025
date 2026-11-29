@@ -30,11 +30,16 @@
             </h4>
         </a>
 
-        <!-- زر الخروج -->
-        <a href="index.html" class="navbar-logout-btn" title="تسجيل الخروج">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            <span>خروج</span>
-        </a>
+        <!-- أدوات الشريط العلوي: زر السحاب للمظهر + زر الخروج -->
+        <div class="navbar-actions">
+            <label class="theme-switch" title="تبديل الوضع الليلي / النهاري">
+                <input type="checkbox" id="themeToggleSwitch" onchange="toggleThemeSwitch(this)">
+                <span class="theme-slider">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </span>
+            </label>
+        </div>
     </div>
 </nav>
 
@@ -77,7 +82,7 @@
             </button>
 
             <p class="mt-4">◂ إلغاء الطلب والعودة إلى صفحة الدخول:</p>
-            <button type="button" class="btn btn-secondary loginBtn loginLink" onclick="getOut()">
+            <button type="button" class="btn btn-secondary loginBtn loginLink" onclick="getCancel()">
                 إلغاء
             </button>
         </div>

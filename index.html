@@ -21,16 +21,27 @@
         <img type="image/png" class="spinner" src="icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" alt="موسوعة الفن التشكيلي">
     </div>
 
-    <!-- الشريط العلوي -->
-    <nav class="navbar navbarEdit fixed-top bg-body-tertiary editNavbar" id="setNightMood">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">
-                <h4 class="navbarEdit navHeaderFontStyle">
-                    موسوعة الفن التشكيلي
-                </h4>
-            </a>
+<!-- الشريط العلوي -->
+<nav class="navbar navbarEdit fixed-top bg-body-tertiary editNavbar" id="setNightMood">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <h4 class="navbarEdit navHeaderFontStyle">
+                موسوعة الفن التشكيلي
+            </h4>
+        </a>
+
+        <!-- أدوات الشريط العلوي: زر السحاب للمظهر + زر الخروج -->
+        <div class="navbar-actions">
+            <label class="theme-switch" title="تبديل الوضع الليلي / النهاري">
+                <input type="checkbox" id="themeToggleSwitch" onchange="toggleThemeSwitch(this)">
+                <span class="theme-slider">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </span>
+            </label>
         </div>
-    </nav>
+    </div>
+</nav>
 
     <!-- المحتوى الرئيسي -->
     <main class="mt-5 pt-4 mb-5 pb-5">

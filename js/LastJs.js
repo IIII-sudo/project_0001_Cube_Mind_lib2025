@@ -305,7 +305,9 @@ function gestUser() {
     saveStorage("loginUsr", "randome");
     window.location.href = "main.html";
 }
-
+function getCancel() {
+    window.location.href = "index.html";
+}
 function getOut() {
     clearAllCookies();
     window.location.href = "index.html";
