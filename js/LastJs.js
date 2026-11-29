@@ -51,16 +51,27 @@ function clearAllCookies() {
 }
 
 // ==========================================
-// 2. شاشة تحميل الصفحة وتحديث السنة (مع حماية ضد التجمد)
+// 2. شاشة تحميل الصفحة والانتظار عند التحميل (مع حماية ضد التجمد)
 // ==========================================
+function showPageLoader() {
+    const loader = document.querySelector('.page-loader');
+    if (loader) {
+        loader.classList.remove('loader-hidden');
+        loader.style.display = 'flex';
+        loader.style.opacity = '1';
+        loader.style.visibility = 'visible';
+    }
+}
+
 function hidePageLoader() {
     const loader = document.querySelector('.page-loader');
     if (loader) {
-        loader.style.transition = 'opacity 0.5s ease';
+        loader.style.transition = 'opacity 0.4s ease, visibility 0.4s ease';
         loader.style.opacity = '0';
+        loader.style.visibility = 'hidden';
         setTimeout(() => {
             loader.style.display = 'none';
-        }, 500);
+        }, 400);
     }
     document.documentElement.style.overflow = 'auto';
     document.documentElement.style.height = 'auto';
@@ -68,8 +79,11 @@ function hidePageLoader() {
     document.body.style.height = 'auto';
 }
 
-window.addEventListener('load', () => setTimeout(hidePageLoader, 600));
+window.addEventListener('load', () => setTimeout(hidePageLoader, 500));
 setTimeout(hidePageLoader, 1500);
+
+// إخفاء شاشة الانتظار تلقائياً عند العودة للصفحة بزر الرجوع في المتصفح
+window.addEventListener('pageshow', hidePageLoader);
 
 document.addEventListener("DOMContentLoaded", function () {
     const yearElement = document.getElementById("year");
@@ -81,7 +95,17 @@ document.addEventListener("DOMContentLoaded", function () {
     if (mybutton && mybutton.classList.contains("fa-chevron-circle-up")) {
         mybutton.classList.replace("fa-chevron-circle-up", "fa-chevron-up");
     }
+
+    // تفعيل شاشة الانتظار عند الضغط على أي زر تحميل وإغلاقها تلقائياً بعد بدء التنزيل
+    const downloadButtons = document.querySelectorAll('.table .btn, .tableLink');
+    downloadButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+            showPageLoader();
+            setTimeout(hidePageLoader, 1500);
+        });
+    });
 });
+
 
 // ==========================================
 // 3. زر الصعود للأعلى (زر السحاب)
@@ -378,3 +402,32 @@ document.onkeydown = function (e) {
     if (e.ctrlKey && e.shiftKey && ["I", "C", "J"].includes(String.fromCharCode(e.keyCode))) return false;
     if (e.ctrlKey && ["U", "S"].includes(String.fromCharCode(e.keyCode))) return false;
 };
+// ==========================================
+// 8. إغلاق مودال الانتظار (#exampleModal2) تلقائياً بعد بدء التحميل
+// ==========================================
+function closeWaitModal() {
+    const waitModalEl = document.getElementById("exampleModal2");
+    if (!waitModalEl) return;
+
+    if (typeof bootstrap !== "undefined" && bootstrap.Modal) {
+        const modalInstance = bootstrap.Modal.getInstance(waitModalEl) || new bootstrap.Modal(waitModalEl);
+        modalInstance.hide();
+    } else {
+        waitModalEl.classList.remove("show");
+        waitModalEl.style.display = "none";
+        document.body.classList.remove("modal-open");
+        document.querySelectorAll(".modal-backdrop").forEach(el => el.remove());
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const waitModalEl = document.getElementById("exampleModal2");
+    if (waitModalEl) {
+        waitModalEl.addEventListener("shown.bs.modal", function () {
+            setTimeout(closeWaitModal, 1800);
+        });
+    }
+});
+
+// إغلاق المودال فوراً إذا عاد المستخدم للصفحة بزر الرجوع
+window.addEventListener("pageshow", closeWaitModal);

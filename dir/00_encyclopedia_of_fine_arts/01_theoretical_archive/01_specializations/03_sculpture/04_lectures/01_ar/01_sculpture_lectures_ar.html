@@ -27,16 +27,23 @@
             </h4>
         </a>
 
-        <!-- زر الخروج -->
-        <a onclick="logOff()" href="../../../../../../../index.html" class="navbar-logout-btn" title="تسجيل الخروج" >
-            <i class="fa-solid fa-right-from-bracket"></i>
-            <span>خروج</span>
-        </a>
-    </div>
-</nav>| المحاضرات</h4>
-          </a>
+        <!-- أدوات الشريط العلوي: زر السحاب للمظهر + زر الخروج -->
+        <div class="navbar-actions">
+            <label class="theme-switch" title="تبديل الوضع الليلي / النهاري">
+                <input type="checkbox" id="themeToggleSwitch" onchange="toggleThemeSwitch(this)">
+                <span class="theme-slider">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </span>
+            </label>
+
+            <button type="button" onclick="logOff()" class="navbar-logout-btn" title="تسجيل الخروج">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>خروج</span>
+            </button>
         </div>
-      </nav>
+    </div>
+</nav>
       <br>
       <br>
       <br>
