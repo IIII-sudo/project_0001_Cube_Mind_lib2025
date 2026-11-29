@@ -1526,3 +1526,11 @@ body.light-theme .modal-content2 .spinner-border {
 body.light-theme .downloadTextUser {
   color: #1f1f1f !important;
 }
+/* منع ظهور اللودر مرة أخرى بعد تحميل الصفحة والاكتفاء بمودال الانتظار */
+.page-loader.loader-hidden,
+.page-loader[style*="display: none"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

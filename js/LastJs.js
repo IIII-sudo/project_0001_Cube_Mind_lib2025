@@ -66,18 +66,43 @@ function showPageLoader() {
 function hidePageLoader() {
     const loader = document.querySelector('.page-loader');
     if (loader) {
-        loader.style.transition = 'opacity 0.4s ease, visibility 0.4s ease';
+        loader.style.transition = 'opacity 0.5s ease';
         loader.style.opacity = '0';
-        loader.style.visibility = 'hidden';
         setTimeout(() => {
             loader.style.display = 'none';
-        }, 400);
+            loader.classList.add('loader-hidden');
+        }, 500);
     }
     document.documentElement.style.overflow = 'auto';
     document.documentElement.style.height = 'auto';
     document.body.style.overflow = 'auto';
     document.body.style.height = 'auto';
 }
+
+// منع ظهور اللودر وإغلاق مودال الانتظار تلقائياً عند الضغط على زر التحميل
+document.addEventListener("DOMContentLoaded", function () {
+    const downloadTriggers = document.querySelectorAll('[data-bs-target="#exampleModal2"], .table .btn, .tableLink');
+    downloadTriggers.forEach(btn => {
+        btn.addEventListener('click', function () {
+            // إبقاء اللودر مخفياً تماماً
+            const loader = document.querySelector('.page-loader');
+            if (loader) {
+                loader.style.display = 'none';
+                loader.classList.add('loader-hidden');
+            }
+
+            // إغلاق مودال "يرجى الإنتظار..." تلقائياً بعد بدء التحميل بـ 1.8 ثانية
+            setTimeout(() => {
+                const waitModalEl = document.getElementById("exampleModal2");
+                if (waitModalEl && typeof bootstrap !== "undefined") {
+                    const instance = bootstrap.Modal.getInstance(waitModalEl);
+                    if (instance) instance.hide();
+                }
+            }, 1800);
+        });
+    });
+});
+
 
 window.addEventListener('load', () => setTimeout(hidePageLoader, 500));
 setTimeout(hidePageLoader, 1500);
