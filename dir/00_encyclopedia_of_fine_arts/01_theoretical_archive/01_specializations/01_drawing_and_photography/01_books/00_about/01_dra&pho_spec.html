@@ -33,26 +33,21 @@
             </h4>
         </a>
 
-        <!-- زر الخروج -->
-        <a onclick="logOff()" href="../../../../../../../index.html" class="navbar-logout-btn" title="تسجيل الخروج" >
-            <i class="fa-solid fa-right-from-bracket"></i>
-            <span>خروج</span>
-        </a>
-    </div>
-</nav>|<!-- الشريط العلوي -->
-<nav class="navbar navbarEdit fixed-top bg-body-tertiary editNavbar" id="setNightMood">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="#">
-            <h4 class="navbarEdit navHeaderFontStyle">
-                موسوعة الفن التشكيلي
-            </h4>
-        </a>
+        <!-- أدوات الشريط العلوي: زر السحاب للمظهر + زر الخروج -->
+        <div class="navbar-actions">
+            <label class="theme-switch" title="تبديل الوضع الليلي / النهاري">
+                <input type="checkbox" id="themeToggleSwitch" onchange="toggleThemeSwitch(this)">
+                <span class="theme-slider">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </span>
+            </label>
 
-        <!-- زر الخروج -->
-        <a onclick="logOff()" href="../../../../../../../index.html" class="navbar-logout-btn" title="تسجيل الخروج" >
-            <i class="fa-solid fa-right-from-bracket"></i>
-            <span>خروج</span>
-        </a>
+            <button type="button" onclick="logOff()" class="navbar-logout-btn" title="تسجيل الخروج">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>خروج</span>
+            </button>
+        </div>
     </div>
 </nav>
       <br>
@@ -626,10 +621,10 @@
       </div>
         <div class="offcanvas-header EditMainFooter">
             <ul class="mainArFooter">
-              <a href="../../../../../../../aboutUs.html">
+              <a href="/aboutUs.html">
                 <li>&#9668; من نحن</li>
               </a>
-              <a href="../../../../../../../aboutEncyclopedia.html">
+              <a href="/aboutEncyclopedia.html">
                 <li>&#9668; حول الموسوعة</li>
               </a>
             </ul>
