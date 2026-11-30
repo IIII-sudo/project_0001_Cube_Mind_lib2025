@@ -764,33 +764,32 @@ body {
   box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
 }
 
+/* ==========================================
+   زر الصعود للأعلى (تصميم هادئ وبسيط)
+   ========================================== */
 #myBtn {
   display: none;
   position: fixed;
   bottom: 110px;
   left: 20px;
   z-index: 99;
-  width: 40px;
-  height: 40px;
-  font-size: 23px;
-  line-height: 37px;
+  width: 42px;
+  height: 42px;
+  font-size: 20px;
+  line-height: 40px;
   padding: 0;
   border-radius: 50%;
-  border: 1.5px solid transparent !important;
   outline: none;
   cursor: pointer;
-  color: #ffffff !important;
-  background: 
-    linear-gradient(#353535, #4d4d4d) padding-box,
-    conic-gradient(
-      from var(--border-angle),
-      rgba(255, 255, 255, 0.06) 0%,
-      rgba(255, 255, 255, 0.06) 65%,
-      #ffffff 85%,
-      rgba(255, 255, 255, 0.06) 100%
-    ) border-box !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
-  animation: metalBorderShine 3.5s linear infinite;
+  
+  /* ألوان هادئة في الوضع الليلي */
+  color: rgba(255, 255, 255, 0.85) !important;
+  background-color: #3f3f3f !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  
+  /* انتقال ناعم بدلاً من الحركة المستمرة */
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 #myBtn::before {
@@ -798,6 +797,30 @@ body {
   width: 100%;
   height: 100%;
   text-align: center;
+}
+
+/* تأثير هادئ عند تمرير المؤشر */
+#myBtn:hover {
+  background-color: #4a4a4a !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+/* توافق الزر مع الوضع النهاري */
+body.light-theme #myBtn {
+  background-color: #ffffff !important;
+  color: #353535 !important;
+  border: 1.5px solid rgba(0, 0, 0, 0.15) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme #myBtn:hover {
+  background-color: #f4f5f7 !important;
+  border-color: rgba(0, 0, 0, 0.3) !important;
+  color: #000000 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
 /* ==========================================
@@ -1538,4 +1561,250 @@ body.light-theme .downloadTextUser {
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;
+}
+/* ==========================================
+   تصميم بطاقة المؤسس والسيرة الذاتية
+   ========================================== */
+.founder-card {
+  direction: rtl;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 35px;
+  background-color: #3d3d3d;
+  color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 35px 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.founder-info {
+  flex: 1;
+}
+
+/* رأس البطاقة */
+.founder-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+}
+
+.founder-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.12);
+  border: 1px solid rgba(230, 200, 138, 0.3);
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.founder-name {
+  font-weight: 700;
+  font-size: 26px;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.founder-title {
+  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+}
+
+/* النبذة التعريفية */
+.founder-bio {
+  font-size: 17.5px;
+  line-height: 1.9;
+  margin-bottom: 24px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* قسم السيرة الذاتية */
+.cv-heading {
+  font-weight: 700;
+  font-size: 18.5px;
+  color: #ffffff;
+  padding: 8px 16px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
+  box-shadow: inset -3.5px 0 0 #e6c88a;
+}
+
+.cv-heading i {
+  color: #e6c88a;
+  margin-left: 8px;
+}
+
+.cv-list {
+  list-style: none;
+  padding: 0 10px 0 0;
+  margin: 0 0 24px 0;
+}
+
+.cv-list li {
+  position: relative;
+  padding-right: 22px;
+  margin-bottom: 10px;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cv-list li::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 11px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #e6c88a;
+  box-shadow: 0 0 8px rgba(230, 200, 138, 0.6);
+}
+
+/* روابط التواصل */
+.founder-social {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.founder-social > span {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.founder-social .linkSocialMedia {
+  margin-top: 0;
+  padding: 0;
+}
+
+/* دائرة الصورة الشخصية على اليسار */
+.founder-avatar-section {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.founder-avatar-ring {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  padding: 5px;
+  border: 2px solid transparent;
+  background: 
+    linear-gradient(#353535, #353535) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(230, 200, 138, 0.2) 0%,
+      rgba(230, 200, 138, 0.2) 65%,
+      #ffffff 85%,
+      rgba(230, 200, 138, 0.2) 100%
+    ) border-box;
+  animation: metalBorderShine 4s linear infinite;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+.founder-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* التجاوب مع شاشات الجوال */
+@media (max-width: 768px) {
+  .founder-card {
+    flex-direction: column-reverse;
+    align-items: center;
+    padding: 25px 20px;
+    text-align: right;
+  }
+
+  .founder-avatar-ring {
+    width: 165px;
+    height: 165px;
+  }
+
+  .founder-header {
+    text-align: center;
+  }
+
+  .founder-social {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================
+   توافق البطاقة مع الوضع النهاري (light-theme)
+   ========================================== */
+body.light-theme .founder-card {
+  background-color: #ffffff !important;
+  color: #2b2b2b !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-theme .founder-header,
+body.light-theme .founder-social {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-theme .founder-badge {
+  color: #9c7225 !important;
+  background: rgba(156, 114, 37, 0.1) !important;
+  border-color: rgba(156, 114, 37, 0.3) !important;
+}
+
+body.light-theme .founder-name,
+body.light-theme .cv-heading {
+  color: #1f1f1f !important;
+}
+
+body.light-theme .founder-title {
+  color: #666666 !important;
+}
+
+body.light-theme .founder-bio,
+body.light-theme .cv-list li {
+  color: #333333 !important;
+}
+
+body.light-theme .cv-heading {
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.05) 0%, transparent 100%) !important;
+  box-shadow: inset -3.5px 0 0 #353535 !important;
+}
+
+body.light-theme .cv-heading i {
+  color: #9c7225 !important;
+}
+
+body.light-theme .cv-list li::before {
+  background-color: #353535 !important;
+  box-shadow: none !important;
+}
+
+body.light-theme .founder-avatar-ring {
+  background: 
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(53, 53, 53, 0.2) 0%,
+      rgba(53, 53, 53, 0.2) 65%,
+      #353535 85%,
+      rgba(53, 53, 53, 0.2) 100%
+    ) border-box !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12) !important;
 }
