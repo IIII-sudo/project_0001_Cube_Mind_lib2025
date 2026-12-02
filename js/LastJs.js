@@ -906,3 +906,76 @@ const updateEl = document.getElementById("lastUpdateDate");
 if (updateEl && window.encyclopediaLastUpdate) {
     updateEl.innerHTML = `<i class="fa-regular fa-calendar-check"></i> آخر تحديث: <b dir="ltr">${window.encyclopediaLastUpdate}</b>`;
 }
+// ==========================================
+// 11. إضافة أيقونات بطاقة الإحصائيات تلقائياً لعناصر القائمة الرئيسية
+// ==========================================
+document.addEventListener("DOMContentLoaded", function () {
+    const menuItems = document.querySelectorAll(".offcanvas-body summary, .offcanvas-body .editH6, .ListManu summary");
+
+    menuItems.forEach(item => {
+        if (item.querySelector(".menu-stat-icon")) return;
+
+        // استخراج النص الصافي للعنوان
+        const rawText = item.textContent.replace("للأعضاء", "").trim();
+        const normText = normalizeArabicText(rawText);
+
+        let iconClass = "";
+
+        // نفس أيقونات بطاقة الإحصائيات بالضبط
+        if (normText === "كتب") {
+            iconClass = "fa-solid fa-book";
+        } else if (normText === "ابحاث") {
+            iconClass = "fa-solid fa-microscope";
+        } else if (normText === "دراسات") {
+            iconClass = "fa-solid fa-file-lines";
+        } else if (normText === "محاضرات") {
+            iconClass = "fa-solid fa-chalkboard-user";
+        } else if (normText === "مجلات" || normText === "مقالات" || normText === "متفرقات") {
+            iconClass = "fa-solid fa-newspaper";
+        } 
+        // أيقونات مناسبة للفئات الرئيسية والتخصصات
+        else if (normText.includes("الارشيف النظري")) {
+            iconClass = "fa-solid fa-landmark";
+        } else if (normText === "الاختصاصات") {
+            iconClass = "fa-solid fa-layer-group";
+        } else if (normText === "التقانات") {
+            iconClass = "fa-solid fa-compass-drafting";
+        } else if (normText === "الفكر") {
+            iconClass = "fa-solid fa-brain";
+        } else if (normText.includes("الرسم")) {
+            iconClass = "fa-solid fa-palette";
+        } else if (normText.includes("الحفر")) {
+            iconClass = "fa-solid fa-stamp";
+        } else if (normText.includes("النحت")) {
+            iconClass = "fa-solid fa-monument";
+        } else if (normText.includes("التشريح")) {
+            iconClass = "fa-solid fa-child-reaching";
+        } else if (normText.includes("اللون")) {
+            iconClass = "fa-solid fa-droplet";
+        } else if (normText.includes("ترميم")) {
+            iconClass = "fa-solid fa-screwdriver-wrench";
+        } else if (normText.includes("التصميم")) {
+            iconClass = "fa-solid fa-pen-ruler";
+        } else if (normText.includes("الفلسفه")) {
+            iconClass = "fa-solid fa-scale-balanced";
+        } else if (normText.includes("التاريخ")) {
+            iconClass = "fa-solid fa-hourglass-half";
+        }
+
+        if (iconClass) {
+            // تغليف النص الأصلي بـ span للحفاظ على ترتيب العناصر مع شارة (للأعضاء) وسهم الفتح
+            const badge = item.querySelector(".member-badge");
+            if (badge) badge.remove();
+
+            const cleanLabel = item.textContent.trim();
+            item.innerHTML = `
+                <span class="menu-label-group">
+                    <span class="menu-stat-icon"><i class="${iconClass}"></i></span>
+                    <span>${cleanLabel}</span>
+                </span>
+            `;
+
+            if (badge) item.appendChild(badge);
+        }
+    });
+});

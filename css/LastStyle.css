@@ -2519,3 +2519,42 @@ body.light-theme .last-update-badge {
   background: rgba(156, 114, 37, 0.09);
   border-color: rgba(156, 114, 37, 0.28);
 }
+/* ==========================================
+   تنسيق أيقونات القائمة الرئيسية بنفس نمط بطاقة الإحصائيات
+   ========================================== */
+.menu-label-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-stat-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.12);
+  border: 1px solid rgba(230, 200, 138, 0.25);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+summary:hover .menu-stat-icon {
+  background: rgba(230, 200, 138, 0.22);
+  transform: scale(1.06);
+}
+
+/* التوافق مع الوضع النهاري */
+body.light-theme .menu-stat-icon {
+  color: #9c7225;
+  background: rgba(156, 114, 37, 0.1);
+  border-color: rgba(156, 114, 37, 0.25);
+}
+
+body.light-theme summary:hover .menu-stat-icon {
+  background: rgba(156, 114, 37, 0.18);
+}
