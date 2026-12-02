@@ -604,7 +604,7 @@ document.addEventListener("DOMContentLoaded", function () {
 window.addEventListener("pageshow", closeWaitModal);
 
 // ==========================================
-// 9. نظام البحث الشامل والانتقال الآني للكتب والأقسام
+// 9. نظام البحث الشامل والانتقال الآني للكتب والأقسام (مع حماية الصلاحيات)
 // ==========================================
 
 function normalizeArabicText(text) {
@@ -619,6 +619,27 @@ function normalizeArabicText(text) {
         .trim();
 }
 
+// دالة تحقق صارمة: هل العنصر مسموح به للزوار؟ (الكتب والمتفرقات فقط)
+function isStrictlyAllowedForGuest(item) {
+    const fullText = normalizeArabicText(`${item.title || ""} ${item.section || ""} ${item.url || ""}`);
+
+    // 1. حظر فوري لأي كلمة تدل على الأقسام المقيدة للأعضاء
+    const forbiddenKeywords = [
+        "ابحاث", "بحث", "دراسات", "دراسه", "محاضرات", "محاضره",
+        "research", "stud", "lecture", "paper", "thesis"
+    ];
+    if (forbiddenKeywords.some(word => fullText.includes(word))) {
+        return false;
+    }
+
+    // 2. السماح حصرياً إذا كان ضمن الكتب أو المتفرقات (مجلات / مقالات)
+    const allowedKeywords = [
+        "كتب", "كتاب", "متفرقات", "مجلات", "مجله", "مقالات", "مقال",
+        "book", "misc", "magazine", "article"
+    ];
+    return allowedKeywords.some(word => fullText.includes(word));
+}
+
 // استخراج روابط الأقسام من القائمة الرئيسية في الصفحة
 function collectMenuSections() {
     const items = [];
@@ -630,7 +651,7 @@ function collectMenuSections() {
         const href = link.getAttribute("href");
         if (!href || href === "#" || href.startsWith("javascript:") || href.includes("index.html")) return;
 
-        const isRestricted = Boolean(
+        const isRestrictedByDom = Boolean(
             link.closest('[id^="x"]') ||
             link.closest('.members-only-locked') ||
             link.id.startsWith("x")
@@ -653,13 +674,14 @@ function collectMenuSections() {
 
         if (!seenUrls.has(uniqueKey) && linkTitle) {
             seenUrls.add(uniqueKey);
-            items.push({
+            const candidate = {
                 title: fullTitle,
                 section: pathParts.length > 0 ? `قسم: ${pathParts[0]}` : "القائمة الرئيسية",
                 url: href,
-                guestAllowed: !isRestricted,
                 isBookFile: false
-            });
+            };
+            candidate.guestAllowed = !isRestrictedByDom && isStrictlyAllowedForGuest(candidate);
+            items.push(candidate);
         }
     });
 
@@ -672,7 +694,22 @@ document.addEventListener("DOMContentLoaded", function () {
     const clearBtn = document.getElementById("clearSearchBtn");
     const scopeBadge = document.getElementById("searchScopeBadge");
 
-    // 1. تمييز الكتاب تلقائياً عند الانتقال لصفحة القسم من البحث
+    const isAdminMember = (readStorage("loginUsr") === "adminMohammadOdayNeen");
+
+    // حماية إضافية: منع الزائر من فتح أي صفحة مقيدة حتى لو امتلك رابطها المباشر
+    if (!isAdminMember && !window.location.pathname.endsWith("index.html") && !window.location.pathname.endsWith("main.html")) {
+        const pageHeader = document.querySelector(".headerCatygoryName");
+        const pageTitleText = pageHeader ? pageHeader.textContent : "";
+        const currentPageObj = { title: document.title, section: pageTitleText, url: window.location.href };
+        
+        // التحقق فقط إذا كانت الصفحة صفحة جدول محتويات
+        if (pageHeader && !isStrictlyAllowedForGuest(currentPageObj)) {
+            window.location.href = "main.html";
+            return;
+        }
+    }
+
+    // تمييز الكتاب تلقائياً عند الانتقال لصفحة القسم من البحث
     const urlParams = new URLSearchParams(window.location.search);
     const highlightQuery = urlParams.get("find");
     if (highlightQuery) {
@@ -690,19 +727,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!searchInput || !resultsBox) return;
 
-    const isAdminMember = (readStorage("loginUsr") === "adminMohammadOdayNeen");
-
     setTimeout(() => {
-        // دمج الكتب المستخرجة من search-index.js مع أقسام القائمة
+        // دمج الكتب المستخرجة مع تطبيق الفحص الصارم لصلاحية الزائر على كل عنصر
         const booksFromIndex = (window.encyclopediaFullIndex || []).map(item => ({
             ...item,
+            guestAllowed: isStrictlyAllowedForGuest(item),
             isBookFile: true
         }));
         const menuSections = collectMenuSections();
         const combinedDatabase = [...booksFromIndex, ...menuSections];
 
-        // تصفية حسب الصلاحية (الأعضاء: الكل | الزوار: الكتب والمتفرقات فقط)
-        const allowedItems = combinedDatabase.filter(item => isAdminMember || item.guestAllowed);
+        // تصفية صارمة: العضو يرى الكل، الزائر يرى المسموح به فقط
+        const allowedItems = combinedDatabase.filter(item => isAdminMember || item.guestAllowed === true);
 
         if (scopeBadge) {
             if (isAdminMember) {
@@ -729,6 +765,9 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             const matched = allowedItems.filter(item => {
+                // إعادة التحقق من الصلاحية لحظة البحث كطبقة أمان إضافية
+                if (!isAdminMember && !isStrictlyAllowedForGuest(item)) return false;
+
                 const normTitle = normalizeArabicText(item.title);
                 const normSection = normalizeArabicText(item.section);
                 return normTitle.includes(normalizedQuery) || normSection.includes(normalizedQuery);
@@ -769,12 +808,12 @@ function renderInstantResults(results, isAdminMember) {
 
     if (results.length === 0) {
         const guestHint = !isAdminMember
-            ? `<small class="d-block mt-1 opacity-75">ملاحظة: البحث للزوار يقتصر على الكتب والمتفرقات فقط.</small>`
+            ? `<small class="d-block mt-1 opacity-75">هذا القسم أو الملف متاح للأعضاء المسجلين فقط. البحث للزوار يقتصر على الكتب والمتفرقات.</small>`
             : "";
         resultsBox.innerHTML = `
             <div class="search-empty-state">
-                <i class="fa-regular fa-folder-open"></i>
-                <span>لا توجد نتائج مطابقة</span>
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>لا توجد نتائج متاحة ضمن صلاحياتك</span>
                 ${guestHint}
             </div>
         `;
@@ -795,6 +834,8 @@ function renderInstantResults(results, isAdminMember) {
         `;
     }).join("");
 }
+
+
 // ==========================================
 // 10. حساب وعرض إحصائيات المكتبة تلقائياً
 // ==========================================
