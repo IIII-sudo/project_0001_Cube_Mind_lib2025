@@ -88,9 +88,14 @@
 </div>
 <!-- البطاقة الإحصائية لمحتويات المكتبة -->
 <div class="alert alert-light textPragraph" role="alert">
-  <h4 class="headerAlertPragraph"><strong>◄ إحصائيات محتويات المكتبة:</strong></h4>
+  <div class="stats-header-bar">
+    <h4 class="headerAlertPragraph mb-0"><strong>◄ إحصائيات محتويات المكتبة:</strong></h4>
+    <span class="last-update-badge" id="lastUpdateDate">
+      <i class="fa-regular fa-calendar-check"></i> آخر تحديث: <b dir="ltr">2026 / 12 / 02</b>
+    </span>
+  </div>
 
-  <div class="library-stats-grid">
+  <div class="library-stats-grid mt-3">
     <!-- الكتب -->
     <div class="stat-card">
       <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
@@ -146,6 +151,7 @@
     </div>
   </div>
 </div>
+
 
 <button onclick="topFunction()" id="myBtn" title="Go to top" class="fa-solid fa-bookmark" aria-hidden="true"></button>
 

@@ -902,3 +902,7 @@ document.addEventListener("DOMContentLoaded", function () {
     animateStatCounter(document.getElementById("statMiscCount"), miscCount);
     animateStatCounter(document.getElementById("statTotalCount"), totalCount);
 });
+const updateEl = document.getElementById("lastUpdateDate");
+if (updateEl && window.encyclopediaLastUpdate) {
+    updateEl.innerHTML = `<i class="fa-regular fa-calendar-check"></i> آخر تحديث: <b dir="ltr">${window.encyclopediaLastUpdate}</b>`;
+}

@@ -28,6 +28,8 @@ Get-ChildItem -Recurse -Filter *.html | Where-Object { $_.Name -notin @('index.h
 }; ^
 $json = $items | ConvertTo-Json -Depth 4; ^
 if (-not $json) { $json = '[]'; } ^
-[System.IO.File]::WriteAllText(\"$root\search-index.js\", \"window.encyclopediaFullIndex = $json;\", [System.Text.Encoding]::UTF8); ^
-Write-Host \"تم تحديث الفهرس بنجاح! العدد الكلي: $($items.Count) ملف.\" -ForegroundColor Green"
+$todayDate = Get-Date -Format 'yyyy / MM / dd'; ^
+$jsContent = \"window.encyclopediaFullIndex = $json;`r`nwindow.encyclopediaLastUpdate = '$todayDate';\"; ^
+[System.IO.File]::WriteAllText(\"$root\search-index.js\", $jsContent, [System.Text.Encoding]::UTF8); ^
+Write-Host \"تم تحديث الفهرس بنجاح! العدد الكلي: $($items.Count) ملف | تاريخ التحديث: $todayDate\" -ForegroundColor Green"
 pause

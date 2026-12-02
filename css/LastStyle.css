@@ -2483,3 +2483,39 @@ body {
   display: none !important;
   pointer-events: none !important;
 }
+/* ==========================================
+   تنسيق شارة تاريخ آخر تحديث في بطاقة الإحصائيات
+   ========================================== */
+.stats-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stats-header-bar .headerAlertPragraph {
+  flex: 1;
+  min-width: 240px;
+}
+
+.last-update-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.1);
+  border: 1px solid rgba(230, 200, 138, 0.3);
+}
+
+/* التوافق مع الوضع النهاري */
+body.light-theme .last-update-badge {
+  color: #9c7225;
+  background: rgba(156, 114, 37, 0.09);
+  border-color: rgba(156, 114, 37, 0.28);
+}
