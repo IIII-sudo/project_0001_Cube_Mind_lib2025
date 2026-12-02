@@ -182,14 +182,35 @@ document.addEventListener("DOMContentLoaded", function () {
 // 5. إدارة الصلاحيات، الصوت، والمظهر عند تحميل الصفحة
 // ==========================================
 function toggleAdminElements(displayStyle) {
+    const isGuest = (displayStyle === "none");
+
     for (let count = 1; count <= 27; count++) {
         const elementId = "x".repeat(count);
         const el = document.getElementById(elementId);
-        if (el) {
-            el.style.display = displayStyle;
+        if (!el) continue;
+
+        // إبقاء القسم ظاهراً دائماً
+        el.style.display = "block";
+
+        if (isGuest) {
+            el.classList.add("members-only-locked");
+
+            // تحديد العنوان الرئيسي للقسم (summary أو الرابط المباشر) لإضافة الشارة بجانبه
+            const targetLabel = el.querySelector(":scope > summary") || el.querySelector(":scope > a") || el;
+            if (targetLabel && !targetLabel.querySelector(".member-badge")) {
+                const badge = document.createElement("span");
+                badge.className = "member-badge";
+                badge.textContent = "للأعضاء";
+                targetLabel.appendChild(badge);
+            }
+        } else {
+            el.classList.remove("members-only-locked");
+            const badge = el.querySelector(".member-badge");
+            if (badge) badge.remove();
         }
     }
 }
+
 
 window.addEventListener("load", function () {
     const setPause = document.getElementById("setPause");
@@ -435,15 +456,62 @@ function getCancel() {
     window.location.href = "index.html";
 }
 
-function getOut() {
+function confirmLogoutAction() {
     clearAllCookies();
     window.location.href = "index.html";
 }
 
-function logOff() {
-    clearAllCookies();
-    window.location.href = "index.html";
+function showLogoutConfirmModal() {
+    let overlay = document.getElementById("customLogoutModal");
+
+    if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "customLogoutModal";
+        overlay.className = "logout-modal-overlay";
+        overlay.innerHTML = `
+            <div class="logout-modal-box" role="dialog" aria-modal="true">
+                <div class="logout-modal-icon">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </div>
+                <h5 class="logout-modal-title">هل تريد تسجيل الخروج؟</h5>
+                <div class="logout-modal-actions">
+                    <button type="button" id="confirmLogoutBtn" class="logout-btn-confirm">متابعة</button>
+                    <button type="button" id="cancelLogoutBtn" class="logout-btn-cancel">إلغاء</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+
+        // زر متابعة
+        document.getElementById("confirmLogoutBtn").addEventListener("click", confirmLogoutAction);
+
+        // زر إلغاء
+        document.getElementById("cancelLogoutBtn").addEventListener("click", () => {
+            overlay.classList.remove("show");
+        });
+
+        // الإغلاق عند الضغط خارج الصندوق
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) {
+                overlay.classList.remove("show");
+            }
+        });
+    }
+
+    // إظهار النافذة بسلاسة
+    requestAnimationFrame(() => {
+        overlay.classList.add("show");
+    });
 }
+
+function getOut() {
+    showLogoutConfirmModal();
+}
+
+function logOff() {
+    showLogoutConfirmModal();
+}
+
 
 function getSignUp() {
     const getname = document.getElementById("getfullname");

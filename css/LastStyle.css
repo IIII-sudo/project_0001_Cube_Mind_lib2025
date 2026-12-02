@@ -765,7 +765,7 @@ body {
 }
 
 /* ==========================================
-   زر الصعود للأعلى (تصميم هادئ وبسيط)
+   زر الصعود للأعلى (بحواف لامعة متحركة)
    ========================================== */
 #myBtn {
   display: none;
@@ -781,15 +781,23 @@ body {
   border-radius: 50%;
   outline: none;
   cursor: pointer;
-  
-  /* ألوان هادئة في الوضع الليلي */
+
+  /* الحفاظ على ألوان الوضع الليلي + الحافة اللامعة المتحركة */
   color: rgba(255, 255, 255, 0.85) !important;
-  background-color: #3f3f3f !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+  border: 1.5px solid transparent !important;
+  background: 
+    linear-gradient(#3f3f3f, #3f3f3f) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.12) 68%,
+      #ffffff 85%,
+      rgba(255, 255, 255, 0.12) 100%
+    ) border-box !important;
+  animation: metalBorderShine 3.5s linear infinite;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  
-  /* انتقال ناعم بدلاً من الحركة المستمرة */
-  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
 }
 
 #myBtn::before {
@@ -799,137 +807,52 @@ body {
   text-align: center;
 }
 
-/* تأثير هادئ عند تمرير المؤشر */
+/* تأثير التمرير في الوضع الليلي */
 #myBtn:hover {
-  background-color: #4a4a4a !important;
-  border-color: rgba(255, 255, 255, 0.35) !important;
   color: #ffffff !important;
+  background: 
+    linear-gradient(#4a4a4a, #4a4a4a) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.2) 65%,
+      #ffffff 85%,
+      rgba(255, 255, 255, 0.2) 100%
+    ) border-box !important;
   transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
-/* توافق الزر مع الوضع النهاري */
+/* توافق الزر مع الوضع النهاري مع الحافة اللامعة */
 body.light-theme #myBtn {
-  background-color: #ffffff !important;
   color: #353535 !important;
-  border: 1.5px solid rgba(0, 0, 0, 0.15) !important;
+  border: 1.5px solid transparent !important;
+  background: 
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(53, 53, 53, 0.2) 0%,
+      rgba(53, 53, 53, 0.2) 68%,
+      #353535 85%,
+      rgba(53, 53, 53, 0.2) 100%
+    ) border-box !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 body.light-theme #myBtn:hover {
-  background-color: #f4f5f7 !important;
-  border-color: rgba(0, 0, 0, 0.3) !important;
   color: #000000 !important;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  background: 
+    linear-gradient(#f4f5f7, #f4f5f7) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(53, 53, 53, 0.3) 0%,
+      rgba(53, 53, 53, 0.3) 65%,
+      #000000 85%,
+      rgba(53, 53, 53, 0.3) 100%
+    ) border-box !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
 }
 
-/* ==========================================
-   6. نافذة الإعدادات (Modals)
-   ========================================== */
-.modal {
-  direction: rtl;
-  margin-top: 80px;
-}
-
-.modal-backdrop {
-  background-color: rgba(0, 0, 0, 0.72) !important;
-}
-
-.modal-backdrop.show {
-  opacity: 1 !important;
-}
-
-.modal-content {
-  background: linear-gradient(145deg, #3c3c3c 0%, #2d2d2d 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
-}
-
-.modal-header {
-  background: rgba(0, 0, 0, 0.2) !important;
-  color: #ffffff !important;
-  padding: 18px 24px !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-}
-
-.modal-header h4,
-.modal-title {
-  font-weight: 700 !important;
-  font-size: 20px !important;
-  color: #ffffff !important;
-  margin: 0;
-}
-
-.modal-body {
-  padding: 24px 28px !important;
-}
-
-.modal-body > ul {
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-.modal-body > ul > li {
-  list-style: none;
-  margin: 0 0 20px 0 !important;
-  padding: 0 0 20px 0 !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  font-weight: 600;
-  font-size: 16.5px;
-  color: rgba(255, 255, 255, 0.9) !important;
-}
-
-.modal-body > ul > li:last-child {
-  margin-bottom: 0 !important;
-  padding-bottom: 0 !important;
-  border-bottom: none !important;
-}
-
-.modal-content .btn-secondary,
-#setPause,
-#setPlay,
-#logOffEnyclopedia,
-.EditSave {
-  width: 100% !important;
-  margin-top: 8px !important;
-  padding: 11px 16px !important;
-  font-size: 16px !important;
-  font-weight: 600 !important;
-  border-radius: 10px !important;
-  color: #ffffff !important;
-  text-align: center;
-}
-
-.modal-content .btn-secondary *,
-#setPause *,
-#setPlay *,
-#logOffEnyclopedia *,
-.EditSave * {
-  color: #ffffff !important;
-}
-
-.modal-footer {
-  background: rgba(0, 0, 0, 0.15) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  padding: 16px 24px !important;
-}
-
-.modal-footer .EditSave,
-.modal-footer .btn-secondary {
-  margin-top: 0 !important;
-}
-
-#setPause,
-#logOffEnyclopedia {
-  display: block;
-}
-
-#setPlay,
-#setLight {
-  display: none;
-}
 /* ==========================================
    7. واجهة تسجيل الدخول والحقول (index.html)
    ========================================== */
@@ -1807,4 +1730,399 @@ body.light-theme .founder-avatar-ring {
       rgba(53, 53, 53, 0.2) 100%
     ) border-box !important;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12) !important;
+}
+/* ==========================================
+   تنسيق الأقسام المقيدة (للأعضاء فقط)
+   ========================================== */
+.members-only-locked {
+  opacity: 0.45 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  cursor: not-allowed !important;
+}
+
+.members-only-locked > summary,
+.members-only-locked > a {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: none !important;
+}
+
+/* إخفاء سهم الفتح في القوائم المقفلة */
+.members-only-locked > summary::after {
+  display: none !important;
+}
+
+/* شارة (للأعضاء) */
+.member-badge {
+  display: inline-block;
+  margin-right: auto;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 12px;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.14);
+  border: 1px solid rgba(230, 200, 138, 0.35);
+}
+
+/* التوافق مع الوضع النهاري */
+body.light-theme .members-only-locked > summary,
+body.light-theme .members-only-locked > a {
+  background: rgba(0, 0, 0, 0.03) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+body.light-theme .member-badge {
+  color: #9c7225;
+  background: rgba(156, 114, 37, 0.12);
+  border-color: rgba(156, 114, 37, 0.35);
+}
+/* ==========================================
+   نافذة تأكيد تسجيل الخروج المنبثقة
+   ========================================== */
+.logout-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  direction: rtl;
+}
+
+.logout-modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.logout-modal-box {
+  width: 100%;
+  max-width: 360px;
+  background: linear-gradient(145deg, #3c3c3c 0%, #2b2b2b 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  transform: scale(0.92);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logout-modal-overlay.show .logout-modal-box {
+  transform: scale(1);
+}
+
+.logout-modal-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #ff8a93;
+  background: rgba(255, 77, 94, 0.12);
+  border: 1px solid rgba(255, 77, 94, 0.35);
+}
+
+.logout-modal-icon i {
+  transform: scaleX(-1);
+}
+
+.logout-modal-title {
+  font-family: "El Messiri", serif;
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0 0 22px 0;
+  color: inherit;
+}
+
+.logout-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.logout-btn-confirm,
+.logout-btn-cancel {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-family: "El Messiri", serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* زر متابعة */
+.logout-btn-confirm {
+  background-color: rgba(255, 77, 94, 0.16);
+  color: #ff8a93;
+  border: 1px solid rgba(255, 77, 94, 0.45);
+}
+
+.logout-btn-confirm:hover {
+  background-color: #d93848;
+  color: #ffffff;
+  border-color: #d93848;
+  transform: translateY(-2px);
+}
+
+/* زر إلغاء */
+.logout-btn-cancel {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.logout-btn-cancel:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   توافق نافذة تأكيد الخروج مع الوضع النهاري
+   ========================================== */
+body.light-theme .logout-modal-box {
+  background: #ffffff;
+  color: #1f1f1f;
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+}
+
+body.light-theme .logout-modal-icon {
+  color: #d93848;
+  background: rgba(217, 56, 72, 0.08);
+  border-color: rgba(217, 56, 72, 0.25);
+}
+
+body.light-theme .logout-btn-confirm {
+  background-color: rgba(217, 56, 72, 0.1);
+  color: #d93848;
+  border-color: rgba(217, 56, 72, 0.35);
+}
+
+body.light-theme .logout-btn-confirm:hover {
+  background-color: #d93848;
+  color: #ffffff;
+}
+
+body.light-theme .logout-btn-cancel {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #2b2b2b;
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+body.light-theme .logout-btn-cancel:hover {
+  background-color: rgba(0, 0, 0, 0.12);
+  color: #000000;
+}
+/* ==========================================
+   تنسيق صفحة حول الموسوعة (شبكة البطاقات الحديثة)
+   ========================================== */
+.about-encyclopedia-wrapper {
+  direction: rtl;
+}
+
+.about-badge-date {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.12);
+  border: 1px solid rgba(230, 200, 138, 0.3);
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.about-lead-text {
+  font-size: 17.5px;
+  line-height: 1.95;
+  margin-bottom: 16px;
+}
+
+/* شبكة الرؤية والالتزام */
+.about-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.about-highlight-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.about-highlight-box p {
+  font-size: 16.5px;
+  line-height: 1.85;
+  margin: 8px 0 0 0;
+}
+
+/* شبكة البطاقات الفرعية */
+.about-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.about-sub-card {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 3px solid #e6c88a;
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.about-sub-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(230, 200, 138, 0.5);
+}
+
+.about-sub-card h6 {
+  font-weight: 700;
+  font-size: 17.5px;
+  color: #ffffff;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.about-sub-card h6 i {
+  color: #e6c88a;
+  font-size: 16px;
+}
+
+.about-sub-card p {
+  font-size: 15.8px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.about-conclusion-card {
+  border-right: 4px solid #e6c88a !important;
+}
+
+/* ==========================================
+   توافق صفحة حول الموسوعة مع الوضع النهاري
+   ========================================== */
+body.light-theme .about-badge-date {
+  color: #9c7225;
+  background: rgba(156, 114, 37, 0.1);
+  border-color: rgba(156, 114, 37, 0.3);
+}
+
+body.light-theme .about-highlight-box,
+body.light-theme .about-sub-card {
+  background: #f8f9fa;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .about-sub-card {
+  border-right: 3px solid #9c7225;
+}
+
+body.light-theme .about-sub-card:hover {
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .about-sub-card h6 {
+  color: #1f1f1f;
+}
+
+body.light-theme .about-sub-card h6 i {
+  color: #9c7225;
+}
+
+body.light-theme .about-sub-card p {
+  color: #444444;
+}
+
+body.light-theme .about-conclusion-card {
+  border-right: 4px solid #9c7225 !important;
+}
+/* ==========================================
+   شعار الموسوعة الدائري بحواف لماعة متحركة
+   ========================================== */
+.about-logo-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 15px auto 25px auto;
+}
+
+.about-logo-ring {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  padding: 5px;
+  border: 2.5px solid transparent;
+  background: 
+    linear-gradient(#353535, #353535) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(230, 200, 138, 0.2) 0%,
+      rgba(230, 200, 138, 0.2) 65%,
+      #ffffff 85%,
+      rgba(230, 200, 138, 0.2) 100%
+    ) border-box;
+  animation: metalBorderShine 3.8s linear infinite;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-logo-ring:hover {
+  transform: scale(1.04);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.about-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* التوافق مع الوضع النهاري */
+body.light-theme .about-logo-ring {
+  background: 
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(53, 53, 53, 0.2) 0%,
+      rgba(53, 53, 53, 0.2) 65%,
+      #353535 85%,
+      rgba(53, 53, 53, 0.2) 100%
+    ) border-box !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* تصغير طفيف لشاشات الجوال */
+@media (max-width: 576px) {
+  .about-logo-ring {
+    width: 120px;
+    height: 120px;
+  }
 }
