@@ -602,3 +602,262 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 window.addEventListener("pageshow", closeWaitModal);
+
+// ==========================================
+// 9. نظام البحث الشامل والانتقال الآني للكتب والأقسام
+// ==========================================
+
+function normalizeArabicText(text) {
+    if (!text) return "";
+    return text
+        .toLowerCase()
+        .replace(/[\u064B-\u065F]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+// استخراج روابط الأقسام من القائمة الرئيسية في الصفحة
+function collectMenuSections() {
+    const items = [];
+    const seenUrls = new Set();
+
+    const menuLinks = document.querySelectorAll(".ListManu a[href], .ulMainManue a[href], .detailsMainList a[href], .offcanvas-body a[href]");
+
+    menuLinks.forEach(link => {
+        const href = link.getAttribute("href");
+        if (!href || href === "#" || href.startsWith("javascript:") || href.includes("index.html")) return;
+
+        const isRestricted = Boolean(
+            link.closest('[id^="x"]') ||
+            link.closest('.members-only-locked') ||
+            link.id.startsWith("x")
+        );
+
+        const pathParts = [];
+        let parentDetails = link.closest("details");
+        while (parentDetails) {
+            const summary = parentDetails.querySelector(":scope > summary");
+            if (summary) {
+                const cleanSummary = summary.textContent.replace("للأعضاء", "").trim();
+                if (cleanSummary) pathParts.unshift(cleanSummary);
+            }
+            parentDetails = parentDetails.parentElement ? parentDetails.parentElement.closest("details") : null;
+        }
+
+        const linkTitle = link.textContent.replace("للأعضاء", "").trim();
+        const fullTitle = pathParts.length > 0 ? `${pathParts.join(" - ")} (${linkTitle})` : linkTitle;
+        const uniqueKey = `${fullTitle}|${href}`;
+
+        if (!seenUrls.has(uniqueKey) && linkTitle) {
+            seenUrls.add(uniqueKey);
+            items.push({
+                title: fullTitle,
+                section: pathParts.length > 0 ? `قسم: ${pathParts[0]}` : "القائمة الرئيسية",
+                url: href,
+                guestAllowed: !isRestricted,
+                isBookFile: false
+            });
+        }
+    });
+
+    return items;
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("encyclopediaSearchInput");
+    const resultsBox = document.getElementById("encyclopediaSearchResults");
+    const clearBtn = document.getElementById("clearSearchBtn");
+    const scopeBadge = document.getElementById("searchScopeBadge");
+
+    // 1. تمييز الكتاب تلقائياً عند الانتقال لصفحة القسم من البحث
+    const urlParams = new URLSearchParams(window.location.search);
+    const highlightQuery = urlParams.get("find");
+    if (highlightQuery) {
+        const normTarget = normalizeArabicText(highlightQuery);
+        const rows = document.querySelectorAll("table tbody tr");
+        for (const row of rows) {
+            if (normalizeArabicText(row.textContent).includes(normTarget)) {
+                row.scrollIntoView({ behavior: "smooth", block: "center" });
+                row.style.outline = "2px solid #e6c88a";
+                row.style.backgroundColor = "rgba(230, 200, 138, 0.18)";
+                break;
+            }
+        }
+    }
+
+    if (!searchInput || !resultsBox) return;
+
+    const isAdminMember = (readStorage("loginUsr") === "adminMohammadOdayNeen");
+
+    setTimeout(() => {
+        // دمج الكتب المستخرجة من search-index.js مع أقسام القائمة
+        const booksFromIndex = (window.encyclopediaFullIndex || []).map(item => ({
+            ...item,
+            isBookFile: true
+        }));
+        const menuSections = collectMenuSections();
+        const combinedDatabase = [...booksFromIndex, ...menuSections];
+
+        // تصفية حسب الصلاحية (الأعضاء: الكل | الزوار: الكتب والمتفرقات فقط)
+        const allowedItems = combinedDatabase.filter(item => isAdminMember || item.guestAllowed);
+
+        if (scopeBadge) {
+            if (isAdminMember) {
+                scopeBadge.innerHTML = `<i class="fa-solid fa-unlock"></i> البحث الشامل: جميع الكتب والأقسام (${allowedItems.length})`;
+                searchInput.placeholder = "ابحث باسم أي كتاب، بحث، دراسة، أو قسم...";
+            } else {
+                scopeBadge.innerHTML = `<i class="fa-solid fa-lock"></i> البحث للزوار: الكتب والمتفرقات فقط (${allowedItems.length})`;
+                searchInput.placeholder = "ابحث باسم أي كتاب أو مجلة أو مقال...";
+            }
+        }
+
+        searchInput.addEventListener("input", function () {
+            const rawQuery = this.value.trim();
+            const normalizedQuery = normalizeArabicText(rawQuery);
+
+            if (clearBtn) {
+                clearBtn.style.display = rawQuery.length > 0 ? "flex" : "none";
+            }
+
+            if (normalizedQuery.length === 0) {
+                resultsBox.style.display = "none";
+                resultsBox.innerHTML = "";
+                return;
+            }
+
+            const matched = allowedItems.filter(item => {
+                const normTitle = normalizeArabicText(item.title);
+                const normSection = normalizeArabicText(item.section);
+                return normTitle.includes(normalizedQuery) || normSection.includes(normalizedQuery);
+            });
+
+            renderInstantResults(matched, isAdminMember);
+        });
+
+        searchInput.addEventListener("focus", function () {
+            if (this.value.trim().length > 0) {
+                resultsBox.style.display = "block";
+            }
+        });
+    }, 120);
+
+    if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+            searchInput.value = "";
+            clearBtn.style.display = "none";
+            resultsBox.style.display = "none";
+            resultsBox.innerHTML = "";
+            searchInput.focus();
+        });
+    }
+
+    document.addEventListener("click", function (e) {
+        if (!e.target.closest(".encyclopedia-search-container")) {
+            resultsBox.style.display = "none";
+        }
+    });
+});
+
+function renderInstantResults(results, isAdminMember) {
+    const resultsBox = document.getElementById("encyclopediaSearchResults");
+    if (!resultsBox) return;
+
+    resultsBox.style.display = "block";
+
+    if (results.length === 0) {
+        const guestHint = !isAdminMember
+            ? `<small class="d-block mt-1 opacity-75">ملاحظة: البحث للزوار يقتصر على الكتب والمتفرقات فقط.</small>`
+            : "";
+        resultsBox.innerHTML = `
+            <div class="search-empty-state">
+                <i class="fa-regular fa-folder-open"></i>
+                <span>لا توجد نتائج مطابقة</span>
+                ${guestHint}
+            </div>
+        `;
+        return;
+    }
+
+    resultsBox.innerHTML = results.map(item => {
+        const targetUrl = item.isBookFile ? `${item.url}?find=${encodeURIComponent(item.title)}` : item.url;
+        const iconClass = item.isBookFile ? "fa-book" : "fa-folder-open";
+        return `
+            <a href="${targetUrl}" class="search-result-item">
+                <div class="search-result-title">
+                    <i class="fa-solid ${iconClass}"></i>
+                    <span>${item.title}</span>
+                </div>
+                <span class="search-result-section">${item.section} — اضغط للانتقال الآني</span>
+            </a>
+        `;
+    }).join("");
+}
+// ==========================================
+// 10. حساب وعرض إحصائيات المكتبة تلقائياً
+// ==========================================
+function animateStatCounter(element, targetValue) {
+    if (!element) return;
+    if (targetValue <= 0) {
+        element.textContent = "0";
+        return;
+    }
+
+    const duration = 900; // مدة الحركة بالمللي ثانية
+    const startTime = performance.now();
+
+    function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const currentVal = Math.floor(progress * targetValue);
+        element.textContent = currentVal;
+
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        } else {
+            element.textContent = targetValue;
+        }
+    }
+
+    requestAnimationFrame(update);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const booksEl = document.getElementById("statBooksCount");
+    if (!booksEl) return;
+
+    const allFiles = window.encyclopediaFullIndex || [];
+
+    let booksCount = 0;
+    let researchCount = 0;
+    let studiesCount = 0;
+    let lecturesCount = 0;
+    let miscCount = 0;
+
+    allFiles.forEach(item => {
+        const info = normalizeArabicText(`${item.section} ${item.url}`);
+
+        if (info.includes("ابحاث") || info.includes("research")) {
+            researchCount++;
+        } else if (info.includes("دراسات") || info.includes("stud")) {
+            studiesCount++;
+        } else if (info.includes("محاضرات") || info.includes("lecture")) {
+            lecturesCount++;
+        } else if (info.includes("متفرقات") || info.includes("مجلات") || info.includes("مقالات") || info.includes("magazine") || info.includes("article")) {
+            miscCount++;
+        } else if (info.includes("كتب") || info.includes("book")) {
+            booksCount++;
+        }
+    });
+
+    const totalCount = booksCount + researchCount + studiesCount + lecturesCount + miscCount;
+
+    animateStatCounter(document.getElementById("statBooksCount"), booksCount);
+    animateStatCounter(document.getElementById("statResearchCount"), researchCount);
+    animateStatCounter(document.getElementById("statStudiesCount"), studiesCount);
+    animateStatCounter(document.getElementById("statLecturesCount"), lecturesCount);
+    animateStatCounter(document.getElementById("statMiscCount"), miscCount);
+    animateStatCounter(document.getElementById("statTotalCount"), totalCount);
+});

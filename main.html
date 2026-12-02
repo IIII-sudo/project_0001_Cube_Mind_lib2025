@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&family=Kufam:ital,wght@0,400..900;1,400..900&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet">
     <link rel="icon" href="icon/logo_symbole_2_eclopedia_of_fine_art.jpg.png" type="image/png">
+     <script src="search-index.js"></script>
     <title>موسوعة الفن التشكيلي</title>
 </head>
 <body id="body">
@@ -62,29 +63,90 @@
         </li>
       </ul>
             
-      <div class="alert alert-light textPragraph" role="alert" id="setNightMood">
-        <p class="">
-          <h4 class="headerAlertPragraph"><strong>&#9668; مرحبًا بك في  موسوعة الفن التشكيلي:</strong> </h4>
-          نحن فريق مكون من مجموعة متنوعة من المحترفين المتخصصين في مجالات متعددة،
-           نسعى جاهدين لتقديم محتوى وخدمات ذات جودة عالية تلبي احتياجات مستخدمينا،
-           تأسست منصتنا بهدف توفير مساحة شاملة ومفيدة للمعلومات، التعلم، والتواصل. <br><br>
-          
-          <h5 class="hLine"><strong>&#9666; رؤيتنا:</strong> </h5>
-          نؤمن بأن المعرفة يجب أن تكون متاحة للجميع، ونسعى لتمكين 
-          الأفراد من 
-          خلال توفير الموارد والأدوات التي تساعدهم على تحقيق أهدافهم وطموحاتهم. <br><br>
-          <h5 class="hLine"><strong>&#9666; مهمتنا:</strong> </h5>
-          تتمثل مهمتنا في تقديم 
-          محتوى موثوق ومبتكر، مع التركيز على الجودة والتنوع. نحن نعمل بجد لضمان أن 
-          تكون تجربتك معنا غنية ومفيدة، سواء كنت تبحث عن معلومات، إلهام، أو حلول. <br> <br>
-          <h5 class="hLine"><strong>&#9666; قيمنا:</strong> </h5> 
-          &#9666;التميز: نسعى لتحقيق أعلى معايير الجودة في كل ما نقدمه.<br>
-          &#9666;الشفافية: نؤمن بأهمية التواصل الواضح والصريح مع مستخدمينا. <br>
-          &#9666;التفاعل: نحن هنا للاستماع إليك، ونسعى لتلبية احتياجاتك ومتطلباتك. <br>
-    </p>  
+<div class="alert alert-light textPragraph" role="alert" id="setNightMood">
+  <h4 class="headerAlertPragraph"><strong>◄ ابحث في محتويات موسوعة الفن التشكيلي:</strong></h4>
+
+  <!-- حاوية البحث الذكي حسب الصلاحيات -->
+  <div class="encyclopedia-search-container mb-0">
+    <div class="search-header-info">
+      <span class="search-scope-badge" id="searchScopeBadge"></span>
+    </div>
+    <div class="search-input-box">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input 
+        type="text" 
+        id="encyclopediaSearchInput" 
+        placeholder="ابحث عن كتاب، بحث، دراسة، أو مقال..." 
+        autocomplete="off"
+      >
+      <button type="button" id="clearSearchBtn" class="clear-search-btn" title="مسح البحث">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <!-- قائمة النتائج الفورية -->
+    <div id="encyclopediaSearchResults" class="search-results-dropdown"></div>
+  </div>
+</div>
+<!-- البطاقة الإحصائية لمحتويات المكتبة -->
+<div class="alert alert-light textPragraph" role="alert">
+  <h4 class="headerAlertPragraph"><strong>◄ إحصائيات محتويات المكتبة:</strong></h4>
+
+  <div class="library-stats-grid">
+    <!-- الكتب -->
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+      <div class="stat-details">
+        <span class="stat-number" id="statBooksCount">0</span>
+        <span class="stat-label">الكتب</span>
       </div>
-      <br><br><br><br><br>
-      <br><br><br><br><br>
+    </div>
+
+    <!-- الأبحاث -->
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-microscope"></i></div>
+      <div class="stat-details">
+        <span class="stat-number" id="statResearchCount">0</span>
+        <span class="stat-label">الأبحاث</span>
+      </div>
+    </div>
+
+    <!-- الدراسات -->
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
+      <div class="stat-details">
+        <span class="stat-number" id="statStudiesCount">0</span>
+        <span class="stat-label">الدراسات</span>
+      </div>
+    </div>
+
+    <!-- المحاضرات -->
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+      <div class="stat-details">
+        <span class="stat-number" id="statLecturesCount">0</span>
+        <span class="stat-label">المحاضرات</span>
+      </div>
+    </div>
+
+    <!-- المتفرقات (مجلات ومقالات) -->
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-newspaper"></i></div>
+      <div class="stat-details">
+        <span class="stat-number" id="statMiscCount">0</span>
+        <span class="stat-label">المتفرقات</span>
+      </div>
+    </div>
+
+    <!-- الإجمالي الكلي -->
+    <div class="stat-card total-stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+      <div class="stat-details">
+        <span class="stat-number" id="statTotalCount">0</span>
+        <span class="stat-label">إجمالي المحتويات</span>
+      </div>
+    </div>
+  </div>
+</div>
 
 <button onclick="topFunction()" id="myBtn" title="Go to top" class="fa-solid fa-bookmark" aria-hidden="true"></button>
 
@@ -624,7 +686,7 @@
       </footer>
       <!--واجهة تحميل الصفحة-->
       
-      
+     
     <script src="js/LastJs.js?v=2"></script>
 
 </body>

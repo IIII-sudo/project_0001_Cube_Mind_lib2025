@@ -2126,3 +2126,360 @@ body.light-theme .about-logo-ring {
     height: 120px;
   }
 }
+/* ==========================================
+   تنسيق محرك البحث الذكي (الوضع الليلي والنهاري)
+   ========================================== */
+.encyclopedia-search-container {
+  position: relative;
+  direction: rtl;
+  max-width: 680px;
+  margin: 20px auto;
+  z-index: 50;
+}
+
+.search-header-info {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 8px;
+}
+
+.search-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.12);
+  border: 1px solid rgba(230, 200, 138, 0.3);
+}
+
+.search-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input-box input {
+  width: 100%;
+  padding: 13px 44px 13px 40px;
+  border-radius: 14px;
+  font-family: "El Messiri", serif;
+  font-size: 16px;
+  color: #ffffff;
+  background-color: #3d3d3d;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.search-input-box input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.search-input-box input:focus {
+  border-color: #e6c88a;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.32);
+}
+
+.search-icon {
+  position: absolute;
+  right: 16px;
+  color: #e6c88a;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.clear-search-btn {
+  position: absolute;
+  left: 12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.clear-search-btn:hover {
+  background: rgba(255, 77, 94, 0.7);
+}
+
+/* قائمة النتائج المنسدلة (تدفع المحتوى للأسفل دون أن تنغمس تحت التذييل) */
+.search-results-dropdown {
+  display: none;
+  position: static; /* التغيير الأهم: يجعل القائمة جزءاً من تدفق الصفحة */
+  width: 100%;
+  margin-top: 10px;
+  max-height: 290px;
+  overflow-y: auto;
+  background-color: #3a3a3a;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  padding: 8px;
+}
+
+/* تحسين شكل شريط التمرير الداخلي للقائمة */
+.search-results-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.search-results-dropdown::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+.search-results-dropdown::-webkit-scrollbar-thumb {
+  background: rgba(230, 200, 138, 0.45);
+  border-radius: 10px;
+}
+
+.search-results-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #e6c88a;
+}
+
+
+.search-result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 14px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  text-decoration: none !important;
+  background: rgba(255, 255, 255, 0.03);
+  border-right: 3px solid #e6c88a;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.search-result-item:last-child {
+  margin-bottom: 0;
+}
+
+.search-result-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+  transform: translateX(-3px);
+}
+
+.search-result-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.search-result-title i {
+  color: #e6c88a;
+}
+
+.search-result-section {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  padding-right: 22px;
+}
+
+.search-empty-state {
+  padding: 20px 14px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 15px;
+}
+
+.search-empty-state i {
+  display: block;
+  font-size: 24px;
+  color: #e6c88a;
+  margin-bottom: 6px;
+}
+
+/* ==========================================
+   توافق محرك البحث مع الوضع النهاري
+   ========================================== */
+body.light-theme .search-scope-badge {
+  color: #9c7225;
+  background: rgba(156, 114, 37, 0.1);
+  border-color: rgba(156, 114, 37, 0.3);
+}
+
+body.light-theme .search-input-box input {
+  background-color: #ffffff;
+  color: #1f1f1f;
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .search-input-box input::placeholder {
+  color: #888888;
+}
+
+body.light-theme .search-input-box input:focus {
+  border-color: #9c7225;
+}
+
+body.light-theme .search-icon {
+  color: #9c7225;
+}
+
+body.light-theme .clear-search-btn {
+  background: rgba(0, 0, 0, 0.08);
+  color: #333333;
+}
+
+body.light-theme .search-results-dropdown {
+  background-color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .search-result-item {
+  background: #f8f9fa;
+  border-right-color: #9c7225;
+}
+
+body.light-theme .search-result-item:hover {
+  background: #f0f2f5;
+}
+
+body.light-theme .search-result-title {
+  color: #1f1f1f;
+}
+
+body.light-theme .search-result-title i {
+  color: #9c7225;
+}
+
+body.light-theme .search-result-section {
+  color: #666666;
+}
+
+body.light-theme .search-empty-state {
+  color: #555555;
+}
+/* ==========================================
+   تنسيق بطاقات إحصائيات المكتبة (الوضع الليلي والنهاري)
+   ========================================== */
+.library-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 3px solid #e6c88a;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(230, 200, 138, 0.45);
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.12);
+  border: 1px solid rgba(230, 200, 138, 0.25);
+}
+
+.stat-details {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stat-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* تمييز بطاقة الإجمالي الكلي */
+.total-stat-card {
+  background: rgba(230, 200, 138, 0.08);
+  border-color: rgba(230, 200, 138, 0.3);
+}
+
+/* ==========================================
+   توافق الإحصائيات مع الوضع النهاري
+   ========================================== */
+body.light-theme .stat-card {
+  background: #f8f9fa;
+  border-color: rgba(0, 0, 0, 0.08);
+  border-right: 3px solid #9c7225;
+}
+
+body.light-theme .stat-card:hover {
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .stat-icon {
+  color: #9c7225;
+  background: rgba(156, 114, 37, 0.1);
+  border-color: rgba(156, 114, 37, 0.25);
+}
+
+body.light-theme .stat-number {
+  color: #1f1f1f;
+}
+
+body.light-theme .stat-label {
+  color: #555555;
+}
+
+body.light-theme .total-stat-card {
+  background: rgba(156, 114, 37, 0.08);
+  border-color: rgba(156, 114, 37, 0.3);
+}
+/* ==========================================
+   إصلاح تجمد التمرير وتداخل التذييل الثابت مع المحتوى
+   ========================================== */
+html, body {
+  overflow-y: auto !important;
+  height: auto !important;
+  min-height: 100vh;
+}
+
+body {
+  padding-bottom: 120px !important; /* مساحة أمان سفلية تمنع اختفاء المحتوى خلف التذييل */
+}
+
+/* التأكد من عدم وجود طبقة شفافة تمنع النقر أو التمرير */
+.modal-backdrop:not(.show),
+.offcanvas-backdrop:not(.show) {
+  display: none !important;
+  pointer-events: none !important;
+}
