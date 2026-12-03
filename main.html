@@ -155,40 +155,60 @@
   </div>
 </div>
 
-<div class="alert alert-light textPragraph app-download-card">
-    <!-- العنوان الرئيسي -->
-    <div class="headerAlertPragraph app-card-header">
-        <span class="app-header-icon">
-            <i class="fa-brands fa-android"></i>
+    <div class="alert alert-light textPragraph" role="alert">
+      <div class="headerAlertPragraph">
+        <span class="android-header-icon">
+          <i class="fa-brands fa-android"></i>
         </span>
-        <strong>حمّل تطبيق الموسوعة - أنظمة التشغيل أندرويد:</strong>
-    </div>
+        <strong>أنظمة التشغيل - أندرويد:</strong>
+      </div>
 
-    <!-- النص التوضيحي -->
-    <p class="app-desc-text">
-        للحصول على تطبيق الموسوعة المخصص لأجهزة الأندرويد وتصفح كافة الأقسام والكتب بسهولة، يرجى الإنتقال لصفحة تحميل التطبيق:
-    </p>
+      <p>
+        للحصول على تطبيق الموسوعة المخصص لأجهزة الأندرويد وتصفح كافة الأقسام والكتب بسهولة، يرجى مراجعة متطلبات التشغيل ثم الضغط على زر التحميل:
+      </p>
 
-    <!-- زر التحميل في المنتصف -->
-    <div class="app-download-action">
-        <a href="موسوعة_الفن_التشكيلي.apk" download class="app-download-btn">
-           انتقال
-        </a>
-    </div>
-
-    <!-- صندوق التنويه السفلي -->
-    <div class="app-notice-box">
-        <div class="app-notice-icon">
-            <i class="fa-solid fa-circle-info"></i>
+      <!-- بطاقات تفاصيل الإصدار والتوافق -->
+      <div class="app-specs-grid">
+        <div class="app-spec-card">
+          <div class="app-spec-icon">
+            <i class="fa-solid fa-code-branch"></i>
+          </div>
+          <div class="app-spec-info">
+            <span class="app-spec-title">رقم إصدار التطبيق</span>
+            <span class="app-spec-value" dir="ltr">v1.0.0</span>
+          </div>
         </div>
-        <div class="app-notice-content">
-            <strong>تنويه بخصوص أنظمة التشغيل الأخرى:</strong>
-            <p>
-                لا يتوفر حالياً تطبيق مخصص لأنظمة التشغيل الأخرى مثل <span dir="ltr">Windows</span> و <span dir="ltr">macOS</span> و <span dir="ltr">iOS</span>، ونعمل حالياً على تطوير إصدارات مخصصة لها في المستقبل القريب.
-            </p>
+
+        <div class="app-spec-card">
+          <div class="app-spec-icon">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+          </div>
+          <div class="app-spec-info">
+            <span class="app-spec-title">إصدارات الأندرويد المدعومة</span>
+            <span class="app-spec-value">Android 7.0 فأحدث</span>
+          </div>
         </div>
+      </div>
+
+      <div class="text-center mt-3">
+        <!-- ضع رابط تحميل التطبيق APK مكان علامة # -->
+        <a href="موسوعة_الفن_التشكيلي.apk" class="loginBtn" download>تحميل</a>
+      </div>
+
+      <!-- تنويه الأنظمة الأخرى -->
+      <div class="other-systems-note">
+        <div class="other-systems-icon">
+          <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <div>
+          <span class="other-systems-title">تنويه بخصوص أنظمة التشغيل الأخرى:</span>
+          لا يتوفر حالياً تطبيق مخصص لأنظمة التشغيل الأخرى مثل
+          <strong>Windows</strong> و <strong>macOS</strong> و <strong>iOS</strong>
+,
+          ونعمل حالياً على تطوير إصدارات مخصصة لها في المستقبل القريب.
+        </div>
+      </div>
     </div>
-</div>
 <button onclick="topFunction()" id="myBtn" title="Go to top" class="fa-solid fa-bookmark" aria-hidden="true"></button>
 
       <!--القائمة الرئيسية-->
