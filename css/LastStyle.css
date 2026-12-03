@@ -2766,3 +2766,221 @@ body.light-theme .welcome-ok-btn:hover {
   color: #ffffff;
   border-color: #353535;
 }
+/* ==========================================
+   بطاقة تحميل تطبيق الموسوعة (الوضع الليلي والنهاري)
+   ========================================== */
+.app-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: inset -3.5px 0 0 #e6c88a !important;
+}
+
+.app-header-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.12);
+  border: 1px solid rgba(230, 200, 138, 0.28);
+}
+
+.app-desc-text {
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 20px;
+}
+
+/* شبكة بطاقتي الإصدار والنظام */
+.app-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.app-spec-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 3px solid #e6c88a;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.app-spec-box:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.app-spec-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.12);
+  border: 1px solid rgba(230, 200, 138, 0.25);
+}
+
+.app-spec-details {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.app-spec-label {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.app-spec-value {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* زر التحميل */
+.app-download-action {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 24px 0;
+}
+
+.app-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 210px;
+  padding: 11px 32px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.app-download-btn:hover {
+  background: #e6c88a;
+  color: #2b2b2b !important;
+  border-color: #e6c88a;
+  transform: translateY(-2px);
+}
+
+/* صندوق التنويه السفلي */
+.app-notice-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: rgba(230, 200, 138, 0.06);
+  border: 1px solid rgba(230, 200, 138, 0.22);
+  border-right: 3.5px solid #e6c88a;
+}
+
+.app-notice-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.14);
+  margin-top: 2px;
+}
+
+.app-notice-content strong {
+  display: block;
+  font-size: 15.5px;
+  color: #e6c88a;
+  margin-bottom: 4px;
+}
+
+.app-notice-content p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================
+   توافق بطاقة التطبيق مع الوضع النهاري (light-theme)
+   ========================================== */
+body.light-theme .app-card-header {
+  box-shadow: inset -3.5px 0 0 #9c7225 !important;
+}
+
+body.light-theme .app-header-icon,
+body.light-theme .app-spec-icon,
+body.light-theme .app-notice-icon {
+  color: #9c7225;
+  background: rgba(156, 114, 37, 0.1);
+  border-color: rgba(156, 114, 37, 0.25);
+}
+
+body.light-theme .app-desc-text,
+body.light-theme .app-notice-content p {
+  color: #333333;
+}
+
+body.light-theme .app-spec-box {
+  background: #f8f9fa;
+  border-color: rgba(0, 0, 0, 0.08);
+  border-right: 3px solid #9c7225;
+}
+
+body.light-theme .app-spec-box:hover {
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .app-spec-label {
+  color: #666666;
+}
+
+body.light-theme .app-spec-value {
+  color: #1f1f1f;
+}
+
+body.light-theme .app-download-btn {
+  background: #ffffff;
+  color: #1f1f1f !important;
+  border: 1.5px solid rgba(53, 53, 53, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .app-download-btn:hover {
+  background: #353535;
+  color: #ffffff !important;
+  border-color: #353535;
+}
+
+body.light-theme .app-notice-box {
+  background: rgba(156, 114, 37, 0.07);
+  border-color: rgba(156, 114, 37, 0.25);
+  border-right: 3.5px solid #9c7225;
+}
+
+body.light-theme .app-notice-content strong {
+  color: #9c7225;
+}
