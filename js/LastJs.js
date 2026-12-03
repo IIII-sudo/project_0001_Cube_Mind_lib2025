@@ -979,3 +979,76 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+// ==========================================
+// 12. نافذة الترحيب التلقائية في الصفحة الرئيسية (بعد 5 ثوانٍ)
+// ==========================================
+function initWelcomePopup() {
+    // التحقق من أن المستخدم في الصفحة الرئيسية (main.html)
+    const isMainPage = window.location.pathname.endsWith("main.html") || document.getElementById("statBooksCount") !== null;
+    if (!isMainPage) return;
+
+    // إذا كان المستخدم قد اختار "عدم الإظهار مرة أخرى" مسبقاً، لا تظهر النافذة
+    if (readStorage("hideWelcomePopupForever") === "true") return;
+
+    // الانتظار 5 ثوانٍ (5000 مللي ثانية) ثم إظهار النافذة
+    setTimeout(() => {
+        // جلب رابط الفيسبوك تلقائياً من تذييل الصفحة أو وضع رابط افتراضي
+        const footerFbLink = document.querySelector('footer a[href*="facebook.com"], .iconsFooter a[href*="facebook.com"]');
+        const fbUrl = footerFbLink ? footerFbLink.getAttribute("href") : "https://facebook.com";
+
+        const overlay = document.createElement("div");
+        overlay.id = "customWelcomeModal";
+        overlay.className = "welcome-modal-overlay";
+        overlay.innerHTML = `
+            <div class="welcome-modal-box" role="dialog" aria-modal="true">
+                <div class="welcome-modal-icon">
+                    <i class="fa-solid fa-palette"></i>
+                </div>
+                <h4 class="welcome-modal-title">أهلاً بك في موسوعة الفن التشكيلي</h4>
+                <p class="welcome-modal-text">
+                    يسعدنا انضمامك وتصفحك لأقسام المكتبة الرقمية، ونتمنى لك رحلة معرفية ممتعة ومثمرة.
+                </p>
+                <div class="welcome-fb-note">
+                    <i class="fa-brands fa-facebook fa-lg"></i>
+                    <span>لا تنسَ متابعة صفحتنا على الفيسبوك ليصلك كل جديد!</span>
+                </div>
+
+                <label class="welcome-dont-show-label" for="dontShowWelcomeAgain">
+                    <input type="checkbox" id="dontShowWelcomeAgain">
+                    <span>عدم إظهار هذه النافذة مرة أخرى</span>
+                </label>
+
+                <div class="welcome-modal-actions">
+                    <a href="${'https://www.facebook.com/share/1BWjsyTcZH/'}" target="_blank" rel="noopener noreferrer" class="welcome-fb-btn">
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <span>متابعة الصفحة على فيسبوك</span>
+                    </a>
+                    <button type="button" id="welcomeOkBtn" class="welcome-ok-btn">
+                        موافق
+                    </button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(overlay);
+
+        // إظهار النافذة بحركة ناعمة
+        requestAnimationFrame(() => {
+            overlay.classList.add("show");
+        });
+
+        const okBtn = document.getElementById("welcomeOkBtn");
+        const dontShowCheckbox = document.getElementById("dontShowWelcomeAgain");
+
+        okBtn.addEventListener("click", () => {
+            // حفظ القرار فقط إذا تم تحديد المربع مع الضغط على موافق
+            if (dontShowCheckbox && dontShowCheckbox.checked) {
+                saveStorage("hideWelcomePopupForever", "true");
+            }
+            overlay.classList.remove("show");
+            setTimeout(() => overlay.remove(), 300);
+        });
+    }, 5000);
+}
+
+window.addEventListener("load", initWelcomePopup);
