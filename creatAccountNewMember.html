@@ -58,14 +58,16 @@
             </div>
 
             <!-- صندوق تعريف الخدمة وتنبيه واتساب -->
+            <!-- صندوق تعريف الخدمة وتنبيه البريد الإلكتروني -->
             <div class="signup-info-banner">
                 <div class="signup-info-icon">
-                    <i class="fa-brands fa-whatsapp"></i>
+                    <i class="fa-solid fa-envelope-open-text"></i>
                 </div>
                 <p>
-                    تتيح فرصة الانتساب إلى منصة <strong>موسوعة الفن التشكيلي</strong> الحصول على ميزات كاملة والوصول إلى جميع أقسام الموسوعة. عند ملء الاستمارة سيُحوَّل طلبك تلقائياً إلى إدارة الموسوعة عبر تطبيق <strong>واتساب</strong>، لذا يُرجى التأكد من امتلاك حساب واتساب فعّال قبل الإرسال.
+                    تتيح فرصة الانتساب إلى منصة <strong>موسوعة الفن التشكيلي</strong> الحصول على ميزات كاملة والوصول إلى جميع أقسام الموسوعة. عند ملء الاستمارة سيُحوَّل طلبك تلقائياً كرسالة إلى البريد الإلكتروني لإدارة الموسوعة ، لذا يُرجى التأكد من امتلاك حساب بريد إلكتروني فعّال قبل الإرسال.
                 </p>
             </div>
+
 
             <!-- حقل الاسم الكامل -->
             <div class="mb-3">
@@ -106,13 +108,14 @@
             <div class="mb-3">
                 <label for="phoneNumber" class="form-label signup-label">
                     <i class="fa-solid fa-phone"></i>
-                    <span>رقم الهاتف (واتساب):</span>
+                    <span>رقم الهاتف:</span>
                 </label>
                 <div class="input-with-icon">
                     <input type="tel" value="" name="phoneNumber" id="phoneNumber" class="form-control signup-input" placeholder="+963..." required>
-                    <i class="fa-brands fa-whatsapp field-inner-icon"></i>
+                    <i class="fa-solid fa-mobile-screen field-inner-icon"></i>
                 </div>
             </div>
+
 
             <!-- حقل البريد الإلكتروني -->
             <div class="mb-3">
@@ -139,8 +142,8 @@
             <!-- أزرار الإرسال والإلغاء -->
             <div class="signup-actions-group">
                 <button type="button" class="btn btn-secondary loginBtn loginLink signup-submit-btn" onclick="getSignUp()">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>إرسال الطلب عبر واتساب</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>إرسال الطلب عبر البريد الإلكتروني</span>
                 </button>
 
                 <button type="button" class="btn signup-cancel-btn" onclick="getCancel()">

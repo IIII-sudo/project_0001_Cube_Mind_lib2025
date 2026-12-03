@@ -2932,7 +2932,6 @@ body.light-theme .app-notice-content strong {
   color: rgba(255, 255, 255, 0.65);
 }
 
-/* صندوق تعريف الخدمة وواتساب */
 .signup-info-banner {
   display: flex;
   align-items: flex-start;
@@ -2940,9 +2939,9 @@ body.light-theme .app-notice-content strong {
   padding: 15px 18px;
   margin-bottom: 24px;
   border-radius: 14px;
-  background: rgba(37, 211, 102, 0.08);
-  border: 1px solid rgba(37, 211, 102, 0.28);
-  border-right: 3.5px solid #25d366;
+  background: rgba(234, 67, 53, 0.09);
+  border: 1px solid rgba(234, 67, 53, 0.28);
+  border-right: 3.5px solid #ea4335;
 }
 
 .signup-info-icon {
@@ -2953,9 +2952,9 @@ body.light-theme .app-notice-content strong {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  color: #25d366;
-  background: rgba(37, 211, 102, 0.14);
+  font-size: 18px;
+  color: #ff7b72;
+  background: rgba(234, 67, 53, 0.14);
   margin-top: 2px;
 }
 
@@ -3057,8 +3056,8 @@ body.light-theme .app-notice-content strong {
 }
 
 .signup-submit-btn i {
-  font-size: 19px;
-  color: #25d366;
+  font-size: 17px;
+  color: #e6c88a;
 }
 
 .signup-cancel-btn {
@@ -3116,18 +3115,22 @@ body.light-theme .signup-label i {
 }
 
 body.light-theme .signup-info-banner {
-  background: rgba(22, 163, 74, 0.07);
-  border-color: rgba(22, 163, 74, 0.25);
-  border-right-color: #16a34a;
+  background: rgba(217, 48, 37, 0.06);
+  border-color: rgba(217, 48, 37, 0.22);
+  border-right-color: #d93025;
 }
 
 body.light-theme .signup-info-icon {
-  color: #16a34a;
-  background: rgba(22, 163, 74, 0.12);
+  color: #d93025;
+  background: rgba(217, 48, 37, 0.1);
 }
 
 body.light-theme .signup-info-banner p {
   color: #333333;
+}
+
+body.light-theme .signup-submit-btn i {
+  color: #9c7225;
 }
 
 body.light-theme .signup-input {
