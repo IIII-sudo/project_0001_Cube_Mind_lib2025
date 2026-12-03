@@ -726,6 +726,7 @@ summary:hover .menu-stat-icon {
 }
 
 #myBtn {
+  margin-bottom: 20px;
   display: none;
   position: fixed;
   bottom: 110px;
@@ -734,7 +735,7 @@ summary:hover .menu-stat-icon {
   width: 42px;
   height: 42px;
   font-size: 30px;
-  line-height: 5px;
+  line-height: 38px;
   padding: 0;
   border-radius: 50%;
   outline: none;
@@ -3502,4 +3503,32 @@ body.light-theme .help-opt-text strong {
 
 body.light-theme .help-opt-text span {
   color: #444444;
+}
+/* ==========================================
+   تثبيت الفوتر في نهاية الصفحة دائماً (أسفل المحتوى)
+   ========================================== */
+body {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+  padding-bottom: 0 !important;
+}
+
+main {
+  flex: 1 0 auto !important;
+}
+
+footer,
+footer.footerEdit,
+.footerEdit {
+  position: relative !important;
+  bottom: auto !important;
+  margin-top: auto !important;
+  width: 100% !important;
+  flex-shrink: 0 !important;
+}
+
+/* ضبط موضع زر الصعود للأعلى ليكون أنيقاً في الزاوية */
+#myBtn {
+  bottom: 25px !important;
 }
