@@ -98,7 +98,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 loader.style.display = 'none';
                 loader.classList.add('loader-hidden');
             }
-
             setTimeout(closeWaitModal, 1800);
         });
     });
@@ -179,7 +178,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // ==========================================
-// 5. إدارة الصلاحيات، الصوت، والمظهر عند تحميل الصفحة
+// 5. إدارة الصلاحيات والمظهر عند تحميل الصفحة
 // ==========================================
 function toggleAdminElements(displayStyle) {
     const isGuest = (displayStyle === "none");
@@ -189,13 +188,11 @@ function toggleAdminElements(displayStyle) {
         const el = document.getElementById(elementId);
         if (!el) continue;
 
-        // إبقاء القسم ظاهراً دائماً
         el.style.display = "block";
 
         if (isGuest) {
             el.classList.add("members-only-locked");
 
-            // تحديد العنوان الرئيسي للقسم (summary أو الرابط المباشر) لإضافة الشارة بجانبه
             const targetLabel = el.querySelector(":scope > summary") || el.querySelector(":scope > a") || el;
             if (targetLabel && !targetLabel.querySelector(".member-badge")) {
                 const badge = document.createElement("span");
@@ -211,57 +208,7 @@ function toggleAdminElements(displayStyle) {
     }
 }
 
-
 window.addEventListener("load", function () {
-    const setPause = document.getElementById("setPause");
-    const setPlay = document.getElementById("setPlay");
-    const audioBk = document.getElementById("audioBk");
-
-    // 1. استعادة حالة الموسيقى وموضع التشغيل
-    const musicValue = readStorage("musicState") || getCookie("audio");
-    const savedTime = parseFloat(readStorage("audioCurrentTime") || getCookie("audioTime") || 0);
-
-    if (audioBk) {
-        audioBk.addEventListener("timeupdate", function () {
-            if (!audioBk.paused) {
-                saveStorage("audioCurrentTime", audioBk.currentTime);
-            }
-        });
-
-        window.addEventListener("beforeunload", function () {
-            saveStorage("audioCurrentTime", audioBk.currentTime);
-            setCookie("audioTime", audioBk.currentTime, 360);
-        });
-
-        if (!isNaN(savedTime) && savedTime > 0) {
-            audioBk.currentTime = savedTime;
-        }
-
-        if (musicValue === "play") {
-            if (setPause) setPause.style.display = "none";
-            if (setPlay) setPlay.style.display = "block";
-
-            audioBk.play().catch(() => {
-                const unlockAudio = () => {
-                    if (readStorage("musicState") === "play") {
-                        audioBk.play().catch(() => {});
-                    }
-                    ["click", "touchstart", "keydown", "scroll"].forEach(evt =>
-                        document.removeEventListener(evt, unlockAudio)
-                    );
-                };
-                ["click", "touchstart", "keydown", "scroll"].forEach(evt =>
-                    document.addEventListener(evt, unlockAudio, { once: true })
-                );
-            });
-        } else {
-            if (setPause) setPause.style.display = "block";
-            if (setPlay) setPlay.style.display = "none";
-            audioBk.pause();
-        }
-    }
-
-    // 2. استعادة حالة المظهر (النهاري هو الافتراضي)
     const themeValue = readStorage("theme");
     if (themeValue === "night") {
         setNight();
@@ -269,7 +216,6 @@ window.addEventListener("load", function () {
         setLight();
     }
 
-    // 3. التحقق من حالة تسجيل الدخول، الحظر الأسبوعي، والصلاحيات
     const spcUsrValue = readStorage("loginUsr");
     const lockUntil = parseInt(readStorage("loginLockUntil") || "0", 10);
     const CtlLog = document.getElementById("CtlLog");
@@ -305,7 +251,6 @@ window.addEventListener("load", function () {
         toggleAdminElements("none");
     }
 });
-
 // ==========================================
 // 6. دوال تسجيل الدخول، الحظر الأسبوعي، الخروج، وإنشاء الحساب
 // ==========================================
@@ -482,15 +427,12 @@ function showLogoutConfirmModal() {
         `;
         document.body.appendChild(overlay);
 
-        // زر متابعة
         document.getElementById("confirmLogoutBtn").addEventListener("click", confirmLogoutAction);
 
-        // زر إلغاء
         document.getElementById("cancelLogoutBtn").addEventListener("click", () => {
             overlay.classList.remove("show");
         });
 
-        // الإغلاق عند الضغط خارج الصندوق
         overlay.addEventListener("click", (e) => {
             if (e.target === overlay) {
                 overlay.classList.remove("show");
@@ -498,7 +440,6 @@ function showLogoutConfirmModal() {
         });
     }
 
-    // إظهار النافذة بسلاسة
     requestAnimationFrame(() => {
         overlay.classList.add("show");
     });
@@ -511,7 +452,6 @@ function getOut() {
 function logOff() {
     showLogoutConfirmModal();
 }
-
 
 function getSignUp() {
     const getname = document.getElementById("getfullname");
@@ -531,7 +471,7 @@ function getSignUp() {
 
     if (u1 !== "" && u2 !== "" && u3 !== "" && u4 !== "" && u5 !== "") {
         const msg = `مرحباً أستاذ محمد عدي نين، أود أن أتقدم بطلب تسجيل في منصة - موسوعة الفن التشكيلي - وفق البيانات:%0a%0aالاسم الكامل:%0a${u1}%0a%0aالمواليد:%0a${u2}%0a%0aالتحصيل العلمي:%0a${u3}%0a%0aرقم الهاتف:%0a${u4}%0a%0aالبريد الإلكتروني:%0a${u5}`;
-        window.location.href = `https://wa.me/?text=${msg}`;
+        window.location.href = `https://wa.me{msg}`;
     } else {
         saveStorage("loginFeild", "x");
         if (errorMSG) {
@@ -546,7 +486,6 @@ function getSignUp() {
         }
     }
 }
-
 // ==========================================
 // 7. نسخ رابط المحفظة والحماية الأساسية
 // ==========================================
@@ -606,7 +545,6 @@ window.addEventListener("pageshow", closeWaitModal);
 // ==========================================
 // 9. نظام البحث الشامل والانتقال الآني للكتب والأقسام (مع حماية الصلاحيات)
 // ==========================================
-
 function normalizeArabicText(text) {
     if (!text) return "";
     return text
@@ -619,11 +557,9 @@ function normalizeArabicText(text) {
         .trim();
 }
 
-// دالة تحقق صارمة: هل العنصر مسموح به للزوار؟ (الكتب والمتفرقات فقط)
 function isStrictlyAllowedForGuest(item) {
     const fullText = normalizeArabicText(`${item.title || ""} ${item.section || ""} ${item.url || ""}`);
 
-    // 1. حظر فوري لأي كلمة تدل على الأقسام المقيدة للأعضاء
     const forbiddenKeywords = [
         "ابحاث", "بحث", "دراسات", "دراسه", "محاضرات", "محاضره",
         "research", "stud", "lecture", "paper", "thesis"
@@ -632,7 +568,6 @@ function isStrictlyAllowedForGuest(item) {
         return false;
     }
 
-    // 2. السماح حصرياً إذا كان ضمن الكتب أو المتفرقات (مجلات / مقالات)
     const allowedKeywords = [
         "كتب", "كتاب", "متفرقات", "مجلات", "مجله", "مقالات", "مقال",
         "book", "misc", "magazine", "article"
@@ -640,7 +575,6 @@ function isStrictlyAllowedForGuest(item) {
     return allowedKeywords.some(word => fullText.includes(word));
 }
 
-// استخراج روابط الأقسام من القائمة الرئيسية في الصفحة
 function collectMenuSections() {
     const items = [];
     const seenUrls = new Set();
@@ -687,7 +621,6 @@ function collectMenuSections() {
 
     return items;
 }
-
 document.addEventListener("DOMContentLoaded", function () {
     const searchInput = document.getElementById("encyclopediaSearchInput");
     const resultsBox = document.getElementById("encyclopediaSearchResults");
@@ -696,20 +629,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const isAdminMember = (readStorage("loginUsr") === "adminMohammadOdayNeen");
 
-    // حماية إضافية: منع الزائر من فتح أي صفحة مقيدة حتى لو امتلك رابطها المباشر
     if (!isAdminMember && !window.location.pathname.endsWith("index.html") && !window.location.pathname.endsWith("main.html")) {
         const pageHeader = document.querySelector(".headerCatygoryName");
         const pageTitleText = pageHeader ? pageHeader.textContent : "";
         const currentPageObj = { title: document.title, section: pageTitleText, url: window.location.href };
-        
-        // التحقق فقط إذا كانت الصفحة صفحة جدول محتويات
+
         if (pageHeader && !isStrictlyAllowedForGuest(currentPageObj)) {
             window.location.href = "main.html";
             return;
         }
     }
 
-    // تمييز الكتاب تلقائياً عند الانتقال لصفحة القسم من البحث
     const urlParams = new URLSearchParams(window.location.search);
     const highlightQuery = urlParams.get("find");
     if (highlightQuery) {
@@ -728,7 +658,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!searchInput || !resultsBox) return;
 
     setTimeout(() => {
-        // دمج الكتب المستخرجة مع تطبيق الفحص الصارم لصلاحية الزائر على كل عنصر
         const booksFromIndex = (window.encyclopediaFullIndex || []).map(item => ({
             ...item,
             guestAllowed: isStrictlyAllowedForGuest(item),
@@ -737,7 +666,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const menuSections = collectMenuSections();
         const combinedDatabase = [...booksFromIndex, ...menuSections];
 
-        // تصفية صارمة: العضو يرى الكل، الزائر يرى المسموح به فقط
         const allowedItems = combinedDatabase.filter(item => isAdminMember || item.guestAllowed === true);
 
         if (scopeBadge) {
@@ -765,7 +693,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             const matched = allowedItems.filter(item => {
-                // إعادة التحقق من الصلاحية لحظة البحث كطبقة أمان إضافية
                 if (!isAdminMember && !isStrictlyAllowedForGuest(item)) return false;
 
                 const normTitle = normalizeArabicText(item.title);
@@ -834,8 +761,6 @@ function renderInstantResults(results, isAdminMember) {
         `;
     }).join("");
 }
-
-
 // ==========================================
 // 10. حساب وعرض إحصائيات المكتبة تلقائياً
 // ==========================================
@@ -846,7 +771,7 @@ function animateStatCounter(element, targetValue) {
         return;
     }
 
-    const duration = 900; // مدة الحركة بالمللي ثانية
+    const duration = 900;
     const startTime = performance.now();
 
     function update(currentTime) {
@@ -866,6 +791,11 @@ function animateStatCounter(element, targetValue) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+    const updateEl = document.getElementById("lastUpdateDate");
+    if (updateEl && window.encyclopediaLastUpdate) {
+        updateEl.innerHTML = `<i class="fa-regular fa-calendar-check"></i> آخر تحديث: <b dir="ltr">${window.encyclopediaLastUpdate}</b>`;
+    }
+
     const booksEl = document.getElementById("statBooksCount");
     if (!booksEl) return;
 
@@ -902,10 +832,7 @@ document.addEventListener("DOMContentLoaded", function () {
     animateStatCounter(document.getElementById("statMiscCount"), miscCount);
     animateStatCounter(document.getElementById("statTotalCount"), totalCount);
 });
-const updateEl = document.getElementById("lastUpdateDate");
-if (updateEl && window.encyclopediaLastUpdate) {
-    updateEl.innerHTML = `<i class="fa-regular fa-calendar-check"></i> آخر تحديث: <b dir="ltr">${window.encyclopediaLastUpdate}</b>`;
-}
+
 // ==========================================
 // 11. إضافة أيقونات بطاقة الإحصائيات تلقائياً لعناصر القائمة الرئيسية
 // ==========================================
@@ -915,13 +842,11 @@ document.addEventListener("DOMContentLoaded", function () {
     menuItems.forEach(item => {
         if (item.querySelector(".menu-stat-icon")) return;
 
-        // استخراج النص الصافي للعنوان
         const rawText = item.textContent.replace("للأعضاء", "").trim();
         const normText = normalizeArabicText(rawText);
 
         let iconClass = "";
 
-        // نفس أيقونات بطاقة الإحصائيات بالضبط
         if (normText === "كتب") {
             iconClass = "fa-solid fa-book";
         } else if (normText === "ابحاث") {
@@ -932,9 +857,7 @@ document.addEventListener("DOMContentLoaded", function () {
             iconClass = "fa-solid fa-chalkboard-user";
         } else if (normText === "مجلات" || normText === "مقالات" || normText === "متفرقات") {
             iconClass = "fa-solid fa-newspaper";
-        } 
-        // أيقونات مناسبة للفئات الرئيسية والتخصصات
-        else if (normText.includes("الارشيف النظري")) {
+        } else if (normText.includes("الارشيف النظري")) {
             iconClass = "fa-solid fa-landmark";
         } else if (normText === "الاختصاصات") {
             iconClass = "fa-solid fa-layer-group";
@@ -963,7 +886,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         if (iconClass) {
-            // تغليف النص الأصلي بـ span للحفاظ على ترتيب العناصر مع شارة (للأعضاء) وسهم الفتح
             const badge = item.querySelector(".member-badge");
             if (badge) badge.remove();
 
@@ -979,23 +901,17 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
 // ==========================================
 // 12. نافذة الترحيب التلقائية في الصفحة الرئيسية (بعد 5 ثوانٍ)
 // ==========================================
 function initWelcomePopup() {
-    // التحقق من أن المستخدم في الصفحة الرئيسية (main.html)
     const isMainPage = window.location.pathname.endsWith("main.html") || document.getElementById("statBooksCount") !== null;
     if (!isMainPage) return;
 
-    // إذا كان المستخدم قد اختار "عدم الإظهار مرة أخرى" مسبقاً، لا تظهر النافذة
     if (readStorage("hideWelcomePopupForever") === "true") return;
 
-    // الانتظار 5 ثوانٍ (5000 مللي ثانية) ثم إظهار النافذة
     setTimeout(() => {
-        // جلب رابط الفيسبوك تلقائياً من تذييل الصفحة أو وضع رابط افتراضي
-        const footerFbLink = document.querySelector('footer a[href*="facebook.com"], .iconsFooter a[href*="facebook.com"]');
-        const fbUrl = footerFbLink ? footerFbLink.getAttribute("href") : "https://facebook.com";
-
         const overlay = document.createElement("div");
         overlay.id = "customWelcomeModal";
         overlay.className = "welcome-modal-overlay";
@@ -1019,7 +935,7 @@ function initWelcomePopup() {
                 </label>
 
                 <div class="welcome-modal-actions">
-                    <a href="${'https://www.facebook.com/share/1BWjsyTcZH/'}" target="_blank" rel="noopener noreferrer" class="welcome-fb-btn">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="welcome-fb-btn">
                         <i class="fa-brands fa-facebook-f"></i>
                         <span>متابعة الصفحة على فيسبوك</span>
                     </a>
@@ -1032,7 +948,6 @@ function initWelcomePopup() {
 
         document.body.appendChild(overlay);
 
-        // إظهار النافذة بحركة ناعمة
         requestAnimationFrame(() => {
             overlay.classList.add("show");
         });
@@ -1041,7 +956,6 @@ function initWelcomePopup() {
         const dontShowCheckbox = document.getElementById("dontShowWelcomeAgain");
 
         okBtn.addEventListener("click", () => {
-            // حفظ القرار فقط إذا تم تحديد المربع مع الضغط على موافق
             if (dontShowCheckbox && dontShowCheckbox.checked) {
                 saveStorage("hideWelcomePopupForever", "true");
             }
