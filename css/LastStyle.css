@@ -3202,3 +3202,304 @@ body.light-theme .signup-consent-checkbox:hover {
 body.light-theme .signup-consent-checkbox input[type="checkbox"] {
   accent-color: #9c7225;
 }
+/* ==========================================
+   18. تحسين واجهة صفحة تسجيل الدخول ونافذة المساعدة
+   ========================================== */
+.login-card-modern {
+  background-color: #3d3d3d !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px !important;
+  padding: 36px 34px !important;
+  max-width: 480px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35) !important;
+}
+
+@media (max-width: 576px) {
+  .login-card-modern {
+    padding: 26px 18px !important;
+  }
+}
+
+.login-header-section {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+}
+
+.login-badge-icon,
+.login-lock-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 12px auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.12);
+  border: 1.5px solid rgba(230, 200, 138, 0.38);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.login-lock-icon {
+  color: #ff7b85;
+  background: rgba(255, 77, 94, 0.12);
+  border-color: rgba(255, 77, 94, 0.4);
+}
+
+.login-main-title {
+  font-weight: 700;
+  font-size: 24px;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.login-subtitle {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.login-actions-group {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.login-submit-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 20px !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+
+.login-submit-btn i {
+  color: #e6c88a;
+  transform: scaleX(-1);
+}
+
+.login-create-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 15.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+  color: #e6c88a !important;
+  background: rgba(230, 200, 138, 0.1);
+  border: 1px solid rgba(230, 200, 138, 0.32);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.login-create-btn:hover {
+  background: #e6c88a;
+  color: #2b2b2b !important;
+  transform: translateY(-2px);
+}
+
+/* فاصل الخيارات */
+.login-divider {
+  position: relative;
+  text-align: center;
+  margin: 22px 0 16px 0;
+}
+
+.login-divider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 1;
+}
+
+.login-divider span {
+  position: relative;
+  z-index: 2;
+  padding: 0 12px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.6);
+  background-color: #3d3d3d;
+}
+
+/* صف زر الزائر وزر المساعدة */
+.login-secondary-actions {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 10px;
+}
+
+.login-guest-btn,
+.login-help-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88) !important;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.login-guest-btn:hover,
+.login-help-btn:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.login-help-btn i {
+  color: #e6c88a;
+}
+
+/* بطاقات الشرح داخل نافذة المساعدة */
+.help-modal-box {
+  max-width: 450px;
+}
+
+.help-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: right;
+  margin-top: 12px;
+}
+
+.help-option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 3px solid #e6c88a;
+}
+
+.help-opt-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.12);
+  margin-top: 2px;
+}
+
+.help-opt-text strong {
+  display: block;
+  font-size: 15px;
+  color: #e6c88a;
+  margin-bottom: 3px;
+}
+
+.help-opt-text span {
+  display: block;
+  font-size: 13.8px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================
+   توافق صفحة تسجيل الدخول ونافذة المساعدة مع الوضع النهاري
+   ========================================== */
+body.light-theme .login-card-modern {
+  background-color: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07) !important;
+}
+
+body.light-theme .login-header-section {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .login-badge-icon {
+  color: #9c7225;
+  background: rgba(156, 114, 37, 0.1);
+  border-color: rgba(156, 114, 37, 0.32);
+}
+
+body.light-theme .login-main-title {
+  color: #1f1f1f;
+}
+
+body.light-theme .login-subtitle {
+  color: #666666;
+}
+
+body.light-theme .login-submit-btn i,
+body.light-theme .login-help-btn i {
+  color: #9c7225;
+}
+
+body.light-theme .login-create-btn {
+  color: #9c7225 !important;
+  background: rgba(156, 114, 37, 0.09);
+  border-color: rgba(156, 114, 37, 0.32);
+}
+
+body.light-theme .login-create-btn:hover {
+  background: #353535;
+  color: #ffffff !important;
+  border-color: #353535;
+}
+
+body.light-theme .login-divider::before {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .login-divider span {
+  color: #777777;
+  background-color: #ffffff;
+}
+
+body.light-theme .login-guest-btn,
+body.light-theme .login-help-btn {
+  color: #2b2b2b !important;
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+body.light-theme .login-guest-btn:hover,
+body.light-theme .login-help-btn:hover {
+  color: #000000 !important;
+  background: rgba(0, 0, 0, 0.09);
+  border-color: rgba(0, 0, 0, 0.28);
+}
+
+body.light-theme .help-option-card {
+  background: #f8f9fa;
+  border-color: rgba(0, 0, 0, 0.08);
+  border-right-color: #9c7225;
+}
+
+body.light-theme .help-opt-icon {
+  color: #9c7225;
+  background: rgba(156, 114, 37, 0.1);
+}
+
+body.light-theme .help-opt-text strong {
+  color: #9c7225;
+}
+
+body.light-theme .help-opt-text span {
+  color: #444444;
+}

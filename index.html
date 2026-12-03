@@ -43,73 +43,104 @@
     </div>
 </nav>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="mt-5 pt-4 mb-5 pb-5">
-        <div class="user-login-avatar">
-  <i class="fa-solid fa-circle-user"></i>
-</div>
-
-        <!-- نموذج تسجيل الدخول -->
-        <div id="CtlLog">
-            <div class="loginForm">
-                <div class="mb-3">
-                    <h5 class="hLine mb-3">◂ تسجيل الدخول:</h5>
-                    <label for="usr" class="form-label">اسم المستخدم</label>
-                    <input type="text" name="text" id="usr" value="" class="form-control" required>
+    <!-- المحتوى الرئيسي لصفحة تسجيل الدخول -->
+    <main class="mt-5 pt-4 mb-5 pb-5 px-3">
+        <!-- بطاقة تسجيل الدخول الأساسية -->
+        <div id="CtlLog" class="loginForm login-card-modern">
+            <!-- رأس البطاقة والأيقونة -->
+            <div class="login-header-section text-center">
+                <div class="login-badge-icon">
+                    <i class="fa-solid fa-user-shield"></i>
                 </div>
-                                
-                <div class="mb-3">
-                    <label for="pwd" class="form-label">كلمة المرور</label>
-                    <div class="password-wrapper">
-                        <input type="password" value="" name="pwd" id="pwd" class="form-control" required>
-                        <button type="button" class="toggle-password" onclick="togglePassword('pwd', this)" aria-label="إظهار كلمة المرور">
-                            <i class="fa fa-eye"></i>
-                        </button>
-                    </div>
-                </div>
+                <h4 class="login-main-title">تسجيل الدخول</h4>
+                <span class="login-subtitle">مرحباً بك في منصة موسوعة الفن التشكيلي</span>
+            </div>
 
-                
-                <button type="button" class="btn btn-secondary loginBtn loginLink" onclick="getLogin()">
-                    تسجيل الدخول
+            <!-- حقل اسم المستخدم -->
+            <div class="mb-3">
+                <label for="usr" class="form-label signup-label">
+                    <i class="fa-solid fa-user"></i>
+                    <span>اسم المستخدم:</span>
+                </label>
+                <div class="input-with-icon">
+                    <input type="text" id="usr" class="form-control signup-input" placeholder="@username" autocomplete="username" required>
+                    <i class="fa-solid fa-at field-inner-icon"></i>
+                </div>
+            </div>
+
+            <!-- حقل كلمة المرور -->
+            <div class="mb-3">
+                <label for="pwd" class="form-label signup-label">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>كلمة المرور:</span>
+                </label>
+                <div class="password-wrapper">
+                    <input type="password" id="pwd" class="form-control signup-input" placeholder="••••••••" autocomplete="current-password" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword('pwd', this)" aria-label="إظهار أو إخفاء كلمة المرور">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- رسالة الخطأ عند فشل الدخول -->
+            <div id="errorMSG" class="mt-2"></div>
+
+            <!-- أزرار الدخول وإنشاء حساب -->
+            <div class="login-actions-group mt-4">
+                <button type="button" class="btn btn-secondary loginBtn loginLink login-submit-btn" onclick="getLogin()">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>تسجيل الدخول</span>
                 </button>
-                
-                <a href="creatAccountNewMember.html" class="btn btn-secondary loginBtn linkLoginStyle mt-3 text-decoration-none">
-                    إنشاء حساب
+
+                <a href="creatAccountNewMember.html" class="btn login-create-btn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>إنشاء حساب جديد</span>
                 </a>
-                
-                <div id="errorMSG" class="mt-2"></div>
+            </div>
 
-                <div class="loginPragraph mt-4">
-                    <h5 class="hLine">◂ ألا تملك حسابًا؟</h5>
-                    <p>باستطاعة الجميع زيارة محتويات الموسوعة وتصفحها بصفة زائر، وذلك ضمن صلاحيات محدودة.</p>
-                </div>
-                
-                <button type="button" class="btn btn-secondary loginBtn loginLink" onclick="gestUser()">
-                    المتابعة كزائر
+            <!-- فاصل خيارات إضافية -->
+            <div class="login-divider">
+                <span>خيارات التصفح والمساعدة</span>
+            </div>
+
+            <!-- زر المتابعة كزائر + زر المساعدة -->
+            <div class="login-secondary-actions">
+                <button type="button" class="btn login-guest-btn" onclick="gestUser()">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>المتابعة كزائر</span>
+                </button>
+
+                <button type="button" class="btn login-help-btn" onclick="showLoginHelpModal()">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>مساعدة</span>
                 </button>
             </div>
         </div>
 
-        <!-- واجهة حظر تسجيل الدخول -->
-        <div id="CtlLog2">
-            <div class="loginForm">
-                <h5 class="hLine mb-3">◂ تم حظر تسجيل الدخول:</h5>
-                <div class="alert alert-danger" role="alert">
-                    تؤدي محاولات تسجيل الدخول الخاطئة المتكررة إلى حظر تسجيل الدخول، يُرجى المحاولة من جديد لاحقًا.
+        <!-- بطاقة الحظر المؤقت عند تكرار المحاولات الخاطئة -->
+        <div id="CtlLog2" class="loginForm login-card-modern">
+            <div class="login-header-section text-center">
+                <div class="login-lock-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                
-                <div class="loginPragraph mt-4">
-                    <h5 class="hLine">◂ المتابعة بصفة زائر:</h5>
-                    <p>باستطاعة الجميع زيارة محتويات الموسوعة وتصفحها بصفة زائر، وذلك ضمن صلاحيات محدودة.</p>
-                </div>
-                
-                <button type="button" class="btn btn-secondary loginBtn loginLink" onclick="gestUser()">
-                    المتابعة كزائر
-                </button>
+                <h4 class="login-main-title text-danger">تم حظر تسجيل الدخول</h4>
             </div>
-        </div>
 
+            <div class="alert alert-danger" role="alert">
+                تؤدي محاولات تسجيل الدخول الخاطئة المتكررة إلى حظر تسجيل الدخول مؤقتاً، يُرجى المحاولة من جديد لاحقاً.
+            </div>
+
+            <div class="login-divider">
+                <span>أو يمكنك التصفح الآن</span>
+            </div>
+
+            <button type="button" class="btn login-guest-btn w-100" onclick="gestUser()">
+                <i class="fa-solid fa-eye"></i>
+                <span>المتابعة بصفة زائر</span>
+            </button>
+        </div>
     </main>
+
 
     <!-- التذييل -->
       <footer class="footerEdit fixed-bottom bg-body-tertiary">

@@ -1036,3 +1036,65 @@ function initWelcomePopup() {
 }
 
 window.addEventListener("load", initWelcomePopup);
+// ==========================================
+// نافذة المساعدة في صفحة تسجيل الدخول
+// ==========================================
+function showLoginHelpModal() {
+    let overlay = document.getElementById("customLoginHelpModal");
+
+    if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "customLoginHelpModal";
+        overlay.className = "welcome-modal-overlay";
+        overlay.innerHTML = `
+            <div class="welcome-modal-box help-modal-box" role="dialog" aria-modal="true">
+                <div class="welcome-modal-icon">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <h4 class="welcome-modal-title">خيارات الدخول إلى الموسوعة</h4>
+                <p class="welcome-modal-text">
+                    أنت أمام خيارين لتصفح محتويات <strong>موسوعة الفن التشكيلي</strong>:
+                </p>
+
+                <div class="help-options-list">
+                    <div class="help-option-card">
+                        <div class="help-opt-icon"><i class="fa-solid fa-crown"></i></div>
+                        <div class="help-opt-text">
+                            <strong>1. الانتساب (عضوية كاملة):</strong>
+                            <span>يتيح لك إنشاء حساب والانتساب للمنصة الوصول الشامل إلى كافة الكتب، الأبحاث، الدراسات، والمحاضرات دون قيود.</span>
+                        </div>
+                    </div>
+
+                    <div class="help-option-card">
+                        <div class="help-opt-icon"><i class="fa-solid fa-eye"></i></div>
+                        <div class="help-opt-text">
+                            <strong>2. المتابعة كزائر (صلاحيات محدودة):</strong>
+                            <span>يمكنك الدخول مباشرة دون حساب لتصفح قسم الكتب والمتفرقات فقط، بينما تبقى الأقسام التخصصية مقتصرة على الأعضاء.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="welcome-modal-actions mt-3">
+                    <button type="button" id="closeLoginHelpBtn" class="welcome-ok-btn">
+                        فهمت ذلك
+                    </button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+
+        document.getElementById("closeLoginHelpBtn").addEventListener("click", () => {
+            overlay.classList.remove("show");
+        });
+
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) {
+                overlay.classList.remove("show");
+            }
+        });
+    }
+
+    requestAnimationFrame(() => {
+        overlay.classList.add("show");
+    });
+}
