@@ -2939,9 +2939,9 @@ body.light-theme .app-notice-content strong {
   padding: 15px 18px;
   margin-bottom: 24px;
   border-radius: 14px;
-  background: rgba(234, 67, 53, 0.09);
-  border: 1px solid rgba(234, 67, 53, 0.28);
-  border-right: 3.5px solid #ea4335;
+  background: rgba(230, 200, 138, 0.07);
+  border: 1px solid rgba(230, 200, 138, 0.24);
+  border-right: 3.5px solid #e6c88a;
 }
 
 .signup-info-icon {
@@ -2953,8 +2953,9 @@ body.light-theme .app-notice-content strong {
   align-items: center;
   justify-content: center;
   font-size: 18px;
-  color: #ff7b72;
-  background: rgba(234, 67, 53, 0.14);
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.14);
+  border: 1px solid rgba(230, 200, 138, 0.25);
   margin-top: 2px;
 }
 
@@ -3114,15 +3115,17 @@ body.light-theme .signup-label i {
   color: #9c7225;
 }
 
+/* التوافق مع الوضع النهاري */
 body.light-theme .signup-info-banner {
-  background: rgba(217, 48, 37, 0.06);
-  border-color: rgba(217, 48, 37, 0.22);
-  border-right-color: #d93025;
+  background: rgba(156, 114, 37, 0.07);
+  border-color: rgba(156, 114, 37, 0.22);
+  border-right-color: #9c7225;
 }
 
 body.light-theme .signup-info-icon {
-  color: #d93025;
-  background: rgba(217, 48, 37, 0.1);
+  color: #9c7225;
+  background: rgba(156, 114, 37, 0.12);
+  border-color: rgba(156, 114, 37, 0.25);
 }
 
 body.light-theme .signup-info-banner p {
