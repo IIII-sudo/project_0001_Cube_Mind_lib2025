@@ -3,15 +3,10 @@ name: Sync Release to Public Repo
 on:
   release:
     types: [published]
-name: Sync Release to Public Repo
-
-on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: 02_EAF)'
+        description: 'Tag name (e.g. 02_EAF)'
         required: true
 
 jobs:
@@ -22,7 +17,7 @@ jobs:
         uses: robinraju/release-downloader@v1.10
         with:
           repository: ${{ github.repository }}
-          tag: ${{ github.event.release.tag_name }}
+          tag: ${{ github.event.inputs.tag || github.event.release.tag_name }}
           fileName: "*.apk"
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -30,8 +25,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           repository: "IIII-sudo/EFA"
-          tag_name: ${{ github.event.release.tag_name }}
-          name: ${{ github.event.release.name }}
+          tag_name: ${{ github.event.inputs.tag || github.event.release.tag_name }}
+          name: ${{ github.event.inputs.tag || github.event.release.name }}
           body: ${{ github.event.release.body }}
           files: "*.apk"
           token: ${{ secrets.RELEASE_TOKEN }}
