@@ -46,49 +46,111 @@
 </nav>
 
     <!-- المحتوى الرئيسي -->
-    <main class="mt-5 pt-4 mb-5 pb-5">
-        <div class="loginForm">
-            <div class="mb-3">
-                <h5 class="hLine mb-3">◂ تسجيل حساب:</h5>
-                <p>تتيح فرصة الانتساب إلى منصة موسوعة الفن التشكيلي الحصول على ميزات كاملة والوصول إلى جميع أقسام الموسوعة، ومن خلال ملء استمارة الانتساب سيُحوَّل الطلب بشكل تلقائي كرسالة موجهة إلى إدارة الموسوعة عبر تطبيق واتساب، لذا يُرجى من المتقدم أن يملك حساب واتساب فعّالًا قبل الضغط على زر الإرسال.</p>
-                
-                <label for="getfullname" class="form-label mt-2">الاسم الكامل:</label>
-                <input type="text" name="getfullname" id="getfullname" value="" class="form-control" required>
+    <main class="mt-5 pt-4 mb-5 pb-5 px-3">
+        <div class="loginForm signup-card-modern">
+            <!-- رأس البطاقة والأيقونة -->
+            <div class="signup-header-section text-center">
+                <div class="signup-badge-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <h4 class="signup-main-title">تسجيل حساب جديد</h4>
+                <span class="signup-subtitle">انضم إلى عضوية موسوعة الفن التشكيلي</span>
             </div>
 
-            <div class="mb-3">
-                <label for="birth" class="form-label">المواليد:</label>
-                <input type="date" value="" name="birth" id="birth" class="form-control" required>
+            <!-- صندوق تعريف الخدمة وتنبيه واتساب -->
+            <div class="signup-info-banner">
+                <div class="signup-info-icon">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <p>
+                    تتيح فرصة الانتساب إلى منصة <strong>موسوعة الفن التشكيلي</strong> الحصول على ميزات كاملة والوصول إلى جميع أقسام الموسوعة. عند ملء الاستمارة سيُحوَّل طلبك تلقائياً إلى إدارة الموسوعة عبر تطبيق <strong>واتساب</strong>، لذا يُرجى التأكد من امتلاك حساب واتساب فعّال قبل الإرسال.
+                </p>
             </div>
 
+            <!-- حقل الاسم الكامل -->
             <div class="mb-3">
-                <label for="sertifcat" class="form-label">التحصيل العلمي:</label>
-                <input type="text" value="" name="sertifcat" id="sertifcat" class="form-control" required>
+                <label for="getfullname" class="form-label signup-label">
+                    <i class="fa-solid fa-user"></i>
+                    <span>الاسم الكامل:</span>
+                </label>
+                <div class="input-with-icon">
+                    <input type="text" name="getfullname" id="getfullname" value="" class="form-control signup-input" placeholder="أدخل اسمك الكامل" required>
+                    <i class="fa-regular fa-id-card field-inner-icon"></i>
+                </div>
             </div>
 
+            <!-- حقل المواليد -->
             <div class="mb-3">
-                <label for="phoneNumber" class="form-label">رقم الهاتف:</label>
-                <input type="tel" value="" name="phoneNumber" id="phoneNumber" class="form-control" placeholder="+963..." required>
+                <label for="birth" class="form-label signup-label">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>المواليد:</span>
+                </label>
+                <div class="input-with-icon">
+                    <input type="date" value="" name="birth" id="birth" class="form-control signup-input" required>
+                </div>
             </div>
 
+            <!-- حقل التحصيل العلمي -->
             <div class="mb-3">
-                <label for="mailUsr" class="form-label">البريد الإلكتروني:</label>
-                <input type="email" value="" name="mailUsr" id="mailUsr" class="form-control" placeholder="name@example.com" required>
+                <label for="sertifcat" class="form-label signup-label">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>التحصيل العلمي:</span>
+                </label>
+                <div class="input-with-icon">
+                    <input type="text" value="" name="sertifcat" id="sertifcat" class="form-control signup-input" placeholder="مثال: إجازة في الفنون الجميلة" required>
+                    <i class="fa-solid fa-award field-inner-icon"></i>
+                </div>
             </div>
 
+            <!-- حقل رقم الهاتف -->
+            <div class="mb-3">
+                <label for="phoneNumber" class="form-label signup-label">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>رقم الهاتف (واتساب):</span>
+                </label>
+                <div class="input-with-icon">
+                    <input type="tel" value="" name="phoneNumber" id="phoneNumber" class="form-control signup-input" placeholder="+963..." required>
+                    <i class="fa-brands fa-whatsapp field-inner-icon"></i>
+                </div>
+            </div>
+
+            <!-- حقل البريد الإلكتروني -->
+            <div class="mb-3">
+                <label for="mailUsr" class="form-label signup-label">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>البريد الإلكتروني:</span>
+                </label>
+                <div class="input-with-icon">
+                    <input type="email" value="" name="mailUsr" id="mailUsr" class="form-control signup-input" placeholder="name@example.com" required>
+                    <i class="fa-solid fa-at field-inner-icon"></i>
+                </div>
+            </div>
+
+            <!-- رسالة الخطأ -->
             <div id="errorMSG" class="mt-2"></div>
 
-            <p class="mt-3">◂ أقبل وأوافق على صحة جميع المعلومات المكتوبة:</p>
-            <button type="button" class="btn btn-secondary loginBtn loginLink" onclick="getSignUp()">
-                إرسال
-            </button>
+            <!-- تعهد صحة المعلومات (مربع اختيار تفاعلي) -->
+            <label class="signup-consent-note signup-consent-checkbox" for="agreeTermsCheck">
+                <input type="checkbox" id="agreeTermsCheck">
+                <span>أقبل وأوافق على صحة جميع المعلومات المكتوبة أعلاه.</span>
+            </label>
 
-            <p class="mt-4">◂ إلغاء الطلب والعودة إلى صفحة الدخول:</p>
-            <button type="button" class="btn btn-secondary loginBtn loginLink" onclick="getCancel()">
-                إلغاء
-            </button>
+
+            <!-- أزرار الإرسال والإلغاء -->
+            <div class="signup-actions-group">
+                <button type="button" class="btn btn-secondary loginBtn loginLink signup-submit-btn" onclick="getSignUp()">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>إرسال الطلب عبر واتساب</span>
+                </button>
+
+                <button type="button" class="btn signup-cancel-btn" onclick="getCancel()">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>إلغاء الطلب </span>
+                </button>
+            </div>
         </div>
     </main>
+
 
     <!-- التذييل -->
       <footer class="footerEdit fixed-bottom bg-body-tertiary">

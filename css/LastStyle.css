@@ -2880,3 +2880,319 @@ body.light-theme .app-notice-box {
 body.light-theme .app-notice-content strong {
   color: #9c7225;
 }
+/* ==========================================
+   17. تحسين واجهة صفحة تسجيل الحساب (الوضع الليلي والنهاري)
+   ========================================== */
+.signup-card-modern {
+  background-color: #3d3d3d !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px !important;
+  padding: 36px 34px !important;
+  max-width: 560px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35) !important;
+}
+
+@media (max-width: 576px) {
+  .signup-card-modern {
+    padding: 26px 18px !important;
+  }
+}
+
+/* رأس نموذج التسجيل */
+.signup-header-section {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+}
+
+.signup-badge-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 12px auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #e6c88a;
+  background: rgba(230, 200, 138, 0.12);
+  border: 1.5px solid rgba(230, 200, 138, 0.38);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.signup-main-title {
+  font-weight: 700;
+  font-size: 24px;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.signup-subtitle {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* صندوق تعريف الخدمة وواتساب */
+.signup-info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 18px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  background: rgba(37, 211, 102, 0.08);
+  border: 1px solid rgba(37, 211, 102, 0.28);
+  border-right: 3.5px solid #25d366;
+}
+
+.signup-info-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #25d366;
+  background: rgba(37, 211, 102, 0.14);
+  margin-top: 2px;
+}
+
+.signup-info-banner p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* عناوين الحقول والأيقونات */
+.signup-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15.5px;
+  color: #ffffff;
+  margin-bottom: 7px;
+}
+
+.signup-label i {
+  color: #e6c88a;
+  font-size: 14.5px;
+  width: 18px;
+  text-align: center;
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.signup-input {
+  padding: 11px 14px 11px 38px !important;
+  border-radius: 12px !important;
+  background-color: #323232 !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.14) !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.signup-input::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.signup-input:focus {
+  border-color: #e6c88a !important;
+  box-shadow: 0 0 0 3px rgba(230, 200, 138, 0.15) !important;
+}
+
+.field-inner-icon {
+  position: absolute;
+  left: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+/* تنسيق اتجاه حقل الاسم والتحصيل ليبدأ من اليمين بشكل طبيعي */
+#getfullname,
+#sertifcat {
+  direction: rtl !important;
+  text-align: right !important;
+  padding: 11px 14px 11px 38px !important;
+}
+
+/* شريط الموافقة */
+.signup-consent-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  margin: 20px 0 18px 0;
+  border-radius: 10px;
+  background: rgba(230, 200, 138, 0.08);
+  border: 1px solid rgba(230, 200, 138, 0.25);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #e6c88a;
+}
+
+/* أزرار الإرسال والإلغاء */
+.signup-actions-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.signup-submit-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+
+.signup-submit-btn i {
+  font-size: 19px;
+  color: #25d366;
+}
+
+.signup-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78) !important;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.signup-cancel-btn:hover {
+  color: #ff8a93 !important;
+  background: rgba(255, 77, 94, 0.1);
+  border-color: rgba(255, 77, 94, 0.38);
+}
+
+/* ==========================================
+   توافق صفحة تسجيل الحساب مع الوضع النهاري
+   ========================================== */
+body.light-theme .signup-card-modern {
+  background-color: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07) !important;
+}
+
+body.light-theme .signup-header-section {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .signup-badge-icon {
+  color: #9c7225;
+  background: rgba(156, 114, 37, 0.1);
+  border-color: rgba(156, 114, 37, 0.32);
+}
+
+body.light-theme .signup-main-title,
+body.light-theme .signup-label {
+  color: #1f1f1f;
+}
+
+body.light-theme .signup-subtitle {
+  color: #666666;
+}
+
+body.light-theme .signup-label i {
+  color: #9c7225;
+}
+
+body.light-theme .signup-info-banner {
+  background: rgba(22, 163, 74, 0.07);
+  border-color: rgba(22, 163, 74, 0.25);
+  border-right-color: #16a34a;
+}
+
+body.light-theme .signup-info-icon {
+  color: #16a34a;
+  background: rgba(22, 163, 74, 0.12);
+}
+
+body.light-theme .signup-info-banner p {
+  color: #333333;
+}
+
+body.light-theme .signup-input {
+  background-color: #f8f9fa !important;
+  color: #1f1f1f !important;
+  border-color: rgba(53, 53, 53, 0.22) !important;
+}
+
+body.light-theme .signup-input::placeholder {
+  color: #888888 !important;
+}
+
+body.light-theme .signup-input:focus {
+  background-color: #ffffff !important;
+  border-color: #9c7225 !important;
+  box-shadow: 0 0 0 3px rgba(156, 114, 37, 0.12) !important;
+}
+
+body.light-theme .field-inner-icon {
+  color: #777777;
+}
+
+body.light-theme .signup-consent-note {
+  background: rgba(156, 114, 37, 0.08);
+  border-color: rgba(156, 114, 37, 0.25);
+  color: #9c7225;
+}
+
+body.light-theme .signup-cancel-btn {
+  color: #444444 !important;
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .signup-cancel-btn:hover {
+  color: #d93848 !important;
+  background: rgba(217, 56, 72, 0.08);
+  border-color: rgba(217, 56, 72, 0.35);
+}
+/* تنسيق مربع الموافقة التفاعلي */
+.signup-consent-checkbox {
+  cursor: pointer;
+  user-select: none;
+  width: 100%;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.signup-consent-checkbox:hover {
+  background: rgba(230, 200, 138, 0.14);
+  border-color: rgba(230, 200, 138, 0.45);
+}
+
+.signup-consent-checkbox input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: #e6c88a;
+  cursor: pointer;
+}
+
+body.light-theme .signup-consent-checkbox:hover {
+  background: rgba(156, 114, 37, 0.13);
+  border-color: rgba(156, 114, 37, 0.4);
+}
+
+body.light-theme .signup-consent-checkbox input[type="checkbox"] {
+  accent-color: #9c7225;
+}

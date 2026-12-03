@@ -397,9 +397,6 @@ function gestUser() {
     window.location.href = "main.html";
 }
 
-function getCancel() {
-    window.location.href = "index.html";
-}
 
 function confirmLogoutAction() {
     clearAllCookies();
@@ -453,12 +450,56 @@ function logOff() {
     showLogoutConfirmModal();
 }
 
+function confirmCancelSignupAction() {
+    window.location.href = "index.html";
+}
+
+function getCancel() {
+    let overlay = document.getElementById("customCancelSignupModal");
+
+    if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "customCancelSignupModal";
+        overlay.className = "logout-modal-overlay";
+        overlay.innerHTML = `
+            <div class="logout-modal-box" role="dialog" aria-modal="true">
+                <div class="logout-modal-icon">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                </div>
+                <h5 class="logout-modal-title">هل تريد إلغاء طلب الإرسال؟</h5>
+                <div class="logout-modal-actions">
+                    <button type="button" id="confirmCancelSignupBtn" class="logout-btn-confirm">متابعة</button>
+                    <button type="button" id="dismissCancelSignupBtn" class="logout-btn-cancel">إلغاء</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+
+        document.getElementById("confirmCancelSignupBtn").addEventListener("click", confirmCancelSignupAction);
+
+        document.getElementById("dismissCancelSignupBtn").addEventListener("click", () => {
+            overlay.classList.remove("show");
+        });
+
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) {
+                overlay.classList.remove("show");
+            }
+        });
+    }
+
+    requestAnimationFrame(() => {
+        overlay.classList.add("show");
+    });
+}
+
 function getSignUp() {
     const getname = document.getElementById("getfullname");
     const getbirth = document.getElementById("birth");
     const getsertifcat = document.getElementById("sertifcat");
     const getphone = document.getElementById("phoneNumber");
     const getmail = document.getElementById("mailUsr");
+    const agreeCheck = document.getElementById("agreeTermsCheck");
     const errorMSG = document.getElementById("errorMSG");
 
     if (!getname || !getbirth || !getsertifcat || !getphone || !getmail) return;
@@ -469,10 +510,7 @@ function getSignUp() {
     const u4 = getphone.value.trim();
     const u5 = getmail.value.trim();
 
-    if (u1 !== "" && u2 !== "" && u3 !== "" && u4 !== "" && u5 !== "") {
-        const msg = `مرحباً أستاذ محمد عدي نين، أود أن أتقدم بطلب تسجيل في منصة - موسوعة الفن التشكيلي - وفق البيانات:%0a%0aالاسم الكامل:%0a${u1}%0a%0aالمواليد:%0a${u2}%0a%0aالتحصيل العلمي:%0a${u3}%0a%0aرقم الهاتف:%0a${u4}%0a%0aالبريد الإلكتروني:%0a${u5}`;
-        window.location.href = `https://wa.me{msg}`;
-    } else {
+    if (u1 === "" || u2 === "" || u3 === "" || u4 === "" || u5 === "") {
         saveStorage("loginFeild", "x");
         if (errorMSG) {
             errorMSG.innerHTML = `<div class="alert alert-danger mt-2" role="alert">من فضلك قم بملء جميع الحقول المطلوبة.</div>`;
@@ -484,8 +522,27 @@ function getSignUp() {
                 errorMSG.innerHTML = "";
             }, 3650);
         }
+        return;
     }
+
+    if (agreeCheck && !agreeCheck.checked) {
+        if (errorMSG) {
+            errorMSG.innerHTML = `<div class="alert alert-danger mt-2" role="alert">يرجى الموافقة وتحديد مربع صحة المعلومات المكتوبة قبل الإرسال.</div>`;
+            const alertBox = errorMSG.querySelector('.alert');
+            setTimeout(() => {
+                if (alertBox) alertBox.classList.add('alert-fade-out');
+            }, 3000);
+            setTimeout(() => {
+                errorMSG.innerHTML = "";
+            }, 3650);
+        }
+        return;
+    }
+
+    const msg = `مرحباً أستاذ محمد عدي نين، أود أن أتقدم بطلب تسجيل في منصة - موسوعة الفن التشكيلي - وفق البيانات:%0a%0aالاسم الكامل:%0a${u1}%0a%0aالمواليد:%0a${u2}%0a%0aالتحصيل العلمي:%0a${u3}%0a%0aرقم الهاتف:%0a${u4}%0a%0aالبريد الإلكتروني:%0a${u5}`;
+    window.location.href = `https://wa.me{msg}`;
 }
+
 // ==========================================
 // 7. نسخ رابط المحفظة والحماية الأساسية
 // ==========================================
