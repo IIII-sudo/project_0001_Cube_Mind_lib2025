@@ -1,0 +1,27 @@
+name: Sync Release to Public Repo
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  copy-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from Private Repo
+        uses: robinraju/release-downloader@v1.10
+        with:
+          repository: ${{ github.repository }}
+          tag: ${{ github.event.release.tag_name }}
+          fileName: "*.apk"
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload APK to Public Repo
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: "IIII-sudo/EFA"
+          tag_name: ${{ github.event.release.tag_name }}
+          name: ${{ github.event.release.name }}
+          body: ${{ github.event.release.body }}
+          files: "*.apk"
+          token: ${{ secrets.RELEASE_TOKEN }}
