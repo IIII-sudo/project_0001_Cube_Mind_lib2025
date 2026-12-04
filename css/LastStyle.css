@@ -52,35 +52,39 @@ main {
 }
 
 .navbarEdit {
-  background-color: var(--main-dark) !important;
+  background: linear-gradient(180deg, #2b2b2b 0%, #323232 100%) !important;
   color: var(--main-light);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 24px; /* مسافة مريحة بين الشريط العلوي وأول بطاقة */
 }
 
 .editNavbar {
+  position: relative;
   direction: rtl;
   overflow: hidden;
-  box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
 }
 
+/* خط الإضاءة الذهبي المتحرك أسفل الشريط العلوي ليطابق الفوتر */
 .editNavbar::after {
   content: "";
   position: absolute;
   bottom: 0;
   right: 0;
   left: 0;
-  height: 2px;
+  height: 1.5px;
   background: linear-gradient(
     to left,
     transparent 0%,
-    transparent 35%,
-    rgba(255, 255, 255, 0.35) 45%,
-    #ffffff 50%,
-    rgba(255, 255, 255, 0.35) 55%,
-    transparent 65%,
+    transparent 30%,
+    rgba(230, 200, 138, 0.4) 45%,
+    var(--accent-gold) 50%,
+    rgba(230, 200, 138, 0.4) 55%,
+    transparent 70%,
     transparent 100%
   );
   background-size: 250% 100%;
-  animation: unifiedShineRTL 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: unifiedShineRTL 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
 }
 
@@ -89,21 +93,20 @@ main {
   font-style: normal;
   margin: 0;
   font-weight: 700;
+  color: #ffffff !important;
   background: linear-gradient(
     to left,
-    rgba(255, 255, 255, 0.65) 0%,
-    rgba(255, 255, 255, 0.65) 35%,
-    rgba(255, 255, 255, 0.85) 45%,
-    #ffffff 50%,
-    rgba(255, 255, 255, 0.85) 55%,
-    rgba(255, 255, 255, 0.65) 65%,
-    rgba(255, 255, 255, 0.65) 100%
-  );
-  background-size: 250% 100%;
-  color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: unifiedShineRTL 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.85) 35%,
+    var(--accent-gold) 50%,
+    rgba(255, 255, 255, 0.85) 65%,
+    rgba(255, 255, 255, 0.85) 100%
+  ) !important;
+  background-size: 250% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: unifiedShineRTL 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes unifiedShineRTL {
@@ -462,6 +465,149 @@ color: var(--accent-gold);
 background: rgba(230, 200, 138, 0.14);
 border: 1px solid rgba(230, 200, 138, 0.35);
 }
+/* تنسيق روابط (من نحن) و (حول الموسوعة) على امتداد القائمة الجانبية */
+.offcanvas-body ul:last-of-type,
+.mainArFooter {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important; /* مسافة ناعمة ومتساوية بين البطاقتين */
+  width: 100% !important;
+  list-style: none !important;
+  padding: 16px 0 6px 0 !important;
+  margin: 18px 0 0 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.offcanvas-body ul:last-of-type li,
+.mainArFooter li {
+  width: 100% !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.offcanvas-body ul:last-of-type a,
+.mainArFooter a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important; /* تمديد البطاقة على كامل عرض القائمة */
+  box-sizing: border-box !important;
+  padding: 12px 18px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  text-decoration: none !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-right: 3px solid var(--accent-gold) !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.offcanvas-body ul:last-of-type a:hover,
+.mainArFooter a:hover {
+  color: var(--accent-gold) !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(230, 200, 138, 0.4) !important;
+  transform: translateX(-4px) !important;
+}
+/* ==========================================
+   تدرج الأحجام وضبط الحدود داخل القائمة الجانبية
+   ========================================== */
+
+/* منع أي عنصر من الخروج خارج حدود القائمة الجانبية */
+.offcanvas-body,
+.offcanvas-body * {
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+}
+
+.offcanvas-body ul {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* 1. المستوى الأول (مثل: الإختصاصات) */
+.offcanvas-body details > summary {
+  width: 100% !important;
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  padding: 8px 12px !important; /* تقصير الارتفاع العمودي */
+  margin: 5px 0 !important;
+  border-radius: 10px !important;
+}
+
+/* حاوية العناصر المفتوحة */
+.offcanvas-body details[open] > ul,
+.offcanvas-body details[open] > div {
+  padding-right: 10px !important;
+  padding-left: 0 !important;
+  margin-right: 8px !important;
+  margin-left: 0 !important;
+  margin-top: 4px !important;
+  margin-bottom: 6px !important;
+  border-right: 1.5px solid rgba(230, 200, 138, 0.28) !important;
+}
+
+/* 2. المستوى الثاني (مثل: الرسم والتصوير) */
+.offcanvas-body details details > summary {
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  padding: 6px 11px !important; /* أقصر عمودياً */
+  margin: 4px 0 !important;
+  border-radius: 9px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  box-shadow: inset -2px 0 0 rgba(230, 200, 138, 0.65) !important;
+}
+
+.offcanvas-body details details .menu-stat-icon {
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 12px !important;
+  border-radius: 6px !important;
+}
+
+/* 3. المستوى الثالث (مثل: كتب، أبحاث، دراسات) */
+.offcanvas-body details details details > summary {
+  font-size: 13.8px !important;
+  padding: 5px 10px !important; /* مضغوط وأنيق */
+  margin: 4px 0 !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+.offcanvas-body details details details .menu-stat-icon {
+  width: 21px !important;
+  height: 21px !important;
+  font-size: 11px !important;
+}
+
+/* 4. الروابط النهائية (مثل: العربية، الإنكليزية) - قصيرة ومضبوطة داخل الإطار */
+.offcanvas-body details a {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  padding: 5px 12px !important; /* تقصير ارتفاع الزر للنصف تقريباً */
+  margin: 4px 0 !important;
+  border-radius: 7px !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-right: 2px solid var(--accent-gold) !important;
+}
+
+.offcanvas-body details a:hover {
+  background: rgba(230, 200, 138, 0.12) !important;
+  color: var(--accent-gold) !important;
+  transform: translateX(-2px) !important; /* حركة خفيفة لا تخرج الزر من القائمة */
+}
+
+
 /* ==========================================
    4. القوائم والجداول وشريط المسار
    ========================================== */
@@ -654,9 +800,32 @@ border: 1px solid rgba(230, 200, 138, 0.35);
   width: 100% !important;
   margin: 0 !important;
 }
+/* تقليل المسافة بين الجدول والفوتر بشكل عام */
+.table,
+.table-responsive {
+  margin-bottom: 10px !important;
+  padding-bottom: 0 !important;
+}
+
+/* إزالة أي هوامش سفلية كبيرة من الحاويات التي تسبق الفوتر مباشرة */
+main,
+main > .container:last-child,
+main > .container-fluid:last-child,
+main > div:last-child {
+  padding-bottom: 10px !important;
+  margin-bottom: 0 !important;
+}
+
 /* ==========================================
    5. البطاقات النصية وعناوينها (.textPragraph)
    ========================================== */
+   /* تقليل المسافة السفلية لآخر بطاقة أو عنصر داخل الصفحة */
+main > *:last-child,
+.container > *:last-child,
+.textPragraph:last-of-type {
+  margin-bottom: 15px !important; /* يمكنك تقليلها إلى 10px أو 0 حسب رغبتك */
+}
+
 .alert-light.textPragraph,
 .textPragraph {
   visibility: visible;
@@ -1004,12 +1173,6 @@ input::-ms-clear {
    8. التذييل والوميض المركزي (Footer)
    ========================================== */
 footer,
-.EditMainFooter,
-.iconsFooter {
-  box-shadow: 0 -10px 25px -8px rgba(0, 0, 0, 0.5);
-}
-
-footer,
 footer.footerEdit,
 .footerEdit,
 .footerHeaderFontStyle {
@@ -1018,171 +1181,74 @@ footer.footerEdit,
   margin-top: auto !important;
   width: 100% !important;
   flex-shrink: 0 !important;
-  background-color: var(--main-dark) !important;
-  color: var(--main-light);
-  font-size: 15px;
-  direction: rtl;
-  text-align: center;
-  padding: 5px;
+  background: linear-gradient(180deg, #323232 0%, #2b2b2b 100%) !important;
+  color: rgba(255, 255, 255, 0.92) !important; /* ضمان ظهور النص باللون الأبيض في الوضع الليلي */
+  font-size: 15px !important;
+  direction: rtl !important;
+  text-align: center !important;
+  padding: 16px 15px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.35) !important;
+  overflow: hidden !important;
+  z-index: 10;
 }
 
-.iconsFooter {
-  position: relative;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  margin: 5px;
-  padding: 5px 0;
-  overflow: hidden;
+/* ضمان وضوح أي نص أو span داخل الفوتر */
+footer *,
+footer.footerEdit *,
+.footerEdit * {
+  color: inherit !important;
 }
-
-.iconsFooter::before,
-.iconsFooter::after {
+.footer-separator,
+.footer-brand {
+  color: var(--accent-gold) !important;
+}
+/* خط الإضاءة المتحرك أعلى الفوتر لمحاكاة الهيدر العلوي */
+footer.footerEdit::before,
+footer::before {
   content: "";
   position: absolute;
-  left: 50%;
-  width: 100%;
+  top: 0;
+  right: 0;
+  left: 0;
   height: 1.5px;
   background: linear-gradient(
-    to right,
+    to left,
     transparent 0%,
-    rgba(255, 255, 255, 0.25) 25%,
-    #ffffff 50%,
-    rgba(255, 255, 255, 0.25) 75%,
+    transparent 30%,
+    rgba(230, 200, 138, 0.4) 45%,
+    var(--accent-gold) 50%,
+    rgba(230, 200, 138, 0.4) 55%,
+    transparent 70%,
     transparent 100%
   );
-  transform: translateX(-50%) scaleX(0);
-  opacity: 0;
-  animation: centerLineExpand 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  background-size: 250% 100%;
+  animation: unifiedShineRTL 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
 }
 
-.iconsFooter::before {
-  top: 0;
-}
-
-.iconsFooter::after {
-  bottom: 0;
-}
-
-@keyframes centerLineExpand {
-  0% {
-    transform: translateX(-50%) scaleX(0);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  70% {
-    transform: translateX(-50%) scaleX(1);
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateX(-50%) scaleX(1.1);
-    opacity: 0;
-  }
-}
-
-.iconsFooter > i,
-.iconsFooter > a {
-  color: rgba(255, 255, 255, 0.6);
-  padding: 7px 10px;
-  font-size: x-large;
-  text-decoration: none;
-  animation: iconCenterGlow 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.iconsFooter > a:nth-child(3),
-.iconsFooter > a:nth-child(4) {
-  animation-delay: 0.1s;
-}
-
-.iconsFooter > a:nth-child(2),
-.iconsFooter > a:nth-child(5) {
-  animation-delay: 0.35s;
-}
-
-.iconsFooter > a:nth-child(1),
-.iconsFooter > a:nth-child(6) {
-  animation-delay: 0.6s;
-}
-
-@keyframes iconCenterGlow {
-  0%, 100% {
-    color: rgba(255, 255, 255, 0.6);
-    text-shadow: none;
-  }
-  35% {
-    color: #ffffff;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.75);
-  }
-}
-
-.mainArFooter {
-  direction: rtl;
-  list-style: none;
-  width: 100%;
-  margin-top: 25px;
-  padding: 5px 0 !important;
-}
-
-.mainArFooter a,
-.mainArFooter > li > a {
-  display: flex;
-  align-items: center;
-  padding: 13px 18px !important;
-  margin: 12px 0 !important;
-  border-radius: 12px;
-  color: rgba(255, 255, 255, 0.9) !important;
-  text-decoration: none !important;
-  font-weight: 600;
-  font-size: 16.5px;
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
-}
-
-.mainArFooter a:hover,
-.mainArFooter > li > a:hover {
-  color: #ffffff !important;
-  background: rgba(255, 255, 255, 0.09) !important;
-  border-color: rgba(255, 255, 255, 0.35) !important;
-  box-shadow: inset -3.5px 0 0 #ffffff;
-  transform: translateY(-2px);
-}
-
-.linkSocialMedia {
-  display: flex;
+.footer-content {
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-top: 12px;
-  padding: 10px 0;
+  gap: 8px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.92) !important;
 }
 
-.linkSocialMedia > i,
-.linkSocialMedia > a {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  font-size: 19px !important;
-  text-decoration: none !important;
-  color: rgba(255, 255, 255, 0.85) !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+.footer-separator {
+  color: var(--accent-gold) !important;
+  opacity: 0.7;
+  font-weight: 700;
 }
 
-.linkSocialMedia > i:hover,
-.linkSocialMedia > a:hover {
-  color: #ffffff !important;
-  background: rgba(255, 255, 255, 0.18) !important;
-  border-color: rgba(255, 255, 255, 0.5) !important;
-  transform: translateY(-3px);
+.footer-brand {
+  color: var(--accent-gold) !important;
+  font-weight: 700;
 }
+
 
 /* ==========================================
    9. شاشة تحميل الصفحة (Preloader) ومودال الانتظار
@@ -2678,14 +2744,23 @@ body.light-theme {
   color: #2b2b2b !important;
 }
 
-/* الشريط العلوي والتذييل */
-body.light-theme .navbarEdit,
+/* الشريط العلوي والتذييل في الوضع النهاري */
+body.light-theme .navbarEdit {
+  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%) !important;
+  color: #2b2b2b !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05) !important;
+}
+
+
 body.light-theme footer.footerEdit,
 body.light-theme .footerEdit {
-  background-color: #ffffff !important;
-  color: #2b2b2b !important;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%) !important;
+  color: #444444 !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.05) !important;
 }
+
 
 body.light-theme .navHeaderFontStyle {
   background: none !important;
@@ -3312,4 +3387,43 @@ border-color: rgba(0, 0, 0, 0.08);
 }
 body.light-theme .help-opt-text span {
 color: #444444;
+}
+/* تدرج المستويات في الوضع النهاري */
+body.light-theme .offcanvas-body details[open] > ul,
+body.light-theme .offcanvas-body details[open] > div {
+  border-right-color: rgba(156, 114, 37, 0.3) !important;
+}
+
+body.light-theme .offcanvas-body details details > summary {
+  background: rgba(0, 0, 0, 0.025) !important;
+  box-shadow: inset -2px 0 0 var(--accent-gold) !important;
+}
+
+body.light-theme .offcanvas-body details details a {
+  color: #333333 !important;
+  background: rgba(0, 0, 0, 0.02) !important;
+  border-color: rgba(0, 0, 0, 0.07) !important;
+  border-right: 2px solid var(--accent-gold) !important;
+}
+
+body.light-theme .offcanvas-body details details a:hover {
+  background: rgba(156, 114, 37, 0.1) !important;
+  color: var(--accent-gold) !important;
+}
+body.light-theme .offcanvas-body details details > summary,
+body.light-theme .offcanvas-body details details details > summary {
+  background: rgba(0, 0, 0, 0.025) !important;
+  box-shadow: inset -2px 0 0 var(--accent-gold) !important;
+}
+
+body.light-theme .offcanvas-body details a {
+  color: #333333 !important;
+  background: rgba(0, 0, 0, 0.025) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  border-right: 2px solid var(--accent-gold) !important;
+}
+
+body.light-theme .offcanvas-body details a:hover {
+  background: rgba(156, 114, 37, 0.1) !important;
+  color: var(--accent-gold) !important;
 }
