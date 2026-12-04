@@ -1098,3 +1098,111 @@ function showLoginHelpModal() {
         overlay.classList.add("show");
     });
 }
+// ==========================================
+// 13. عارض الملفات والروابط المدمج داخل التطبيق (In-App Viewer)
+// ==========================================
+document.addEventListener("DOMContentLoaded", function () {
+    // 1. إنشاء هيكل النافذة المنبثقة وإضافتها للصفحة تلقائياً
+    const viewerHTML = `
+        <div id="inAppViewerOverlay" class="in-app-viewer-overlay">
+            <div class="in-app-viewer-header">
+                <span id="inAppViewerTitle" class="in-app-viewer-title">عرض المحتوى</span>
+                <div class="in-app-viewer-controls">
+                    <a id="inAppExternalBtn" href="#" target="_blank" class="viewer-action-btn" title="فتح في المتصفح">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <button type="button" id="closeInAppViewerBtn" class="viewer-close-btn">
+                        <i class="fa-solid fa-xmark"></i>
+                        <span>إغلاق وعودة</span>
+                    </button>
+                </div>
+            </div>
+            <div class="in-app-viewer-body">
+                <div id="viewerSpinner" class="viewer-spinner">
+                    <div class="spinner-border" role="status"></div>
+                    <span>جاري تحميل المحتوى...</span>
+                </div>
+                <iframe id="inAppViewerFrame" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML("beforeend", viewerHTML);
+
+    const overlay = document.getElementById("inAppViewerOverlay");
+    const iframe = document.getElementById("inAppViewerFrame");
+    const titleEl = document.getElementById("inAppViewerTitle");
+    const externalBtn = document.getElementById("inAppExternalBtn");
+    const closeBtn = document.getElementById("closeInAppViewerBtn");
+    const spinner = document.getElementById("viewerSpinner");
+
+    // دالة فتح الرابط داخل النافذة
+    function openInAppViewer(url, titleText) {
+        if (!url || url === "#") return;
+
+        // إغلاق مودال الانتظار القديم إن وجد
+        if (typeof closeWaitModal === "function") closeWaitModal();
+
+        titleEl.textContent = titleText || "موسوعة الفن التشكيلي";
+        externalBtn.href = url;
+        spinner.style.display = "flex";
+        iframe.style.opacity = "0";
+
+        // تحويل روابط Google Drive للعرض المباشر داخل iframe إن وجدت
+        let embedUrl = url;
+        if (url.includes("://google.com")) {
+            embedUrl = url.replace(/\/view.*$/, "/preview").replace(/\/edit.*$/, "/preview");
+        }
+
+        iframe.src = embedUrl;
+        overlay.classList.add("show");
+        document.body.style.overflow = "hidden";
+
+        // إضافة حالة للتاريخ لدعم زر الرجوع في أندرويد
+        history.pushState({ inAppViewerOpen: true }, "");
+    }
+
+    // دالة إغلاق النافذة
+    function closeInAppViewer(fromPopState = false) {
+        if (!overlay.classList.contains("show")) return;
+        overlay.classList.remove("show");
+        document.body.style.overflow = "auto";
+        setTimeout(() => {
+            iframe.src = "";
+        }, 300);
+
+        if (!fromPopState && history.state && history.state.inAppViewerOpen) {
+            history.back();
+        }
+    }
+
+    iframe.addEventListener("load", function () {
+        spinner.style.display = "none";
+        iframe.style.opacity = "1";
+    });
+
+    closeBtn.addEventListener("click", () => closeInAppViewer(false));
+
+    // دعم زر الرجوع الفعلي في هاتف الأندرويد
+    window.addEventListener("popstate", function () {
+        if (overlay.classList.contains("show")) {
+            closeInAppViewer(true);
+        }
+    });
+
+    // اعتراض جميع روابط التحميل في الجداول والروابط الخارجية تلقائياً
+    document.addEventListener("click", function (e) {
+        const link = e.target.closest(".table a, a.tableLink, a[data-inapp='true']");
+        if (!link) return;
+
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || href.startsWith("javascript:") || href.startsWith("mailto:")) return;
+
+        e.preventDefault();
+
+        // جلب عنوان الكتاب من الصف في الجدول إن وجد
+        const row = link.closest("tr");
+        const bookTitle = row ? row.querySelector("td:nth-child(2)")?.textContent.trim() : link.textContent.trim();
+
+        openInAppViewer(href, bookTitle);
+    });
+});
