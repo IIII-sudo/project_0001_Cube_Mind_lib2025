@@ -1,31 +1,41 @@
 /* ==========================================
-   1. الإعدادات العامة والخطوط والتمرير
+   1. الإعدادات العامة والمتغيرات والخطوط
    ========================================== */
 :root {
   --main-dark: #353535;
   --main-light: #ffffff;
   --border-muted: #777777;
+  --accent-gold: #e6c88a;
+  --accent-gold-bg: rgba(230, 200, 138, 0.12);
+  --accent-gold-border: rgba(230, 200, 138, 0.3);
+  --card-bg: #3d3d3d;
 }
 
 html,
 body {
   overflow-y: auto !important;
   height: auto !important;
-  min-height: 100vh;
+  min-height: 100vh !important;
 }
 
 body {
+  display: flex !important;
+  flex-direction: column !important;
   font-family: "El Messiri", serif;
   font-optical-sizing: auto;
   font-style: normal;
   background-color: var(--main-dark);
   color: var(--main-light);
-  padding-bottom: 120px !important;
+  padding-bottom: 0 !important;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+main {
+  flex: 1 0 auto !important;
 }
 
 .modal-backdrop:not(.show),
@@ -156,7 +166,7 @@ body {
 
 .theme-slider .moon-icon {
   font-size: 13px;
-  color: #e6c88a;
+  color: var(--accent-gold);
   z-index: 1;
 }
 
@@ -214,6 +224,7 @@ body {
     padding: 8px 11px;
   }
 }
+
 /* ==========================================
    3. القائمة الجانبية (Offcanvas) وأيقونات الأقسام
    ========================================== */
@@ -413,8 +424,8 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 14px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
+  color: var(--accent-gold);
+  background: var(--accent-gold-bg);
   border: 1px solid rgba(230, 200, 138, 0.25);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
@@ -427,32 +438,29 @@ summary:hover .menu-stat-icon {
 /* الأقسام المقيدة للأعضاء فقط */
 .members-only-locked {
   opacity: 0.45 !important;
-  pointer-events: none !important;
-  user-select: none !important;
-  cursor: not-allowed !important;
+pointer-events: none !important;
+user-select: none !important;
+cursor: not-allowed !important;
 }
-
 .members-only-locked > summary,
 .members-only-locked > a {
-  background: rgba(255, 255, 255, 0.02) !important;
-  border-color: rgba(255, 255, 255, 0.05) !important;
-  box-shadow: none !important;
+background: rgba(255, 255, 255, 0.02) !important;
+border-color: rgba(255, 255, 255, 0.05) !important;
+box-shadow: none !important;
 }
-
 .members-only-locked > summary::after {
-  display: none !important;
+display: none !important;
 }
-
 .member-badge {
-  display: inline-block;
-  margin-right: auto;
-  padding: 2px 10px;
-  font-size: 12px;
-  font-weight: 700;
-  border-radius: 12px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.14);
-  border: 1px solid rgba(230, 200, 138, 0.35);
+display: inline-block;
+margin-right: auto;
+padding: 2px 10px;
+font-size: 12px;
+font-weight: 700;
+border-radius: 12px;
+color: var(--accent-gold);
+background: rgba(230, 200, 138, 0.14);
+border: 1px solid rgba(230, 200, 138, 0.35);
 }
 /* ==========================================
    4. القوائم والجداول وشريط المسار
@@ -553,7 +561,7 @@ summary:hover .menu-stat-icon {
   border-top-right-radius: 10px;
   border-bottom-right-radius: 10px;
   font-weight: 700;
-  color: #e6c88a !important;
+  color: var(--accent-gold) !important;
 }
 
 .table tbody tr td:last-child {
@@ -630,18 +638,23 @@ summary:hover .menu-stat-icon {
 .textPragraph {
   visibility: visible;
   direction: rtl;
-  background-color: #3d3d3d !important;
+  width: 100%;               /* تتجاوب مع الشاشات الصغيرة والهواتف */
+  max-width: 720px;          /* توحيد الحد الأقصى للعرض في جميع الصفحات */
+  background-color: var(--card-bg) !important;
   color: rgba(255, 255, 255, 0.92) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 16px !important;
   padding: 26px 30px !important;
-  margin: 20px auto !important;
+  margin: 20px auto !important; /* توسيط البطاقة تلقائياً */
   font-size: 18.5px;
   line-height: 2;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22) !important;
 }
 
 .headerAlertPragraph {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 14px 22px !important;
   margin-bottom: 22px !important;
   border-radius: 12px !important;
@@ -672,7 +685,7 @@ summary:hover .menu-stat-icon {
 }
 
 .textPragraph a {
-  color: #e6c88a !important;
+  color: var(--accent-gold) !important;
   text-decoration: none !important;
   font-weight: 700;
 }
@@ -680,6 +693,7 @@ summary:hover .menu-stat-icon {
 .textPragraph a:hover {
   color: #ffffff !important;
 }
+
 /* ==========================================
    6. الأزرار واللمعان المعدني وزر الصعود للأعلى
    ========================================== */
@@ -716,12 +730,28 @@ summary:hover .menu-stat-icon {
   transition: transform 0.2s ease, box-shadow 0.25s ease;
 }
 
+.loginBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 190px;
+  width: 100%;
+  padding: 11px 30px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  border-radius: 10px;
+}
+
 .loginBtn:hover,
 .modal-content .btn-secondary:hover,
 #setPause:hover,
 #setPlay:hover,
 #logOffEnyclopedia:hover,
 .EditSave:hover {
+  transform: translateY(-2px);
   box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
 }
 
@@ -729,7 +759,7 @@ summary:hover .menu-stat-icon {
   margin-bottom: 20px;
   display: none;
   position: fixed;
-  bottom: 110px;
+  bottom: 25px !important;
   left: 20px;
   z-index: 99;
   width: 42px;
@@ -777,7 +807,6 @@ summary:hover .menu-stat-icon {
   transform: translateY(-3px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
-
 /* ==========================================
    7. واجهة تسجيل الدخول والحقول والتنبيهات
    ========================================== */
@@ -947,6 +976,7 @@ input::-ms-clear {
     opacity: 0.2;
   }
 }
+
 /* ==========================================
    8. التذييل والوميض المركزي (Footer)
    ========================================== */
@@ -956,9 +986,15 @@ footer,
   box-shadow: 0 -10px 25px -8px rgba(0, 0, 0, 0.5);
 }
 
+footer,
 footer.footerEdit,
 .footerEdit,
 .footerHeaderFontStyle {
+  position: relative !important;
+  bottom: auto !important;
+  margin-top: auto !important;
+  width: 100% !important;
+  flex-shrink: 0 !important;
   background-color: var(--main-dark) !important;
   color: var(--main-light);
   font-size: 15px;
@@ -1214,7 +1250,7 @@ footer.footerEdit,
 .modal-content2 .spinner-border {
   width: 2.8rem;
   height: 2.8rem;
-  color: #e6c88a !important;
+  color: var(--accent-gold) !important;
   border-width: 0.25em;
 }
 
@@ -1225,6 +1261,7 @@ footer.footerEdit,
   font-weight: 700 !important;
   color: #ffffff !important;
 }
+
 /* ==========================================
    10. محرك البحث الذكي
    ========================================== */
@@ -1250,155 +1287,135 @@ footer.footerEdit,
   font-weight: 700;
   padding: 3px 12px;
   border-radius: 20px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
-  border: 1px solid rgba(230, 200, 138, 0.3);
+  color: var(--accent-gold);
+  background: var(--accent-gold-bg);
+  border: 1px solid var(--accent-gold-border);
 }
 
 .search-input-box {
   position: relative;
   display: flex;
-  align-items: center;
+align-items: center;
 }
-
 .search-input-box input {
-  width: 100%;
-  padding: 13px 44px 13px 40px;
-  border-radius: 14px;
-  font-family: "El Messiri", serif;
-  font-size: 16px;
-  color: #ffffff;
-  background-color: #3d3d3d;
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-  outline: none;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+width: 100%;
+padding: 13px 44px 13px 40px;
+border-radius: 14px;
+font-family: "El Messiri", serif;
+font-size: 16px;
+color: #ffffff;
+background-color: var(--card-bg);
+border: 1.5px solid rgba(255, 255, 255, 0.14);
+box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+outline: none;
+transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
-
 .search-input-box input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+color: rgba(255, 255, 255, 0.5);
 }
-
 .search-input-box input:focus {
-  border-color: #e6c88a;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.32);
+border-color: var(--accent-gold);
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.32);
 }
-
 .search-icon {
-  position: absolute;
-  right: 16px;
-  color: #e6c88a;
-  font-size: 16px;
-  pointer-events: none;
+position: absolute;
+right: 16px;
+color: var(--accent-gold);
+font-size: 16px;
+pointer-events: none;
 }
-
 .clear-search-btn {
-  position: absolute;
-  left: 12px;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+position: absolute;
+left: 12px;
+display: none;
+align-items: center;
+justify-content: center;
+width: 26px;
+height: 26px;
+border-radius: 50%;
+border: none;
+background: rgba(255, 255, 255, 0.12);
+color: #ffffff;
+cursor: pointer;
+transition: background-color 0.2s ease;
 }
-
 .clear-search-btn:hover {
-  background: rgba(255, 77, 94, 0.7);
+background: rgba(255, 77, 94, 0.7);
 }
-
 .search-results-dropdown {
-  display: none;
-  position: static;
-  width: 100%;
-  margin-top: 10px;
-  max-height: 290px;
-  overflow-y: auto;
-  background-color: #3a3a3a;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 14px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-  padding: 8px;
+display: none;
+position: static;
+width: 100%;
+margin-top: 10px;
+max-height: 290px;
+overflow-y: auto;
+background-color: #3a3a3a;
+border: 1px solid rgba(255, 255, 255, 0.15);
+border-radius: 14px;
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+padding: 8px;
 }
-
 .search-results-dropdown::-webkit-scrollbar {
-  width: 6px;
+width: 6px;
 }
-
 .search-results-dropdown::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.15);
-  border-radius: 10px;
+background: rgba(0, 0, 0, 0.15);
+border-radius: 10px;
 }
-
 .search-results-dropdown::-webkit-scrollbar-thumb {
-  background: rgba(230, 200, 138, 0.45);
-  border-radius: 10px;
+background: rgba(230, 200, 138, 0.45);
+border-radius: 10px;
 }
-
 .search-results-dropdown::-webkit-scrollbar-thumb:hover {
-  background: #e6c88a;
+background: var(--accent-gold);
 }
-
 .search-result-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 11px 14px;
-  margin-bottom: 4px;
-  border-radius: 10px;
-  text-decoration: none !important;
-  background: rgba(255, 255, 255, 0.03);
-  border-right: 3px solid #e6c88a;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+display: flex;
+flex-direction: column;
+gap: 4px;
+padding: 11px 14px;
+margin-bottom: 4px;
+border-radius: 10px;
+text-decoration: none !important;
+background: rgba(255, 255, 255, 0.03);
+border-right: 3px solid var(--accent-gold);
+transition: background-color 0.2s ease, transform 0.2s ease;
 }
-
 .search-result-item:last-child {
-  margin-bottom: 0;
+margin-bottom: 0;
 }
-
 .search-result-item:hover {
-  background: rgba(255, 255, 255, 0.09);
-  transform: translateX(-3px);
+background: rgba(255, 255, 255, 0.09);
+transform: translateX(-3px);
 }
-
 .search-result-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 16px;
-  color: #ffffff;
+display: flex;
+align-items: center;
+gap: 8px;
+font-weight: 700;
+font-size: 16px;
+color: #ffffff;
 }
-
 .search-result-title i {
-  color: #e6c88a;
+color: var(--accent-gold);
 }
-
 .search-result-section {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.65);
-  padding-right: 22px;
+font-size: 13px;
+color: rgba(255, 255, 255, 0.65);
+padding-right: 22px;
 }
-
 .search-empty-state {
-  padding: 20px 14px;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 15px;
+padding: 20px 14px;
+text-align: center;
+color: rgba(255, 255, 255, 0.75);
+font-size: 15px;
 }
-
 .search-empty-state i {
-  display: block;
-  font-size: 24px;
-  color: #e6c88a;
-  margin-bottom: 6px;
+display: block;
+font-size: 24px;
+color: var(--accent-gold);
+margin-bottom: 6px;
 }
-
 /* ==========================================
    11. بطاقات إحصائيات المكتبة وشارة التحديث
    ========================================== */
@@ -1424,9 +1441,9 @@ footer.footerEdit,
   border-radius: 12px;
   font-size: 14px;
   font-weight: 600;
-  color: #e6c88a;
+  color: var(--accent-gold);
   background: rgba(230, 200, 138, 0.1);
-  border: 1px solid rgba(230, 200, 138, 0.3);
+  border: 1px solid var(--accent-gold-border);
 }
 
 .library-stats-grid {
@@ -1444,7 +1461,7 @@ footer.footerEdit,
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-right: 3px solid #e6c88a;
+  border-right: 3px solid var(--accent-gold);
   transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -1463,8 +1480,8 @@ footer.footerEdit,
   align-items: center;
   justify-content: center;
   font-size: 19px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
+  color: var(--accent-gold);
+  background: var(--accent-gold-bg);
   border: 1px solid rgba(230, 200, 138, 0.25);
 }
 
@@ -1488,8 +1505,9 @@ footer.footerEdit,
 
 .total-stat-card {
   background: rgba(230, 200, 138, 0.08);
-  border-color: rgba(230, 200, 138, 0.3);
+  border-color: var(--accent-gold-border);
 }
+
 /* ==========================================
    12. بطاقة المؤسس والسيرة الذاتية
    ========================================== */
@@ -1499,7 +1517,7 @@ footer.footerEdit,
   align-items: flex-start;
   justify-content: space-between;
   gap: 35px;
-  background-color: #3d3d3d;
+  background-color: var(--card-bg);
   color: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
@@ -1522,9 +1540,9 @@ footer.footerEdit,
   display: inline-block;
   font-size: 13px;
   font-weight: 700;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
-  border: 1px solid rgba(230, 200, 138, 0.3);
+  color: var(--accent-gold);
+  background: var(--accent-gold-bg);
+  border: 1px solid var(--accent-gold-border);
   padding: 3px 12px;
   border-radius: 20px;
   margin-bottom: 8px;
@@ -1558,11 +1576,11 @@ footer.footerEdit,
   margin-bottom: 14px;
   border-radius: 10px;
   background: linear-gradient(to left, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
-  box-shadow: inset -3.5px 0 0 #e6c88a;
+  box-shadow: inset -3.5px 0 0 var(--accent-gold);
 }
 
 .cv-heading i {
-  color: #e6c88a;
+  color: var(--accent-gold);
   margin-left: 8px;
 }
 
@@ -1589,7 +1607,7 @@ footer.footerEdit,
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #e6c88a;
+  background-color: var(--accent-gold);
   box-shadow: 0 0 8px rgba(230, 200, 138, 0.6);
 }
 
@@ -1668,6 +1686,7 @@ footer.footerEdit,
     align-items: flex-start;
   }
 }
+
 /* ==========================================
    13. صفحة حول الموسوعة والشعار الدائري
    ========================================== */
@@ -1679,9 +1698,9 @@ footer.footerEdit,
   display: inline-block;
   font-size: 13.5px;
   font-weight: 700;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
-  border: 1px solid rgba(230, 200, 138, 0.3);
+  color: var(--accent-gold);
+  background: var(--accent-gold-bg);
+  border: 1px solid var(--accent-gold-border);
   padding: 4px 14px;
   border-radius: 20px;
   margin-bottom: 14px;
@@ -1723,7 +1742,7 @@ footer.footerEdit,
 .about-sub-card {
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-right: 3px solid #e6c88a;
+  border-right: 3px solid var(--accent-gold);
   border-radius: 12px;
   padding: 18px 20px;
   transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
@@ -1746,7 +1765,7 @@ footer.footerEdit,
 }
 
 .about-sub-card h6 i {
-  color: #e6c88a;
+  color: var(--accent-gold);
   font-size: 16px;
 }
 
@@ -1758,7 +1777,7 @@ footer.footerEdit,
 }
 
 .about-conclusion-card {
-  border-right: 4px solid #e6c88a !important;
+  border-right: 4px solid var(--accent-gold) !important;
 }
 
 .about-logo-header {
@@ -1807,27 +1826,37 @@ footer.footerEdit,
     height: 120px;
   }
 }
-
 /* ==========================================
-   14. النوافذ المنبثقة (تأكيد الخروج والترحيب)
+   14. النوافذ المنبثقة (تأكيد الخروج والترحيب والمساعدة)
    ========================================== */
-.logout-modal-overlay {
+.logout-modal-overlay,
+.welcome-modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 10500;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
   background-color: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(5px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
   direction: rtl;
 }
 
-.logout-modal-overlay.show {
+.logout-modal-overlay {
+  z-index: 10500;
+  backdrop-filter: blur(5px);
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.welcome-modal-overlay {
+  z-index: 10600;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.logout-modal-overlay.show,
+.welcome-modal-overlay.show {
   opacity: 1;
   visibility: visible;
 }
@@ -1920,27 +1949,6 @@ footer.footerEdit,
 }
 
 /* نافذة الترحيب */
-.welcome-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 10600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background-color: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(6px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-  direction: rtl;
-}
-
-.welcome-modal-overlay.show {
-  opacity: 1;
-  visibility: visible;
-}
-
 .welcome-modal-box {
   position: relative;
   width: 100%;
@@ -1969,8 +1977,8 @@ footer.footerEdit,
   align-items: center;
   justify-content: center;
   font-size: 27px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
+  color: var(--accent-gold);
+  background: var(--accent-gold-bg);
   border: 1.5px solid rgba(230, 200, 138, 0.4);
   box-shadow: 0 0 20px rgba(230, 200, 138, 0.15);
 }
@@ -2021,7 +2029,7 @@ footer.footerEdit,
 .welcome-dont-show-label input[type="checkbox"] {
   width: 17px;
   height: 17px;
-  accent-color: #e6c88a;
+  accent-color: var(--accent-gold);
   cursor: pointer;
 }
 
@@ -2064,37 +2072,39 @@ footer.footerEdit,
   font-weight: 700;
   cursor: pointer;
   background-color: rgba(230, 200, 138, 0.16);
-  color: #e6c88a;
+  color: var(--accent-gold);
   border: 1px solid rgba(230, 200, 138, 0.45);
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .welcome-ok-btn:hover {
-  background-color: #e6c88a;
+  background-color: var(--accent-gold);
   color: #2b2b2b;
   transform: translateY(-1px);
 }
+
 /* ==========================================
-   15. بطاقة تحميل تطبيق الموسوعة
+   15. بطاقة تحميل تطبيق الموسوعة وتنويه الأنظمة
    ========================================== */
 .app-card-header {
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: inset -3.5px 0 0 #e6c88a !important;
+  box-shadow: inset -3.5px 0 0 var(--accent-gold) !important;
 }
 
-.app-header-icon {
-  width: 36px;
-  height: 36px;
+.app-header-icon,
+.android-header-icon {
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
-  border: 1px solid rgba(230, 200, 138, 0.28);
+  font-size: 19px;
+  color: var(--accent-gold);
+  background: var(--accent-gold-bg);
+  border: 1px solid var(--accent-gold-border);
 }
 
 .app-desc-text {
@@ -2106,12 +2116,13 @@ footer.footerEdit,
 
 .app-specs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 22px 0 26px 0;
 }
 
-.app-spec-box {
+.app-spec-box,
+.app-spec-card {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -2119,11 +2130,12 @@ footer.footerEdit,
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-right: 3px solid #e6c88a;
+  border-right: 3px solid var(--accent-gold);
   transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
-.app-spec-box:hover {
+.app-spec-box:hover,
+.app-spec-card:hover {
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.065);
 }
@@ -2137,18 +2149,20 @@ footer.footerEdit,
   align-items: center;
   justify-content: center;
   font-size: 18px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
+  color: var(--accent-gold);
+  background: var(--accent-gold-bg);
   border: 1px solid rgba(230, 200, 138, 0.25);
 }
 
-.app-spec-details {
+.app-spec-details,
+.app-spec-info {
   display: flex;
   flex-direction: column;
   line-height: 1.4;
 }
 
-.app-spec-label {
+.app-spec-label,
+.app-spec-title {
   font-size: 13.5px;
   color: rgba(255, 255, 255, 0.65);
 }
@@ -2183,41 +2197,49 @@ footer.footerEdit,
 }
 
 .app-download-btn:hover {
-  background: #e6c88a;
+  background: var(--accent-gold);
   color: #2b2b2b !important;
-  border-color: #e6c88a;
+  border-color: var(--accent-gold);
   transform: translateY(-2px);
 }
 
-.app-notice-box {
+.app-notice-box,
+.other-systems-note {
   display: flex;
   align-items: flex-start;
   gap: 14px;
+  margin-top: 26px;
   padding: 16px 20px;
   border-radius: 14px;
-  background: rgba(230, 200, 138, 0.06);
-  border: 1px solid rgba(230, 200, 138, 0.22);
-  border-right: 3.5px solid #e6c88a;
+  background: rgba(230, 200, 138, 0.07);
+  border: 1px solid rgba(230, 200, 138, 0.24);
+  border-right: 3.5px solid var(--accent-gold);
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.88);
 }
 
-.app-notice-icon {
-  width: 34px;
-  height: 34px;
+.app-notice-icon,
+.other-systems-icon {
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 16px;
-  color: #e6c88a;
+  color: var(--accent-gold);
   background: rgba(230, 200, 138, 0.14);
   margin-top: 2px;
 }
 
-.app-notice-content strong {
+.app-notice-content strong,
+.other-systems-title {
   display: block;
-  font-size: 15.5px;
-  color: #e6c88a;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--accent-gold);
   margin-bottom: 4px;
 }
 
@@ -2228,12 +2250,407 @@ footer.footerEdit,
   color: rgba(255, 255, 255, 0.85);
 }
 
+.systems-icons-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 5px;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
 /* ==========================================
-   16. تخصيص ألوان الوضع النهاري (body.light-theme) - الجزء الأول
+   16. واجهة تسجيل الحساب الحديثة (Signup)
+   ========================================== */
+.signup-card-modern {
+  background-color: var(--card-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px !important;
+  padding: 36px 34px !important;
+  max-width: 560px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35) !important;
+}
+
+@media (max-width: 576px) {
+  .signup-card-modern {
+    padding: 26px 18px !important;
+  }
+}
+
+.signup-header-section {
+border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+padding-bottom: 20px;
+margin-bottom: 22px;
+}
+.signup-badge-icon {
+width: 68px;
+height: 68px;
+margin: 0 auto 12px auto;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 26px;
+color: var(--accent-gold);
+background: var(--accent-gold-bg);
+border: 1.5px solid rgba(230, 200, 138, 0.38);
+box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+.signup-main-title {
+font-weight: 700;
+font-size: 24px;
+color: #ffffff;
+margin: 0 0 4px 0;
+}
+.signup-subtitle {
+font-size: 14.5px;
+color: rgba(255, 255, 255, 0.65);
+}
+.signup-info-banner {
+display: flex;
+align-items: flex-start;
+gap: 14px;
+padding: 15px 18px;
+margin-bottom: 24px;
+border-radius: 14px;
+background: rgba(230, 200, 138, 0.07);
+border: 1px solid rgba(230, 200, 138, 0.24);
+border-right: 3.5px solid var(--accent-gold);
+}
+.signup-info-icon {
+width: 36px;
+height: 36px;
+flex-shrink: 0;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 18px;
+color: var(--accent-gold);
+background: rgba(230, 200, 138, 0.14);
+border: 1px solid rgba(230, 200, 138, 0.25);
+margin-top: 2px;
+}
+.signup-info-banner p {
+margin: 0;
+font-size: 15px;
+line-height: 1.8;
+color: rgba(255, 255, 255, 0.9);
+}
+.signup-label {
+display: flex;
+align-items: center;
+gap: 8px;
+font-weight: 700;
+font-size: 15.5px;
+color: #ffffff;
+margin-bottom: 7px;
+}
+.signup-label i {
+color: var(--accent-gold);
+font-size: 14.5px;
+width: 18px;
+text-align: center;
+}
+.input-with-icon {
+position: relative;
+display: flex;
+align-items: center;
+}
+.signup-input {
+padding: 11px 14px 11px 38px !important;
+border-radius: 12px !important;
+background-color: #323232 !important;
+color: #ffffff !important;
+border: 1.5px solid rgba(255, 255, 255, 0.14) !important;
+transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+.signup-input::placeholder {
+color: rgba(255, 255, 255, 0.4) !important;
+}
+.signup-input:focus {
+border-color: var(--accent-gold) !important;
+box-shadow: 0 0 0 3px rgba(230, 200, 138, 0.15) !important;
+}
+.field-inner-icon {
+position: absolute;
+left: 14px;
+color: rgba(255, 255, 255, 0.4);
+font-size: 15px;
+pointer-events: none;
+}
+#getfullname,
+#sertifcat {
+direction: rtl !important;
+text-align: right !important;
+padding: 11px 14px 11px 38px !important;
+}
+.signup-consent-note {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 11px 15px;
+margin: 20px 0 18px 0;
+border-radius: 10px;
+background: rgba(230, 200, 138, 0.08);
+border: 1px solid rgba(230, 200, 138, 0.25);
+font-size: 14.5px;
+font-weight: 600;
+color: var(--accent-gold);
+}
+.signup-consent-checkbox {
+cursor: pointer;
+user-select: none;
+width: 100%;
+transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.signup-consent-checkbox:hover {
+background: rgba(230, 200, 138, 0.14);
+border-color: rgba(230, 200, 138, 0.45);
+}
+.signup-consent-checkbox input[type="checkbox"] {
+width: 19px;
+height: 19px;
+flex-shrink: 0;
+accent-color: var(--accent-gold);
+cursor: pointer;
+}
+.signup-actions-group {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+.signup-submit-btn {
+display: inline-flex !important;
+align-items: center;
+justify-content: center;
+gap: 10px;
+padding: 12px 20px !important;
+border-radius: 12px !important;
+font-weight: 700 !important;
+}
+.signup-submit-btn i {
+font-size: 17px;
+color: var(--accent-gold);
+}
+.signup-cancel-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+width: 100%;
+padding: 10px 18px;
+border-radius: 12px;
+font-size: 15.5px;
+font-weight: 600;
+color: rgba(255, 255, 255, 0.78) !important;
+background: rgba(255, 255, 255, 0.04);
+border: 1px solid rgba(255, 255, 255, 0.14);
+transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.signup-cancel-btn:hover {
+color: #ff8a93 !important;
+background: rgba(255, 77, 94, 0.1);
+border-color: rgba(255, 77, 94, 0.38);
+}
+/* ==========================================
+17. واجهة تسجيل الدخول الحديثة ونافذة المساعدة
+========================================== */
+.login-card-modern {
+background-color: var(--card-bg) !important;
+border: 1px solid rgba(255, 255, 255, 0.1) !important;
+border-radius: 20px !important;
+padding: 36px 34px !important;
+max-width: 480px !important;
+box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35) !important;
+}
+@media (max-width: 576px) {
+.login-card-modern {
+padding: 26px 18px !important;
+}
+}
+.login-header-section {
+border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+padding-bottom: 18px;
+margin-bottom: 22px;
+}
+.login-badge-icon,
+.login-lock-icon {
+width: 70px;
+height: 70px;
+margin: 0 auto 12px auto;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 28px;
+color: var(--accent-gold);
+background: var(--accent-gold-bg);
+border: 1.5px solid rgba(230, 200, 138, 0.38);
+box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+.login-lock-icon {
+color: #ff7b85;
+background: rgba(255, 77, 94, 0.12);
+border-color: rgba(255, 77, 94, 0.4);
+}
+.login-main-title {
+font-weight: 700;
+font-size: 24px;
+color: #ffffff;
+margin: 0 0 4px 0;
+}
+.login-subtitle {
+font-size: 14.5px;
+color: rgba(255, 255, 255, 0.65);
+}
+.login-actions-group {
+display: flex;
+flex-direction: column;
+gap: 11px;
+}
+.login-submit-btn {
+display: inline-flex !important;
+align-items: center;
+justify-content: center;
+gap: 10px;
+padding: 11px 20px !important;
+border-radius: 12px !important;
+font-weight: 700 !important;
+}
+.login-submit-btn i {
+color: var(--accent-gold);
+transform: scaleX(-1);
+}
+.login-create-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 9px;
+width: 100%;
+padding: 10px 18px;
+border-radius: 12px;
+font-size: 15.5px;
+font-weight: 700;
+text-decoration: none !important;
+color: var(--accent-gold) !important;
+background: rgba(230, 200, 138, 0.1);
+border: 1px solid rgba(230, 200, 138, 0.32);
+transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+.login-create-btn:hover {
+background: var(--accent-gold);
+color: #2b2b2b !important;
+transform: translateY(-2px);
+}
+.login-divider {
+position: relative;
+text-align: center;
+margin: 22px 0 16px 0;
+}
+.login-divider::before {
+content: "";
+position: absolute;
+top: 50%;
+left: 0;
+right: 0;
+height: 1px;
+background: rgba(255, 255, 255, 0.12);
+z-index: 1;
+}
+.login-divider span {
+position: relative;
+z-index: 2;
+padding: 0 12px;
+font-size: 13.5px;
+color: rgba(255, 255, 255, 0.6);
+background-color: var(--card-bg);
+}
+.login-secondary-actions {
+display: grid;
+grid-template-columns: 1.4fr 1fr;
+gap: 10px;
+}
+.login-guest-btn,
+.login-help-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+padding: 10px 14px;
+border-radius: 12px;
+font-size: 15px;
+font-weight: 600;
+color: rgba(255, 255, 255, 0.88) !important;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.15);
+transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+.login-guest-btn:hover,
+.login-help-btn:hover {
+color: #ffffff !important;
+background: rgba(255, 255, 255, 0.12);
+border-color: rgba(255, 255, 255, 0.35);
+transform: translateY(-2px);
+}
+.login-help-btn i {
+color: var(--accent-gold);
+}
+.help-modal-box {
+max-width: 450px;
+}
+.help-options-list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+text-align: right;
+margin-top: 12px;
+}
+.help-option-card {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+padding: 13px 15px;
+border-radius: 12px;
+background: rgba(255, 255, 255, 0.04);
+border: 1px solid rgba(255, 255, 255, 0.1);
+border-right: 3px solid var(--accent-gold);
+}
+.help-opt-icon {
+width: 34px;
+height: 34px;
+flex-shrink: 0;
+border-radius: 9px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 15px;
+color: var(--accent-gold);
+background: var(--accent-gold-bg);
+margin-top: 2px;
+}
+.help-opt-text strong {
+display: block;
+font-size: 15px;
+color: var(--accent-gold);
+margin-bottom: 3px;
+}
+.help-opt-text span {
+display: block;
+font-size: 13.8px;
+line-height: 1.65;
+color: rgba(255, 255, 255, 0.85);
+}
+/* ==========================================
+   18. تخصيص ألوان الوضع النهاري (body.light-theme)
    ========================================== */
 body.light-theme {
   --main-dark: #f4f5f7;
   --main-light: #2b2b2b;
+  --accent-gold: #9c7225;
+  --accent-gold-bg: rgba(156, 114, 37, 0.1);
+  --accent-gold-border: rgba(156, 114, 37, 0.3);
+  --card-bg: #ffffff;
   background-color: #f4f5f7 !important;
   color: #2b2b2b !important;
 }
@@ -2363,8 +2780,6 @@ body.light-theme .offcanvas-body details[open] > div {
 }
 
 body.light-theme .menu-stat-icon {
-  color: #9c7225;
-  background: rgba(156, 114, 37, 0.1);
   border-color: rgba(156, 114, 37, 0.25);
 }
 
@@ -2379,13 +2794,10 @@ body.light-theme .members-only-locked > a {
 }
 
 body.light-theme .member-badge {
-  color: #9c7225;
   background: rgba(156, 114, 37, 0.12);
   border-color: rgba(156, 114, 37, 0.35);
 }
-/* ==========================================
-   16. تخصيص ألوان الوضع النهاري (body.light-theme) - الجزء الثاني (1/2)
-   ========================================== */
+
 /* البطاقات النصية والتبويبات والجداول */
 body.light-theme .alert-light.textPragraph,
 body.light-theme .textPragraph {
@@ -2423,7 +2835,6 @@ body.light-theme .table > :not(caption) > * > * {
 }
 
 body.light-theme .table tbody tr td:first-child {
-  color: #9c7225 !important;
   border-right-color: #353535 !important;
 }
 
@@ -2543,12 +2954,6 @@ body.light-theme .downloadTextUser {
 }
 
 /* محرك البحث الذكي */
-body.light-theme .search-scope-badge {
-  color: #9c7225;
-  background: rgba(156, 114, 37, 0.1);
-  border-color: rgba(156, 114, 37, 0.3);
-}
-
 body.light-theme .search-input-box input {
   background-color: #ffffff;
   color: #1f1f1f;
@@ -2558,14 +2963,6 @@ body.light-theme .search-input-box input {
 
 body.light-theme .search-input-box input::placeholder {
   color: #888888;
-}
-
-body.light-theme .search-input-box input:focus {
-  border-color: #9c7225;
-}
-
-body.light-theme .search-icon {
-  color: #9c7225;
 }
 
 body.light-theme .clear-search-btn {
@@ -2581,7 +2978,6 @@ body.light-theme .search-results-dropdown {
 
 body.light-theme .search-result-item {
   background: #f8f9fa;
-  border-right-color: #9c7225;
 }
 
 body.light-theme .search-result-item:hover {
@@ -2590,10 +2986,6 @@ body.light-theme .search-result-item:hover {
 
 body.light-theme .search-result-title {
   color: #1f1f1f;
-}
-
-body.light-theme .search-result-title i {
-  color: #9c7225;
 }
 
 body.light-theme .search-result-section {
@@ -2606,1212 +2998,295 @@ body.light-theme .search-empty-state {
 
 /* بطاقات الإحصائيات وشارة التحديث */
 body.light-theme .last-update-badge {
-  color: #9c7225;
   background: rgba(156, 114, 37, 0.09);
   border-color: rgba(156, 114, 37, 0.28);
 }
 
 body.light-theme .stat-card {
   background: #f8f9fa;
-  border-color: rgba(0, 0, 0, 0.08);
-  border-right: 3px solid #9c7225;
+border-color: rgba(0, 0, 0, 0.08);
 }
-
 body.light-theme .stat-card:hover {
-  background: #ffffff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+background: #ffffff;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
-
 body.light-theme .stat-icon {
-  color: #9c7225;
-  background: rgba(156, 114, 37, 0.1);
-  border-color: rgba(156, 114, 37, 0.25);
+border-color: rgba(156, 114, 37, 0.25);
 }
-
 body.light-theme .stat-number {
-  color: #1f1f1f;
+color: #1f1f1f;
 }
-
 body.light-theme .stat-label {
-  color: #555555;
+color: #555555;
 }
-
 body.light-theme .total-stat-card {
-  background: rgba(156, 114, 37, 0.08);
-  border-color: rgba(156, 114, 37, 0.3);
+background: rgba(156, 114, 37, 0.08);
 }
-/* ==========================================
-   16. تخصيص ألوان الوضع النهاري (body.light-theme) - الجزء الثاني (2/2)
-   ========================================== */
 /* بطاقة المؤسس وحول الموسوعة والشعار */
 body.light-theme .founder-card {
-  background-color: #ffffff !important;
-  color: #2b2b2b !important;
-  border-color: rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06) !important;
+background-color: #ffffff !important;
+color: #2b2b2b !important;
+border-color: rgba(0, 0, 0, 0.08) !important;
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06) !important;
 }
-
 body.light-theme .founder-header,
 body.light-theme .founder-social {
-  border-color: rgba(0, 0, 0, 0.1) !important;
+border-color: rgba(0, 0, 0, 0.1) !important;
 }
-
-body.light-theme .founder-badge {
-  color: #9c7225 !important;
-  background: rgba(156, 114, 37, 0.1) !important;
-  border-color: rgba(156, 114, 37, 0.3) !important;
-}
-
 body.light-theme .founder-name,
 body.light-theme .cv-heading {
-  color: #1f1f1f !important;
+color: #1f1f1f !important;
 }
-
 body.light-theme .founder-title {
-  color: #666666 !important;
+color: #666666 !important;
 }
-
 body.light-theme .founder-bio,
 body.light-theme .cv-list li {
-  color: #333333 !important;
+color: #333333 !important;
 }
-
 body.light-theme .cv-heading {
-  background: linear-gradient(to left, rgba(0, 0, 0, 0.05) 0%, transparent 100%) !important;
-  box-shadow: inset -3.5px 0 0 #353535 !important;
+background: linear-gradient(to left, rgba(0, 0, 0, 0.05) 0%, transparent 100%) !important;
+box-shadow: inset -3.5px 0 0 #353535 !important;
 }
-
-body.light-theme .cv-heading i {
-  color: #9c7225 !important;
-}
-
 body.light-theme .cv-list li::before {
-  background-color: #353535 !important;
-  box-shadow: none !important;
+background-color: #353535 !important;
+box-shadow: none !important;
 }
-
 body.light-theme .founder-avatar-ring,
 body.light-theme .about-logo-ring {
-  background:
-    linear-gradient(#ffffff, #ffffff) padding-box,
-    conic-gradient(
-      from var(--border-angle),
-      rgba(53, 53, 53, 0.2) 0%,
-      rgba(53, 53, 53, 0.2) 65%,
-      #353535 85%,
-      rgba(53, 53, 53, 0.2) 100%
-    ) border-box !important;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12) !important;
+background:
+linear-gradient(#ffffff, #ffffff) padding-box,
+conic-gradient(
+from var(--border-angle),
+rgba(53, 53, 53, 0.2) 0%,
+rgba(53, 53, 53, 0.2) 65%,
+#353535 85%,
+rgba(53, 53, 53, 0.2) 100%
+) border-box !important;
+box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12) !important;
 }
-
-body.light-theme .about-badge-date {
-  color: #9c7225;
-  background: rgba(156, 114, 37, 0.1);
-  border-color: rgba(156, 114, 37, 0.3);
-}
-
 body.light-theme .about-highlight-box,
 body.light-theme .about-sub-card {
-  background: #f8f9fa;
-  border-color: rgba(0, 0, 0, 0.08);
+background: #f8f9fa;
+border-color: rgba(0, 0, 0, 0.08);
 }
-
-body.light-theme .about-sub-card {
-  border-right: 3px solid #9c7225;
-}
-
 body.light-theme .about-sub-card:hover {
-  background: #ffffff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+background: #ffffff;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
-
 body.light-theme .about-sub-card h6 {
-  color: #1f1f1f;
+color: #1f1f1f;
 }
-
-body.light-theme .about-sub-card h6 i {
-  color: #9c7225;
-}
-
 body.light-theme .about-sub-card p {
-  color: #444444;
+color: #444444;
 }
-
-body.light-theme .about-conclusion-card {
-  border-right: 4px solid #9c7225 !important;
-}
-
-/* النوافذ المنبثقة (تأكيد الخروج والترحيب) */
+/* النوافذ المنبثقة (تأكيد الخروج والترحيب والمساعدة) */
 body.light-theme .logout-modal-box,
 body.light-theme .welcome-modal-box {
-  background: #ffffff;
-  color: #1f1f1f;
-  border-color: rgba(0, 0, 0, 0.12);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+background: #ffffff;
+color: #1f1f1f;
+border-color: rgba(0, 0, 0, 0.12);
+box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
 }
-
 body.light-theme .welcome-modal-box {
-  border-color: rgba(156, 114, 37, 0.35);
+border-color: rgba(156, 114, 37, 0.35);
 }
-
 body.light-theme .logout-modal-icon {
-  color: #d93848;
-  background: rgba(217, 56, 72, 0.08);
-  border-color: rgba(217, 56, 72, 0.25);
+color: #d93848;
+background: rgba(217, 56, 72, 0.08);
+border-color: rgba(217, 56, 72, 0.25);
 }
-
 body.light-theme .logout-btn-confirm {
-  background-color: rgba(217, 56, 72, 0.1);
-  color: #d93848;
-  border-color: rgba(217, 56, 72, 0.35);
+background-color: rgba(217, 56, 72, 0.1);
+color: #d93848;
+border-color: rgba(217, 56, 72, 0.35);
 }
-
 body.light-theme .logout-btn-confirm:hover {
-  background-color: #d93848;
-  color: #ffffff;
+background-color: #d93848;
+color: #ffffff;
 }
-
 body.light-theme .logout-btn-cancel {
-  background-color: rgba(0, 0, 0, 0.05);
-  color: #2b2b2b;
-  border-color: rgba(0, 0, 0, 0.16);
+background-color: rgba(0, 0, 0, 0.05);
+color: #2b2b2b;
+border-color: rgba(0, 0, 0, 0.16);
 }
-
 body.light-theme .logout-btn-cancel:hover {
-  background-color: rgba(0, 0, 0, 0.12);
-  color: #000000;
+background-color: rgba(0, 0, 0, 0.12);
+color: #000000;
 }
-
 body.light-theme .welcome-modal-icon {
-  color: #9c7225;
-  background: rgba(156, 114, 37, 0.1);
-  border-color: rgba(156, 114, 37, 0.35);
+border-color: rgba(156, 114, 37, 0.35);
 }
-
 body.light-theme .welcome-modal-title {
-  color: #1f1f1f;
+color: #1f1f1f;
 }
-
 body.light-theme .welcome-modal-text {
-  color: #444444;
+color: #444444;
 }
-
 body.light-theme .welcome-fb-note {
-  background: rgba(24, 119, 242, 0.08);
-  border-color: rgba(24, 119, 242, 0.25);
-  color: #145dbf;
+background: rgba(24, 119, 242, 0.08);
+border-color: rgba(24, 119, 242, 0.25);
+color: #145dbf;
 }
-
 body.light-theme .welcome-dont-show-label {
-  color: #333333;
+color: #333333;
 }
-
-body.light-theme .welcome-dont-show-label input[type="checkbox"] {
-  accent-color: #9c7225;
-}
-
 body.light-theme .welcome-ok-btn {
-  background-color: rgba(156, 114, 37, 0.12);
-  color: #9c7225;
-  border-color: rgba(156, 114, 37, 0.4);
+background-color: rgba(156, 114, 37, 0.12);
+border-color: rgba(156, 114, 37, 0.4);
 }
-
 body.light-theme .welcome-ok-btn:hover {
-  background-color: #353535;
-  color: #ffffff;
-  border-color: #353535;
+background-color: #353535;
+color: #ffffff;
+border-color: #353535;
 }
-
-/* بطاقة تحميل تطبيق الموسوعة */
-body.light-theme .app-card-header {
-  box-shadow: inset -3.5px 0 0 #9c7225 !important;
-}
-
+/* بطاقة تحميل تطبيق الموسوعة وتنويه الأنظمة */
 body.light-theme .app-header-icon,
+body.light-theme .android-header-icon,
 body.light-theme .app-spec-icon,
-body.light-theme .app-notice-icon {
-  color: #9c7225;
-  background: rgba(156, 114, 37, 0.1);
-  border-color: rgba(156, 114, 37, 0.25);
+body.light-theme .app-notice-icon,
+body.light-theme .other-systems-icon {
+border-color: rgba(156, 114, 37, 0.25);
 }
-
 body.light-theme .app-desc-text,
-body.light-theme .app-notice-content p {
-  color: #333333;
+body.light-theme .app-notice-content p,
+body.light-theme .other-systems-note {
+color: #333333;
 }
-
-body.light-theme .app-spec-box {
-  background: #f8f9fa;
-  border-color: rgba(0, 0, 0, 0.08);
-  border-right: 3px solid #9c7225;
+body.light-theme .app-spec-box,
+body.light-theme .app-spec-card {
+background: #f8f9fa;
+border-color: rgba(0, 0, 0, 0.08);
 }
-
-body.light-theme .app-spec-box:hover {
-  background: #ffffff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+body.light-theme .app-spec-box:hover,
+body.light-theme .app-spec-card:hover {
+background: #ffffff;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
-
-body.light-theme .app-spec-label {
-  color: #666666;
+body.light-theme .app-spec-label,
+body.light-theme .app-spec-title {
+color: #666666;
 }
-
-body.light-theme .app-spec-value {
-  color: #1f1f1f;
+body.light-theme .app-spec-value,
+body.light-theme .systems-icons-inline {
+color: #1f1f1f;
 }
-
 body.light-theme .app-download-btn {
-  background: #ffffff;
-  color: #1f1f1f !important;
-  border: 1.5px solid rgba(53, 53, 53, 0.25);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+background: #ffffff;
+color: #1f1f1f !important;
+border: 1.5px solid rgba(53, 53, 53, 0.25);
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
-
 body.light-theme .app-download-btn:hover {
-  background: #353535;
-  color: #ffffff !important;
-  border-color: #353535;
-}
-
-body.light-theme .app-notice-box {
-  background: rgba(156, 114, 37, 0.07);
-  border-color: rgba(156, 114, 37, 0.25);
-  border-right: 3.5px solid #9c7225;
-}
-
-body.light-theme .app-notice-content strong {
-  color: #9c7225;
-}
-/* ==========================================
-   17. تحسين واجهة صفحة تسجيل الحساب (الوضع الليلي والنهاري)
-   ========================================== */
-.signup-card-modern {
-  background-color: #3d3d3d !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 20px !important;
-  padding: 36px 34px !important;
-  max-width: 560px !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35) !important;
-}
-
-@media (max-width: 576px) {
-  .signup-card-modern {
-    padding: 26px 18px !important;
-  }
-}
-
-/* رأس نموذج التسجيل */
-.signup-header-section {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 20px;
-  margin-bottom: 22px;
-}
-
-.signup-badge-icon {
-  width: 68px;
-  height: 68px;
-  margin: 0 auto 12px auto;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 26px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
-  border: 1.5px solid rgba(230, 200, 138, 0.38);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-}
-
-.signup-main-title {
-  font-weight: 700;
-  font-size: 24px;
-  color: #ffffff;
-  margin: 0 0 4px 0;
-}
-
-.signup-subtitle {
-  font-size: 14.5px;
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.signup-info-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 15px 18px;
-  margin-bottom: 24px;
-  border-radius: 14px;
-  background: rgba(230, 200, 138, 0.07);
-  border: 1px solid rgba(230, 200, 138, 0.24);
-  border-right: 3.5px solid #e6c88a;
-}
-
-.signup-info-icon {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.14);
-  border: 1px solid rgba(230, 200, 138, 0.25);
-  margin-top: 2px;
-}
-
-.signup-info-banner p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* عناوين الحقول والأيقونات */
-.signup-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 15.5px;
-  color: #ffffff;
-  margin-bottom: 7px;
-}
-
-.signup-label i {
-  color: #e6c88a;
-  font-size: 14.5px;
-  width: 18px;
-  text-align: center;
-}
-
-.input-with-icon {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.signup-input {
-  padding: 11px 14px 11px 38px !important;
-  border-radius: 12px !important;
-  background-color: #323232 !important;
-  color: #ffffff !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.14) !important;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
-}
-
-.signup-input::placeholder {
-  color: rgba(255, 255, 255, 0.4) !important;
-}
-
-.signup-input:focus {
-  border-color: #e6c88a !important;
-  box-shadow: 0 0 0 3px rgba(230, 200, 138, 0.15) !important;
-}
-
-.field-inner-icon {
-  position: absolute;
-  left: 14px;
-  color: rgba(255, 255, 255, 0.4);
-  font-size: 15px;
-  pointer-events: none;
-}
-
-/* تنسيق اتجاه حقل الاسم والتحصيل ليبدأ من اليمين بشكل طبيعي */
-#getfullname,
-#sertifcat {
-  direction: rtl !important;
-  text-align: right !important;
-  padding: 11px 14px 11px 38px !important;
-}
-
-/* شريط الموافقة */
-.signup-consent-note {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 15px;
-  margin: 20px 0 18px 0;
-  border-radius: 10px;
-  background: rgba(230, 200, 138, 0.08);
-  border: 1px solid rgba(230, 200, 138, 0.25);
-  font-size: 14.5px;
-  font-weight: 600;
-  color: #e6c88a;
-}
-
-/* أزرار الإرسال والإلغاء */
-.signup-actions-group {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.signup-submit-btn {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 12px 20px !important;
-  border-radius: 12px !important;
-  font-weight: 700 !important;
-}
-
-.signup-submit-btn i {
-  font-size: 17px;
-  color: #e6c88a;
-}
-
-.signup-cancel-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 10px 18px;
-  border-radius: 12px;
-  font-size: 15.5px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.78) !important;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-
-.signup-cancel-btn:hover {
-  color: #ff8a93 !important;
-  background: rgba(255, 77, 94, 0.1);
-  border-color: rgba(255, 77, 94, 0.38);
-}
-
-/* ==========================================
-   توافق صفحة تسجيل الحساب مع الوضع النهاري
-   ========================================== */
-body.light-theme .signup-card-modern {
-  background-color: #ffffff !important;
-  border-color: rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07) !important;
-}
-
-body.light-theme .signup-header-section {
-  border-color: rgba(0, 0, 0, 0.1);
-}
-
-body.light-theme .signup-badge-icon {
-  color: #9c7225;
-  background: rgba(156, 114, 37, 0.1);
-  border-color: rgba(156, 114, 37, 0.32);
-}
-
-body.light-theme .signup-main-title,
-body.light-theme .signup-label {
-  color: #1f1f1f;
-}
-
-body.light-theme .signup-subtitle {
-  color: #666666;
-}
-
-body.light-theme .signup-label i {
-  color: #9c7225;
-}
-
-/* التوافق مع الوضع النهاري */
-body.light-theme .signup-info-banner {
-  background: rgba(156, 114, 37, 0.07);
-  border-color: rgba(156, 114, 37, 0.22);
-  border-right-color: #9c7225;
-}
-
-body.light-theme .signup-info-icon {
-  color: #9c7225;
-  background: rgba(156, 114, 37, 0.12);
-  border-color: rgba(156, 114, 37, 0.25);
-}
-
-body.light-theme .signup-info-banner p {
-  color: #333333;
-}
-
-body.light-theme .signup-submit-btn i {
-  color: #9c7225;
-}
-
-body.light-theme .signup-input {
-  background-color: #f8f9fa !important;
-  color: #1f1f1f !important;
-  border-color: rgba(53, 53, 53, 0.22) !important;
-}
-
-body.light-theme .signup-input::placeholder {
-  color: #888888 !important;
-}
-
-body.light-theme .signup-input:focus {
-  background-color: #ffffff !important;
-  border-color: #9c7225 !important;
-  box-shadow: 0 0 0 3px rgba(156, 114, 37, 0.12) !important;
-}
-
-body.light-theme .field-inner-icon {
-  color: #777777;
-}
-
-body.light-theme .signup-consent-note {
-  background: rgba(156, 114, 37, 0.08);
-  border-color: rgba(156, 114, 37, 0.25);
-  color: #9c7225;
-}
-
-body.light-theme .signup-cancel-btn {
-  color: #444444 !important;
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.15);
-}
-
-body.light-theme .signup-cancel-btn:hover {
-  color: #d93848 !important;
-  background: rgba(217, 56, 72, 0.08);
-  border-color: rgba(217, 56, 72, 0.35);
-}
-/* تنسيق مربع الموافقة التفاعلي */
-.signup-consent-checkbox {
-  cursor: pointer;
-  user-select: none;
-  width: 100%;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
-.signup-consent-checkbox:hover {
-  background: rgba(230, 200, 138, 0.14);
-  border-color: rgba(230, 200, 138, 0.45);
-}
-
-.signup-consent-checkbox input[type="checkbox"] {
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-  accent-color: #e6c88a;
-  cursor: pointer;
-}
-
-body.light-theme .signup-consent-checkbox:hover {
-  background: rgba(156, 114, 37, 0.13);
-  border-color: rgba(156, 114, 37, 0.4);
-}
-
-body.light-theme .signup-consent-checkbox input[type="checkbox"] {
-  accent-color: #9c7225;
-}
-/* ==========================================
-   18. تحسين واجهة صفحة تسجيل الدخول ونافذة المساعدة
-   ========================================== */
-.login-card-modern {
-  background-color: #3d3d3d !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 20px !important;
-  padding: 36px 34px !important;
-  max-width: 480px !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35) !important;
-}
-
-@media (max-width: 576px) {
-  .login-card-modern {
-    padding: 26px 18px !important;
-  }
-}
-
-.login-header-section {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 18px;
-  margin-bottom: 22px;
-}
-
-.login-badge-icon,
-.login-lock-icon {
-  width: 70px;
-  height: 70px;
-  margin: 0 auto 12px auto;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
-  border: 1.5px solid rgba(230, 200, 138, 0.38);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-}
-
-.login-lock-icon {
-  color: #ff7b85;
-  background: rgba(255, 77, 94, 0.12);
-  border-color: rgba(255, 77, 94, 0.4);
-}
-
-.login-main-title {
-  font-weight: 700;
-  font-size: 24px;
-  color: #ffffff;
-  margin: 0 0 4px 0;
-}
-
-.login-subtitle {
-  font-size: 14.5px;
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.login-actions-group {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.login-submit-btn {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 11px 20px !important;
-  border-radius: 12px !important;
-  font-weight: 700 !important;
-}
-
-.login-submit-btn i {
-  color: #e6c88a;
-  transform: scaleX(-1);
-}
-
-.login-create-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  width: 100%;
-  padding: 10px 18px;
-  border-radius: 12px;
-  font-size: 15.5px;
-  font-weight: 700;
-  text-decoration: none !important;
-  color: #e6c88a !important;
-  background: rgba(230, 200, 138, 0.1);
-  border: 1px solid rgba(230, 200, 138, 0.32);
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
-}
-
-.login-create-btn:hover {
-  background: #e6c88a;
-  color: #2b2b2b !important;
-  transform: translateY(-2px);
-}
-
-/* فاصل الخيارات */
-.login-divider {
-  position: relative;
-  text-align: center;
-  margin: 22px 0 16px 0;
-}
-
-.login-divider::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.12);
-  z-index: 1;
-}
-
-.login-divider span {
-  position: relative;
-  z-index: 2;
-  padding: 0 12px;
-  font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.6);
-  background-color: #3d3d3d;
-}
-
-/* صف زر الزائر وزر المساعدة */
-.login-secondary-actions {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 10px;
-}
-
-.login-guest-btn,
-.login-help-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.88) !important;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
-}
-
-.login-guest-btn:hover,
-.login-help-btn:hover {
-  color: #ffffff !important;
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.35);
-  transform: translateY(-2px);
-}
-
-.login-help-btn i {
-  color: #e6c88a;
-}
-
-/* بطاقات الشرح داخل نافذة المساعدة */
-.help-modal-box {
-  max-width: 450px;
-}
-
-.help-options-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  text-align: right;
-  margin-top: 12px;
-}
-
-.help-option-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 13px 15px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-right: 3px solid #e6c88a;
-}
-
-.help-opt-icon {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
-  margin-top: 2px;
-}
-
-.help-opt-text strong {
-  display: block;
-  font-size: 15px;
-  color: #e6c88a;
-  margin-bottom: 3px;
-}
-
-.help-opt-text span {
-  display: block;
-  font-size: 13.8px;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-/* ==========================================
-   توافق صفحة تسجيل الدخول ونافذة المساعدة مع الوضع النهاري
-   ========================================== */
+background: #353535;
+color: #ffffff !important;
+border-color: #353535;
+}
+body.light-theme .app-notice-box,
+body.light-theme .other-systems-note {
+background: rgba(156, 114, 37, 0.07);
+border-color: rgba(156, 114, 37, 0.25);
+}
+/* واجهات التسجيل والدخول الحديثة */
+body.light-theme .signup-card-modern,
 body.light-theme .login-card-modern {
-  background-color: #ffffff !important;
-  border-color: rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07) !important;
+background-color: #ffffff !important;
+border-color: rgba(0, 0, 0, 0.08) !important;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07) !important;
 }
-
+body.light-theme .signup-header-section,
 body.light-theme .login-header-section {
-  border-color: rgba(0, 0, 0, 0.1);
+border-color: rgba(0, 0, 0, 0.1);
 }
-
+body.light-theme .signup-badge-icon,
 body.light-theme .login-badge-icon {
-  color: #9c7225;
-  background: rgba(156, 114, 37, 0.1);
-  border-color: rgba(156, 114, 37, 0.32);
+border-color: rgba(156, 114, 37, 0.32);
 }
-
+body.light-theme .signup-main-title,
+body.light-theme .signup-label,
 body.light-theme .login-main-title {
-  color: #1f1f1f;
+color: #1f1f1f;
 }
-
+body.light-theme .signup-subtitle,
 body.light-theme .login-subtitle {
-  color: #666666;
+color: #666666;
 }
-
-body.light-theme .login-submit-btn i,
-body.light-theme .login-help-btn i {
-  color: #9c7225;
+body.light-theme .signup-info-banner {
+background: rgba(156, 114, 37, 0.07);
+border-color: rgba(156, 114, 37, 0.22);
 }
-
+body.light-theme .signup-info-icon {
+background: rgba(156, 114, 37, 0.12);
+border-color: rgba(156, 114, 37, 0.25);
+}
+body.light-theme .signup-info-banner p {
+color: #333333;
+}
+body.light-theme .signup-input {
+background-color: #f8f9fa !important;
+color: #1f1f1f !important;
+border-color: rgba(53, 53, 53, 0.22) !important;
+}
+body.light-theme .signup-input::placeholder {
+color: #888888 !important;
+}
+body.light-theme .signup-input:focus {
+background-color: #ffffff !important;
+box-shadow: 0 0 0 3px rgba(156, 114, 37, 0.12) !important;
+}
+body.light-theme .field-inner-icon {
+color: #777777;
+}
+body.light-theme .signup-consent-note {
+background: rgba(156, 114, 37, 0.08);
+border-color: rgba(156, 114, 37, 0.25);
+}
+body.light-theme .signup-consent-checkbox:hover {
+background: rgba(156, 114, 37, 0.13);
+border-color: rgba(156, 114, 37, 0.4);
+}
+body.light-theme .signup-cancel-btn {
+color: #444444 !important;
+background: rgba(0, 0, 0, 0.04);
+border-color: rgba(0, 0, 0, 0.15);
+}
+body.light-theme .signup-cancel-btn:hover {
+color: #d93848 !important;
+background: rgba(217, 56, 72, 0.08);
+border-color: rgba(217, 56, 72, 0.35);
+}
 body.light-theme .login-create-btn {
-  color: #9c7225 !important;
-  background: rgba(156, 114, 37, 0.09);
-  border-color: rgba(156, 114, 37, 0.32);
+background: rgba(156, 114, 37, 0.09);
+border-color: rgba(156, 114, 37, 0.32);
 }
-
 body.light-theme .login-create-btn:hover {
-  background: #353535;
-  color: #ffffff !important;
-  border-color: #353535;
+background: #353535;
+color: #ffffff !important;
+border-color: #353535;
 }
-
 body.light-theme .login-divider::before {
-  background: rgba(0, 0, 0, 0.1);
+background: rgba(0, 0, 0, 0.1);
 }
-
 body.light-theme .login-divider span {
-  color: #777777;
-  background-color: #ffffff;
+color: #777777;
+background-color: #ffffff;
 }
-
 body.light-theme .login-guest-btn,
 body.light-theme .login-help-btn {
-  color: #2b2b2b !important;
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.14);
+color: #2b2b2b !important;
+background: rgba(0, 0, 0, 0.04);
+border-color: rgba(0, 0, 0, 0.14);
 }
-
 body.light-theme .login-guest-btn:hover,
 body.light-theme .login-help-btn:hover {
-  color: #000000 !important;
-  background: rgba(0, 0, 0, 0.09);
-  border-color: rgba(0, 0, 0, 0.28);
+color: #000000 !important;
+background: rgba(0, 0, 0, 0.09);
+border-color: rgba(0, 0, 0, 0.28);
 }
-
 body.light-theme .help-option-card {
-  background: #f8f9fa;
-  border-color: rgba(0, 0, 0, 0.08);
-  border-right-color: #9c7225;
+background: #f8f9fa;
+border-color: rgba(0, 0, 0, 0.08);
 }
-
-body.light-theme .help-opt-icon {
-  color: #9c7225;
-  background: rgba(156, 114, 37, 0.1);
-}
-
-body.light-theme .help-opt-text strong {
-  color: #9c7225;
-}
-
 body.light-theme .help-opt-text span {
-  color: #444444;
+color: #444444;
 }
-/* ==========================================
-   تثبيت الفوتر في نهاية الصفحة دائماً (أسفل المحتوى)
-   ========================================== */
-body {
-  display: flex !important;
-  flex-direction: column !important;
-  min-height: 100vh !important;
-  padding-bottom: 0 !important;
-}
-
-main {
-  flex: 1 0 auto !important;
-}
-
-footer,
-footer.footerEdit,
-.footerEdit {
-  position: relative !important;
-  bottom: auto !important;
-  margin-top: auto !important;
-  width: 100% !important;
-  flex-shrink: 0 !important;
-}
-
-/* ضبط موضع زر الصعود للأعلى ليكون أنيقاً في الزاوية */
-#myBtn {
-  bottom: 25px !important;
-}
-
-    /* ==========================================
-       6. توافق الصفحة مع الوضع النهاري (body.light-theme)
-       ========================================== */
-    body.light-theme {
-      --main-dark: #f4f5f7;
-      --main-light: #2b2b2b;
-      background-color: #f4f5f7 !important;
-      color: #2b2b2b !important;
-    }
-
-    body.light-theme .page-loader {
-      background-color: rgba(244, 245, 247, 0.94) !important;
-      color: #1f1f1f !important;
-    }
-
-    body.light-theme .spinner {
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
-    }
-
-    body.light-theme .navbarEdit,
-    body.light-theme footer.footerEdit,
-    body.light-theme .footerEdit {
-      background-color: #ffffff !important;
-      color: #2b2b2b !important;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-    }
-
-    body.light-theme .navHeaderFontStyle {
-      background: none !important;
-      color: #2b2b2b !important;
-      -webkit-text-fill-color: #2b2b2b !important;
-    }
-
-    body.light-theme .navbar-logout-btn {
-      color: #2b2b2b !important;
-      background: rgba(0, 0, 0, 0.04);
-      border-color: rgba(0, 0, 0, 0.15);
-    }
-
-    body.light-theme .alert-light.textPragraph,
-    body.light-theme .textPragraph {
-      background-color: #ffffff !important;
-      color: #2b2b2b !important;
-      border-color: rgba(0, 0, 0, 0.08) !important;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06) !important;
-    }
-
-    body.light-theme .headerAlertPragraph {
-      color: #1f1f1f !important;
-      background: linear-gradient(to left, rgba(0, 0, 0, 0.06) 0%, transparent 100%) !important;
-      box-shadow: inset -3.5px 0 0 #353535 !important;
-    }
-
-    body.light-theme .loginBtn {
-      color: #1f1f1f !important;
-      font-weight: 700 !important;
-      background:
-        linear-gradient(#ffffff, #ffffff) padding-box,
-        conic-gradient(
-          from var(--border-angle),
-          rgba(53, 53, 53, 0.25) 0%,
-          rgba(53, 53, 53, 0.25) 70%,
-          #353535 85%,
-          rgba(53, 53, 53, 0.25) 100%
-        ) border-box !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
-    }
-
-    body.light-theme .loginBtn:hover {
-      background: #353535 !important;
-      color: #ffffff !important;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16) !important;
-    }
-
-    body.light-theme .iconsFooter > i,
-    body.light-theme .iconsFooter > a {
-      color: #444444 !important;
-      border-color: rgba(0, 0, 0, 0.15) !important;
-    }
-    /* ==========================================
-   تنسيق بطاقة تفاصيل التطبيق وزر التحميل
-   ========================================== */
-.headerAlertPragraph {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.android-header-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
-  border: 1px solid rgba(230, 200, 138, 0.3);
-}
-
-.app-specs-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  margin: 22px 0 26px 0;
-}
-
-.app-spec-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-right: 3px solid #e6c88a;
-  transition: transform 0.25s ease, background-color 0.25s ease;
-}
-
-.app-spec-card:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.065);
-}
-
-.app-spec-icon {
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.12);
-  border: 1px solid rgba(230, 200, 138, 0.25);
-}
-
-.app-spec-info {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.4;
-}
-
-.app-spec-title {
-  font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.app-spec-value {
-  font-size: 16.5px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-/* التوافق مع الوضع النهاري */
-body.light-theme .android-header-icon,
-body.light-theme .app-spec-icon {
-  color: #9c7225;
-  background: rgba(156, 114, 37, 0.1);
-  border-color: rgba(156, 114, 37, 0.28);
-}
-
-body.light-theme .app-spec-card {
-  background: #f8f9fa;
-  border-color: rgba(0, 0, 0, 0.08);
-  border-right: 3px solid #9c7225;
-}
-
-body.light-theme .app-spec-card:hover {
-  background: #ffffff;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-}
-
-body.light-theme .app-spec-title {
-  color: #666666;
-}
-
-body.light-theme .app-spec-value {
-  color: #1f1f1f;
-}
-/* ==========================================
-   تنويه الأنظمة الأخرى (Windows / macOS / iOS)
-   ========================================== */
-.other-systems-note {
-  margin-top: 26px;
-  padding: 15px 20px;
-  border-radius: 12px;
-  background: rgba(230, 200, 138, 0.08);
-  border: 1px solid rgba(230, 200, 138, 0.25);
-  border-right: 3.5px solid #e6c88a;
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  font-size: 15.5px;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.other-systems-icon {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  color: #e6c88a;
-  background: rgba(230, 200, 138, 0.14);
-  margin-top: 2px;
-}
-
-.other-systems-title {
-  display: block;
-  font-weight: 700;
-  font-size: 16px;
-  color: #e6c88a;
-  margin-bottom: 3px;
-}
-
-.systems-icons-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 5px;
-  color: #ffffff;
-  opacity: 0.9;
-}
-
-/* التوافق مع الوضع النهاري */
-body.light-theme .other-systems-note {
-  background: rgba(156, 114, 37, 0.07);
-  border-color: rgba(156, 114, 37, 0.25);
-  border-right: 3.5px solid #9c7225;
-  color: #333333;
-}
-
-body.light-theme .other-systems-icon {
-  color: #9c7225;
-  background: rgba(156, 114, 37, 0.12);
-}
-
-body.light-theme .other-systems-title {
-  color: #9c7225;
-}
-
-body.light-theme .systems-icons-inline {
-  color: #1f1f1f;
-}
-    .loginBtn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-width: 190px;
-      padding: 11px 30px;
-      font-size: 18px;
-      font-weight: 700;
-      color: #ffffff !important;
-      text-decoration: none !important;
-      border-radius: 10px;
-      position: relative;
-      border: 1.5px solid transparent !important;
-      background:
-        linear-gradient(var(--main-dark), var(--main-dark)) padding-box,
-        conic-gradient(
-          from var(--border-angle),
-          rgba(255, 255, 255, 0.1) 0%,
-          rgba(255, 255, 255, 0.1) 70%,
-          #ffffff 85%,
-          rgba(255, 255, 255, 0.1) 100%
-        ) border-box !important;
-      animation: metalBorderShine 3.5s linear infinite;
-      transition: transform 0.2s ease, box-shadow 0.25s ease;
-    }
-
-    .loginBtn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
-    }
