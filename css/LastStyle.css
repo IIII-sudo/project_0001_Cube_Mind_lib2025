@@ -630,7 +630,30 @@ border: 1px solid rgba(230, 200, 138, 0.35);
   padding: 15px;
   direction: rtl;
 }
+/* حاوية الجدول المتجاوبة (في حال استخدام Bootstrap) */
+.table-responsive {
+  width: calc(100% - 32px) !important; /* ترك مسافة 16px من كل جانب على الهواتف */
+  max-width: 1140px !important;        /* توحيد العرض الأقصى على الشاشات الكبيرة */
+  margin: 15px auto !important;        /* توسيط الجدول في منتصف الشاشة */
+}
 
+/* الجداول بالهوية الداكنة */
+.table {
+  direction: rtl !important;
+  width: calc(100% - 32px) !important; /* منع التصاق الجدول بحواف الشاشة */
+  max-width: 1140px !important;        /* عرض مريح ومتناسق مع باقي عناصر الصفحة */
+  margin: 15px auto !important;        /* توسيط تلقائي */
+  color: rgba(255, 255, 255, 0.9) !important;
+  background-color: transparent !important;
+  border-collapse: separate !important;
+  border-spacing: 0 8px !important;
+}
+
+/* إلغاء الهامش المزدوج إذا كان الجدول بداخل .table-responsive */
+.table-responsive > .table {
+  width: 100% !important;
+  margin: 0 !important;
+}
 /* ==========================================
    5. البطاقات النصية وعناوينها (.textPragraph)
    ========================================== */
