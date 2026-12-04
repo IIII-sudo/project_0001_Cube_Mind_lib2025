@@ -1098,118 +1098,71 @@ function showLoginHelpModal() {
         overlay.classList.add("show");
     });
 }
+// // ==========================================
+// // 13. فتح روابط MediaFire داخل التطبيق مع شريط علوي للعودة (بدون زر رجوع الهاتف)
+// // ==========================================
+// (function () {
+//     function initMediafireWrapper() {
+//         document.addEventListener("click", function (e) {
+//             const clickedBtn = e.target.closest(".table .btn, .table a, .tableLink, [data-bs-target='#exampleModal2']");
+//             if (!clickedBtn) return;
+
+//             let targetUrl = clickedBtn.getAttribute("href");
+//             if (!targetUrl || targetUrl === "#") {
+//                 const innerLink = clickedBtn.querySelector("a[href]");
+//                 if (innerLink) targetUrl = innerLink.getAttribute("href");
+//             }
+//             if (!targetUrl && clickedBtn.getAttribute("onclick")) {
+//                 const match = clickedBtn.getAttribute("onclick").match(/['"](https?:\/\/[^'"]+|[^'"]+\.pdf[^'"]*)['"]/i);
+//                 if (match) targetUrl = match[1];
+//             }
+
+//             if (!targetUrl || targetUrl.startsWith("#") || targetUrl.startsWith("javascript:")) return;
+
+//             e.preventDefault();
+//             e.stopPropagation();
+//             e.stopImmediatePropagation();
+
+//             if (typeof closeWaitModal === "function") closeWaitModal();
+
+//             const row = clickedBtn.closest("tr");
+//             const bookTitle = row ? row.querySelector("td:nth-child(2)")?.textContent.trim() : "موسوعة الفن التشكيلي";
+//             const currentReturnUrl = window.location.href;
+
+//             // إنشاء صفحة تحتوي على شريط عودة علوي + فتح الرابط في نافذة منبثقة أو تحويل مباشر
+//             // محاولة الفتح في نافذة تطبيقية فرعية مع شريط تحكم
+//             const popupWin = window.open(targetUrl, "_blank", "location=yes,toolbar=yes,closebuttoncaption=إغلاق وعودة");
+            
+//             // إذا منع تطبيق الأندرويد النوافذ المنبثقة (window.open)، نستخدم التحويل الذكي مع زر عائم
+//             if (!popupWin || popupWin.closed || typeof popupWin.closed === "undefined") {
+//                 window.location.href = targetUrl;
+//             }
+//         }, true);
+//     }
+
+//     if (document.body) {
+//         initMediafireWrapper();
+//     } else {
+//         document.addEventListener("DOMContentLoaded", initMediafireWrapper);
+//     }
+// })();
 // ==========================================
-// 13. عارض الملفات والروابط المدمج الشامل
+// 13. إجبار روابط التحميل على الفتح في متصفح الهاتف (Chrome)
 // ==========================================
 (function () {
- function initInAppViewer() {
- if (document.getElementById("inAppViewerOverlay")) return;
+    document.addEventListener("click", function (e) {
+        const link = e.target.closest("a[href*='mediafire.com'], .table a, .table .btn");
+        if (!link) return;
 
- const viewerHTML = `
- <div id="inAppViewerOverlay" class="in-app-viewer-overlay">
- <div class="in-app-viewer-header">
- <span id="inAppViewerTitle" class="in-app-viewer-title">عرض المحتوى</span>
- <div class="in-app-viewer-controls">
- <a id="inAppExternalBtn" href="#" target="_blank" class="viewer-action-btn" title="فتح في المتصفح">
- <i class="fa-solid fa-arrow-up-right-from-square"></i>
- </a>
- <button type="button" id="closeInAppViewerBtn" class="viewer-close-btn">
- <i class="fa-solid fa-xmark"></i>
- <span>إغلاق وعودة</span>
- </button>
- </div>
- </div>
- <div class="in-app-viewer-body">
- <div id="viewerSpinner" class="viewer-spinner">
- <div class="spinner-border" role="status"></div>
- <span>جاري تحميل المحتوى...</span>
- </div>
- <iframe id="inAppViewerFrame" src="" frameborder="0" allowfullscreen></iframe>
- </div>
- </div>
- `;
- document.body.insertAdjacentHTML("beforeend", viewerHTML);
+        const url = link.getAttribute("href") || link.querySelector("a")?.getAttribute("href");
+        if (!url || !url.startsWith("http")) return;
 
- const overlay = document.getElementById("inAppViewerOverlay");
- const iframe = document.getElementById("inAppViewerFrame");
- const titleEl = document.getElementById("inAppViewerTitle");
- const externalBtn = document.getElementById("inAppExternalBtn");
- const closeBtn = document.getElementById("closeInAppViewerBtn");
- const spinner = document.getElementById("viewerSpinner");
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof closeWaitModal === "function") closeWaitModal();
 
- function openViewer(url, titleText) {
- if (!url || url === "#") return;
- if (typeof closeWaitModal === "function") closeWaitModal();
-
- titleEl.textContent = titleText || "موسوعة الفن التشكيلي";
- externalBtn.href = url;
- spinner.style.display = "flex";
- iframe.style.opacity = "0";
-
- let embedUrl = url;
- if (url.includes("://google.com")) {
- embedUrl = url.replace(/\/view.*$/, "/preview").replace(/\/edit.*$/, "/preview");
- }
-
- iframe.src = embedUrl;
- overlay.classList.add("show");
- document.body.style.overflow = "hidden";
- history.pushState({ inAppViewerOpen: true }, "");
- }
-
- function closeViewer(fromPopState = false) {
- if (!overlay.classList.contains("show")) return;
- overlay.classList.remove("show");
- document.body.style.overflow = "auto";
- setTimeout(() => { iframe.src = ""; }, 300);
-
- if (!fromPopState && history.state && history.state.inAppViewerOpen) {
- history.back();
- }
- }
-
- iframe.addEventListener("load", () => {
- spinner.style.display = "none";
- iframe.style.opacity = "1";
- });
-
- closeBtn.addEventListener("click", () => closeViewer(false));
-
- window.addEventListener("popstate", () => {
- if (overlay.classList.contains("show")) closeViewer(true);
- });
-
- // التقاط أي ضغطة داخل الجدول أو أزرار التحميل (capture = true لتجاوز أي أحداث أخرى)
- document.addEventListener("click", function (e) {
- const clickedBtn = e.target.closest(".table .btn, .table a, .tableLink, [data-bs-target='#exampleModal2']");
- if (!clickedBtn) return;
-
- // البحث عن الرابط سواء كان في العنصر نفسه أو بداخله أو في الـ onclick
- let targetUrl = clickedBtn.getAttribute("href");
- if (!targetUrl || targetUrl === "#") {
- const innerLink = clickedBtn.querySelector("a[href]");
- if (innerLink) targetUrl = innerLink.getAttribute("href");
- }
- if (!targetUrl && clickedBtn.getAttribute("onclick")) {
- const match = clickedBtn.getAttribute("onclick").match(/['"](https?:\/\/[^'"]+|[^'"]+\.pdf[^'"]*)['"]/i);
- if (match) targetUrl = match[1];
- }
-
- if (!targetUrl || targetUrl.startsWith("#") || targetUrl.startsWith("javascript:")) return;
-
- e.preventDefault();
- e.stopPropagation();
-
- const row = clickedBtn.closest("tr");
- const bookTitle = row ? row.querySelector("td:nth-child(2)")?.textContent.trim() : "عرض الكتاب";
-
- openViewer(targetUrl, bookTitle);
- }, true);
- }
-
- if (document.body) {
- initInAppViewer();
- } else {
- document.addEventListener("DOMContentLoaded", initInAppViewer);
- }
+        // إرسال الرابط مباشرة لمتصفح Chrome في أندرويد
+        const noProtocol = url.replace(/^https?:\/\//i, "");
+        window.location.href = `intent://${noProtocol}#Intent;scheme=https;package=com.android.chrome;end`;
+    }, true);
 })();
