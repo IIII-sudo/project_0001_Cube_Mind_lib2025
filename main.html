@@ -89,126 +89,135 @@
 
 
 
-<!-- البطاقة الإحصائية لمحتويات المكتبة -->
-<div class="alert alert-light textPragraph" role="alert">
-  <div class="stats-header-bar">
-    <h4 class="headerAlertPragraph mb-0"><strong>◄ إحصائيات محتويات المكتبة:</strong></h4>
-    <span class="last-update-badge" id="lastUpdateDate">
-      <i class="fa-regular fa-calendar-check"></i> آخر تحديث: <b dir="ltr">2026 / 12 / 02</b>
-    </span>
+<!-- البطاقة الإحصائية لمحتويات المكتبة (قابلة للطي) -->
+<details class="alert alert-light textPragraph collapsible-card" role="alert">
+  <summary class="collapsible-card-summary">
+    <div class="stats-header-bar mb-0">
+      <h4 class="headerAlertPragraph mb-0"><strong>◄ إحصائيات محتويات المكتبة:</strong></h4>
+      <span class="last-update-badge" id="lastUpdateDate">
+        <i class="fa-regular fa-calendar-check"></i> آخر تحديث: <b dir="ltr">2026 / 12 / 02</b>
+      </span>
+    </div>
+    <span class="card-toggle-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+  </summary>
+
+  <div class="collapsible-card-body">
+    <div class="library-stats-grid mt-3">
+      <!-- الكتب -->
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+        <div class="stat-details">
+          <span class="stat-number" id="statBooksCount">0</span>
+          <span class="stat-label">الكتب</span>
+        </div>
+      </div>
+
+      <!-- الأبحاث -->
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-microscope"></i></div>
+        <div class="stat-details">
+          <span class="stat-number" id="statResearchCount">0</span>
+          <span class="stat-label">الأبحاث</span>
+        </div>
+      </div>
+
+      <!-- الدراسات -->
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="stat-details">
+          <span class="stat-number" id="statStudiesCount">0</span>
+          <span class="stat-label">الدراسات</span>
+        </div>
+      </div>
+
+      <!-- المحاضرات -->
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <div class="stat-details">
+          <span class="stat-number" id="statLecturesCount">0</span>
+          <span class="stat-label">المحاضرات</span>
+        </div>
+      </div>
+
+      <!-- المتفرقات (مجلات ومقالات) -->
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-newspaper"></i></div>
+        <div class="stat-details">
+          <span class="stat-number" id="statMiscCount">0</span>
+          <span class="stat-label">المتفرقات</span>
+        </div>
+      </div>
+
+      <!-- الإجمالي الكلي -->
+      <div class="stat-card total-stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="stat-details">
+          <span class="stat-number" id="statTotalCount">0</span>
+          <span class="stat-label">إجمالي المحتويات</span>
+        </div>
+      </div>
+    </div>
   </div>
+</details>
+<!-- بطاقة تحميل التطبيق (قابلة للطي) -->
+<details class="alert alert-light textPragraph collapsible-card" role="alert">
+  <summary class="collapsible-card-summary">
+    <div class="headerAlertPragraph mb-0">
+      <span class="android-header-icon">
+        <i class="fa-brands fa-android"></i>
+      </span>
+      <strong>أنظمة التشغيل - أندرويد:</strong>
+    </div>
+    <span class="card-toggle-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+  </summary>
 
-  <div class="library-stats-grid mt-3">
-    <!-- الكتب -->
-    <div class="stat-card">
-      <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
-      <div class="stat-details">
-        <span class="stat-number" id="statBooksCount">0</span>
-        <span class="stat-label">الكتب</span>
+  <div class="collapsible-card-body">
+    <p class="mt-3">
+      للحصول على تطبيق الموسوعة المخصص لأجهزة الأندرويد وتصفح كافة الأقسام والكتب بسهولة، يرجى مراجعة متطلبات التشغيل ثم الضغط على زر التحميل:
+    </p>
+
+    <!-- بطاقات تفاصيل الإصدار والتوافق -->
+    <div class="app-specs-grid">
+      <div class="app-spec-card">
+        <div class="app-spec-icon">
+          <i class="fa-solid fa-code-branch"></i>
+        </div>
+        <div class="app-spec-info">
+          <span class="app-spec-title">رقم إصدار التطبيق</span>
+          <span class="app-spec-value" dir="ltr">v2.0</span>
+        </div>
+      </div>
+
+      <div class="app-spec-card">
+        <div class="app-spec-icon">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+        </div>
+        <div class="app-spec-info">
+          <span class="app-spec-title">إصدارات الأندرويد المدعومة</span>
+          <span class="app-spec-value">Android 7.0 فأحدث</span>
+        </div>
       </div>
     </div>
 
-    <!-- الأبحاث -->
-    <div class="stat-card">
-      <div class="stat-icon"><i class="fa-solid fa-microscope"></i></div>
-      <div class="stat-details">
-        <span class="stat-number" id="statResearchCount">0</span>
-        <span class="stat-label">الأبحاث</span>
-      </div>
+    <div class="text-center mt-3">
+      <a href="https://github.com/IIII-sudo/EFA/releases/download/v2.0/EAF_v2_0.apk" class="loginBtn" download>تحميل</a>
     </div>
 
-    <!-- الدراسات -->
-    <div class="stat-card">
-      <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
-      <div class="stat-details">
-        <span class="stat-number" id="statStudiesCount">0</span>
-        <span class="stat-label">الدراسات</span>
+    <!-- تنويه الأنظمة الأخرى -->
+    <div class="other-systems-note">
+      <div class="other-systems-icon">
+        <i class="fa-solid fa-circle-info"></i>
       </div>
-    </div>
-
-    <!-- المحاضرات -->
-    <div class="stat-card">
-      <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-      <div class="stat-details">
-        <span class="stat-number" id="statLecturesCount">0</span>
-        <span class="stat-label">المحاضرات</span>
-      </div>
-    </div>
-
-    <!-- المتفرقات (مجلات ومقالات) -->
-    <div class="stat-card">
-      <div class="stat-icon"><i class="fa-solid fa-newspaper"></i></div>
-      <div class="stat-details">
-        <span class="stat-number" id="statMiscCount">0</span>
-        <span class="stat-label">المتفرقات</span>
-      </div>
-    </div>
-
-    <!-- الإجمالي الكلي -->
-    <div class="stat-card total-stat-card">
-      <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
-      <div class="stat-details">
-        <span class="stat-number" id="statTotalCount">0</span>
-        <span class="stat-label">إجمالي المحتويات</span>
+      <div>
+        <span class="other-systems-title">تنويه بخصوص أنظمة التشغيل الأخرى:</span>
+        لا يتوفر حالياً تطبيق مخصص لأنظمة التشغيل الأخرى مثل
+        <strong>Windows</strong> و <strong>macOS</strong> و <strong>iOS</strong>،
+        ونعمل حالياً على تطوير إصدارات مخصصة لها في المستقبل القريب.
       </div>
     </div>
   </div>
-</div>
+</details>
 
-    <div class="alert alert-light textPragraph" role="alert">
-      <div class="headerAlertPragraph">
-        <span class="android-header-icon">
-          <i class="fa-brands fa-android"></i>
-        </span>
-        <strong>أنظمة التشغيل - أندرويد:</strong>
-      </div>
-
-      <p>
-        للحصول على تطبيق الموسوعة المخصص لأجهزة الأندرويد وتصفح كافة الأقسام والكتب بسهولة، يرجى مراجعة متطلبات التشغيل ثم الضغط على زر التحميل:
-      </p>
-
-      <!-- بطاقات تفاصيل الإصدار والتوافق -->
-      <div class="app-specs-grid">
-        <div class="app-spec-card">
-          <div class="app-spec-icon">
-            <i class="fa-solid fa-code-branch"></i>
-          </div>
-          <div class="app-spec-info">
-            <span class="app-spec-title">رقم إصدار التطبيق</span>
-            <span class="app-spec-value" dir="ltr">v2.0</span>
-          </div>
-        </div>
-
-        <div class="app-spec-card">
-          <div class="app-spec-icon">
-            <i class="fa-solid fa-mobile-screen-button"></i>
-          </div>
-          <div class="app-spec-info">
-            <span class="app-spec-title">إصدارات الأندرويد المدعومة</span>
-            <span class="app-spec-value">Android 7.0 فأحدث</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="text-center mt-3">
-        <!-- ضع رابط تحميل التطبيق APK مكان علامة # -->
-        <a href="https://github.com/IIII-sudo/EFA/releases/download/v2.0/EAF_v2_0.apk" class="loginBtn" download>تحميل</a>
-      </div>
-
-      <!-- تنويه الأنظمة الأخرى -->
-      <div class="other-systems-note">
-        <div class="other-systems-icon">
-          <i class="fa-solid fa-circle-info"></i>
-        </div>
-        <div>
-          <span class="other-systems-title">تنويه بخصوص أنظمة التشغيل الأخرى:</span>
-          لا يتوفر حالياً تطبيق مخصص لأنظمة التشغيل الأخرى مثل
-          <strong>Windows</strong> و <strong>macOS</strong> و <strong>iOS</strong>
-,
-          ونعمل حالياً على تطوير إصدارات مخصصة لها في المستقبل القريب.
-        </div>
-      </div>
-    </div>
 <button onclick="topFunction()" id="myBtn" title="Go to top" class="fa-solid fa-bookmark" aria-hidden="true"></button>
 
       <!--القائمة الرئيسية-->

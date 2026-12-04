@@ -885,6 +885,18 @@ main > *:last-child,
 .textPragraph a:hover {
   color: #ffffff !important;
 }
+/* إخفاء السهم الافتراضي لوسم details داخل البطاقات القابلة للطي */
+summary.collapsible-card-summary {
+  list-style: none !important;
+}
+
+summary.collapsible-card-summary::-webkit-details-marker,
+summary.collapsible-card-summary::marker,
+summary.collapsible-card-summary::before,
+summary.collapsible-card-summary::after {
+  display: none !important;
+  content: none !important;
+}
 
 /* ==========================================
    6. الأزرار واللمعان المعدني وزر الصعود للأعلى
