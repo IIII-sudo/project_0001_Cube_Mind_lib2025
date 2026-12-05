@@ -1076,56 +1076,93 @@ border-radius: 10px;
 transform: translateY(-2px);
 box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
 }
+/* ==========================================
+   زر الصعود للأعلى باللون الذهبي الأنيق (ثابت وبدون تأثيرات زائدة)
+   ========================================== */
 #myBtn {
-margin-bottom: 20px;
-display: none;
-position: fixed;
-bottom: 55px !important;
-left: 20px;
-z-index: 99;
-width: 42px;
-height: 42px;
-font-size: 25px;
-line-height: 40px;
-padding: 0;
-border-radius: 50%;
-outline: none;
-cursor: pointer;
-color: rgba(255, 255, 255, 0.85) !important;
-border: 1.5px solid transparent !important;
-background:
-linear-gradient(#3f3f3f, #3f3f3f) padding-box,
-conic-gradient(
-from var(--border-angle),
-rgba(255, 255, 255, 0.12) 0%,
-rgba(255, 255, 255, 0.12) 68%,
-#ffffff 85%,
-rgba(255, 255, 255, 0.12) 100%
-) border-box !important;
-animation: metalBorderShine 3.5s linear infinite;
-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+  margin-bottom: 20px;
+  display: none;
+  position: fixed;
+  bottom: 55px !important;
+  left: 20px;
+  z-index: 99;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  line-height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  outline: none;
+  cursor: pointer;
+  color: #232323 !important;
+  background: linear-gradient(135deg, #f0d79e 0%, #d4af63 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 6px 18px rgba(230, 200, 138, 0.32) !important;
+  animation: none !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease !important;
 }
+
 #myBtn::before {
-display: block;
-width: 100%;
-height: 100%;
-text-align: center;
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  animation: none !important;
 }
+
 #myBtn:hover {
-color: #ffffff !important;
-background:
-linear-gradient(#4a4a4a, #4a4a4a) padding-box,
-conic-gradient(
-from var(--border-angle),
-rgba(255, 255, 255, 0.2) 0%,
-rgba(255, 255, 255, 0.2) 65%,
-#ffffff 85%,
-rgba(255, 255, 255, 0.2) 100%
-) border-box !important;
-transform: translateY(-3px);
-box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transform: translateY(-3px) !important;
+  filter: brightness(1.06);
+  box-shadow: 0 8px 24px rgba(230, 200, 138, 0.48) !important;
 }
+/* ==========================================
+   تأثير الرنين الذهبي النابض لزر الصعود (#myBtn)
+   ========================================== */
+#myBtn {
+  overflow: visible !important;
+}
+
+#myBtn::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-gold);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  animation: goldScrollBtnRing 2.6s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+@keyframes goldScrollBtnRing {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.78;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+/* التوافق مع الوضع النهاري */
+body.light-theme #myBtn {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #b5862e 0%, #8e661d 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 6px 16px rgba(156, 114, 37, 0.3) !important;
+}
+
+body.light-theme #myBtn:hover {
+  transform: translateY(-3px) !important;
+  filter: brightness(1.08);
+  box-shadow: 0 8px 22px rgba(156, 114, 37, 0.42) !important;
+}
+
 /* ==========================================
    7. واجهة تسجيل الدخول والحقول والتنبيهات
    ========================================== */
@@ -3102,33 +3139,7 @@ body.light-theme .loginForm input:focus {
 border-color: #353535 !important;
 box-shadow: 0 0 0 3px rgba(53, 53, 53, 0.12) !important;
 }
-body.light-theme #myBtn {
-color: #353535 !important;
-border: 1.5px solid transparent !important;
-background:
-linear-gradient(#ffffff, #ffffff) padding-box,
-conic-gradient(
-from var(--border-angle),
-rgba(53, 53, 53, 0.2) 0%,
-rgba(53, 53, 53, 0.2) 68%,
-#353535 85%,
-rgba(53, 53, 53, 0.2) 100%
-) border-box !important;
-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-body.light-theme #myBtn:hover {
-color: #000000 !important;
-background:
-linear-gradient(#f4f5f7, #f4f5f7) padding-box,
-conic-gradient(
-from var(--border-angle),
-rgba(53, 53, 53, 0.3) 0%,
-rgba(53, 53, 53, 0.3) 65%,
-#000000 85%,
-rgba(53, 53, 53, 0.3) 100%
-) border-box !important;
-box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
-}
+
 /* شاشة الانتظار ومودال التحميل في الوضع النهاري */
 body.light-theme .page-loader {
 background-color: rgba(244, 245, 247, 0.94) !important;
