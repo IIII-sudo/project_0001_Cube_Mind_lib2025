@@ -3765,3 +3765,268 @@ body.light-theme .app-gold-dl-btn {
   background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
   box-shadow: 0 6px 18px rgba(29, 78, 216, 0.28);
 }
+/* ==========================================
+   منع تمرير الصفحة في الخلفية عند فتح القائمة الجانبية (Offcanvas)
+   ========================================== */
+body.offcanvas-open,
+html:has(body.offcanvas-open),
+body:has(.offcanvas.show),
+html:has(.offcanvas.show) {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+/* منع انتقال التمرير من داخل القائمة الجانبية إلى الصفحة الخلفية في الهواتف */
+.offcanvas,
+.offcanvas-body {
+  overscroll-behavior: contain !important;
+}
+/* ==========================================
+   تطوير تصميم تبويبات (الصفحة الرئيسية والأرشيف) بحركة عصرية
+   ========================================== */
+.nav-tabs {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 6px !important;
+  margin: 18px auto 12px auto !important;
+  border-bottom: none !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  direction: rtl !important;
+}
+
+/* توسيط حاوية التبويبات في الصفحة */
+ul.nav.nav-tabs {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-tabs .nav-item {
+  margin: 0 !important;
+}
+
+.nav-tabs .nav-link {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  padding: 10px 24px !important;
+  border-radius: 12px !important;
+  border: 1px solid transparent !important;
+  font-family: "El Messiri", serif !important;
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  background: transparent !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  overflow: hidden !important;
+}
+
+/* إضافة أيقونة تلقائية لطيفة بجانب النص دون تعديل HTML */
+.nav-tabs .nav-item:first-child .nav-link::before {
+  content: "\f015"; /* أيقونة الرئيسية */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 15px;
+  color: var(--accent-gold);
+  transition: transform 0.3s ease;
+}
+
+.nav-tabs .nav-item:last-child .nav-link::before {
+  content: "\f187"; /* أيقونة الأرشيف */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 15px;
+  color: var(--accent-gold);
+  transition: transform 0.3s ease;
+}
+
+/* تأثير التحويم اللطيف */
+.nav-tabs .nav-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  transform: translateY(-1px);
+}
+
+.nav-tabs .nav-link:hover::before {
+  transform: scale(1.15);
+}
+
+/* حالة التبويب النشط (المُختار) */
+.nav-tabs .nav-link.active {
+  color: var(--accent-gold) !important;
+  background: linear-gradient(145deg, rgba(230, 200, 138, 0.16) 0%, rgba(230, 200, 138, 0.06) 100%) !important;
+  border-color: rgba(230, 200, 138, 0.4) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* خط إضاءة ذهبي سفلي ناعم تحت التبويب النشط */
+.nav-tabs .nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px var(--accent-gold);
+}
+
+/* التوافق مع الوضع النهاري */
+body.light-theme .nav-tabs {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-theme .nav-tabs .nav-link {
+  color: #555555 !important;
+}
+
+body.light-theme .nav-tabs .nav-link:hover {
+  color: #1f1f1f !important;
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-theme .nav-tabs .nav-link.active {
+  color: var(--accent-gold) !important;
+  background: rgba(156, 114, 37, 0.1) !important;
+  border-color: rgba(156, 114, 37, 0.35) !important;
+  box-shadow: 0 4px 12px rgba(156, 114, 37, 0.12) !important;
+}
+/* ==========================================
+   تبويبات (الصفحة الرئيسية والأرشيف) بإطار علوي مفتوح من الأسفل وحركة ناعمة
+   ========================================== */
+.nav-tabs,
+ul.nav.nav-tabs {
+  position: relative !important;
+  left: auto !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important; /* يبدأ من اليمين في RTL */
+  width: 100% !important;
+  max-width: 720px !important;
+  margin: 22px auto 18px auto !important;
+  padding: 0 18px !important;
+  gap: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  direction: rtl !important;
+}
+
+.nav-tabs .nav-item {
+  margin-bottom: -1.5px !important; /* ليلتحم التبويب النشط مع الخط السفلي المفتوح */
+}
+
+.nav-tabs .nav-link {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  padding: 11px 24px !important;
+  border-radius: 14px 14px 0 0 !important; /* زوايا علوية ناعمة ومفتوحة من الأسفل */
+  border: 1.5px solid transparent !important;
+  border-bottom: none !important;
+  font-family: "El Messiri", serif !important;
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  color: rgba(255, 255, 255, 0.68) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease !important;
+}
+
+/* الأيقونات اللطيفة بجانب النص */
+.nav-tabs .nav-item:first-child .nav-link::before {
+  content: "\f015";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 14.5px;
+  color: var(--accent-gold);
+  opacity: 0.75;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-tabs .nav-item:last-child .nav-link::before {
+  content: "\f187";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 14.5px;
+  color: var(--accent-gold);
+  opacity: 0.75;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* حركة لطيفة عند تمرير المؤشر */
+.nav-tabs .nav-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  transform: translateY(-2px);
+}
+
+.nav-tabs .nav-link:hover::before {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+/* التبويب النشط: إطار علوي وجانبي ناعم ومفتوح تماماً من الأسفل على خلفية الصفحة */
+.nav-tabs .nav-link.active {
+  color: var(--accent-gold) !important;
+  background-color: var(--main-dark) !important;
+  border-color: rgba(230, 200, 138, 0.35) !important;
+  border-bottom: 2px solid var(--main-dark) !important; /* يخفي الخط السفلي ليبدو مفتوحاً */
+  transform: translateY(0) !important;
+}
+
+.nav-tabs .nav-link.active::before {
+  opacity: 1;
+}
+
+/* خط توهج ذهبي علوي ناعم على حافة التبويب النشط */
+.nav-tabs .nav-link.active::after {
+  content: "";
+  position: absolute;
+  top: -1.5px;
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(230, 200, 138, 0.6);
+}
+
+/* ==========================================
+   التوافق مع الوضع النهاري
+   ========================================== */
+body.light-theme .nav-tabs,
+body.light-theme ul.nav.nav-tabs {
+  border-bottom-color: rgba(0, 0, 0, 0.14) !important;
+}
+
+body.light-theme .nav-tabs .nav-link {
+  color: #555555 !important;
+}
+
+body.light-theme .nav-tabs .nav-link:hover {
+  color: #1f1f1f !important;
+  background: rgba(0, 0, 0, 0.03) !important;
+}
+
+body.light-theme .nav-tabs .nav-link.active {
+  color: var(--accent-gold) !important;
+  background-color: #f4f5f7 !important;
+  border-color: rgba(156, 114, 37, 0.38) !important;
+  border-bottom: 2px solid #f4f5f7 !important;
+}
