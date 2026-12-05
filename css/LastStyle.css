@@ -4124,3 +4124,10 @@ body.light-theme .nav-tabs .nav-link.active {
   touch-action: manipulation;
   cursor: pointer;
 }
+/* السماح بتمرير القائمة بالكامل من أي نقطة لمس داخلها */
+.offcanvas-body details,
+.offcanvas-body ul,
+.offcanvas-body li,
+.offcanvas-body div {
+  touch-action: pan-y !important;
+}
