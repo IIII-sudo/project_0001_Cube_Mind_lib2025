@@ -831,13 +831,77 @@ function renderInstantResults(results, isAdminMember) {
         `;
     }).join("");
 }
-// 1. دالة تحديث شارة التاريخ (توضع خارج الأحداث)
+// ==========================================
+// 10. حساب وعرض إحصائيات المكتبة وتاريخ التحديث تلقائياً
+// ==========================================
+function animateStatCounter(element, targetValue) {
+    if (!element) return;
+    if (targetValue <= 0) {
+        element.textContent = "0";
+        return;
+    }
+
+    const duration = 800;
+    const startTime = performance.now();
+
+    function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const currentVal = Math.floor(progress * targetValue);
+        element.textContent = currentVal;
+
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        } else {
+            element.textContent = targetValue;
+        }
+    }
+
+    requestAnimationFrame(update);
+}
+
 function refreshUpdateBadgesAndStats() {
+    // 1. تحديث شارة التاريخ
     const lastDate = window.encyclopediaLastUpdate || "2026 / 12 / 05";
     document.querySelectorAll("#lastUpdateDate, .last-update-badge").forEach(el => {
         el.innerHTML = `<i class="fa-regular fa-calendar-check"></i> آخر تحديث: <b dir="ltr">${lastDate}</b>`;
     });
+
+    // 2. حساب أعداد الملفات من search-index.js
+    const allFiles = window.encyclopediaFullIndex || [];
+
+    let booksCount = 0;
+    let researchCount = 0;
+    let studiesCount = 0;
+    let lecturesCount = 0;
+    let miscCount = 0;
+
+    allFiles.forEach(item => {
+        const info = normalizeArabicText(`${item.section} ${item.url}`);
+
+        if (info.includes("ابحاث") || info.includes("research")) {
+            researchCount++;
+        } else if (info.includes("دراسات") || info.includes("stud")) {
+            studiesCount++;
+        } else if (info.includes("محاضرات") || info.includes("lecture")) {
+            lecturesCount++;
+        } else if (info.includes("متفرقات") || info.includes("مجلات") || info.includes("مقالات") || info.includes("magazine") || info.includes("article")) {
+            miscCount++;
+        } else if (info.includes("كتب") || info.includes("book")) {
+            booksCount++;
+        }
+    });
+
+    const totalCount = booksCount + researchCount + studiesCount + lecturesCount + miscCount;
+
+    animateStatCounter(document.getElementById("statBooksCount"), booksCount);
+    animateStatCounter(document.getElementById("statResearchCount"), researchCount);
+    animateStatCounter(document.getElementById("statStudiesCount"), studiesCount);
+    animateStatCounter(document.getElementById("statLecturesCount"), lecturesCount);
+    animateStatCounter(document.getElementById("statMiscCount"), miscCount);
+    animateStatCounter(document.getElementById("statTotalCount"), totalCount);
 }
+
 
 // 2. ربط أزرار الشريط السريع (QR - الإحصائيات - تحميل التطبيق)
 document.addEventListener("DOMContentLoaded", function () {
