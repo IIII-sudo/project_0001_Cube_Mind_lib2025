@@ -831,76 +831,66 @@ function renderInstantResults(results, isAdminMember) {
         `;
     }).join("");
 }
-// ==========================================
-// 10. حساب وعرض إحصائيات المكتبة تلقائياً
-// ==========================================
-function animateStatCounter(element, targetValue) {
-    if (!element) return;
-    if (targetValue <= 0) {
-        element.textContent = "0";
-        return;
-    }
-
-    const duration = 900;
-    const startTime = performance.now();
-
-    function update(currentTime) {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const currentVal = Math.floor(progress * targetValue);
-        element.textContent = currentVal;
-
-        if (progress < 1) {
-            requestAnimationFrame(update);
-        } else {
-            element.textContent = targetValue;
-        }
-    }
-
-    requestAnimationFrame(update);
+// 1. دالة تحديث شارة التاريخ (توضع خارج الأحداث)
+function refreshUpdateBadgesAndStats() {
+    const lastDate = window.encyclopediaLastUpdate || "2026 / 12 / 05";
+    document.querySelectorAll("#lastUpdateDate, .last-update-badge").forEach(el => {
+        el.innerHTML = `<i class="fa-regular fa-calendar-check"></i> آخر تحديث: <b dir="ltr">${lastDate}</b>`;
+    });
 }
 
+// 2. ربط أزرار الشريط السريع (QR - الإحصائيات - تحميل التطبيق)
 document.addEventListener("DOMContentLoaded", function () {
-    const updateEl = document.getElementById("lastUpdateDate");
-    if (updateEl && window.encyclopediaLastUpdate) {
-        updateEl.innerHTML = `<i class="fa-regular fa-calendar-check"></i> آخر تحديث: <b dir="ltr">${window.encyclopediaLastUpdate}</b>`;
+    refreshUpdateBadgesAndStats();
+
+    const qrBtn = document.getElementById("qrShareBtn");
+    const statsBtn = document.getElementById("openStatsModalBtn");
+    const appBtn = document.getElementById("openAppModalBtn");
+
+    const statsModal = document.getElementById("customStatsModal");
+    const appModal = document.getElementById("customAppModal");
+
+    // زر الباركود
+    if (qrBtn) {
+        qrBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            openQrShareModal();
+        });
     }
 
-    const booksEl = document.getElementById("statBooksCount");
-    if (!booksEl) return;
+    // زر إحصائيات الموسوعة
+    if (statsBtn && statsModal) {
+        statsBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            refreshUpdateBadgesAndStats(); // <-- تُستدعى هنا عند الضغط على الزر
+            statsModal.classList.add("show");
+        });
+    }
 
-    const allFiles = window.encyclopediaFullIndex || [];
+    // زر تحميل التطبيق
+    if (appBtn && appModal) {
+        appBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            appModal.classList.add("show");
+        });
+    }
 
-    let booksCount = 0;
-    let researchCount = 0;
-    let studiesCount = 0;
-    let lecturesCount = 0;
-    let miscCount = 0;
-
-    allFiles.forEach(item => {
-        const info = normalizeArabicText(`${item.section} ${item.url}`);
-
-        if (info.includes("ابحاث") || info.includes("research")) {
-            researchCount++;
-        } else if (info.includes("دراسات") || info.includes("stud")) {
-            studiesCount++;
-        } else if (info.includes("محاضرات") || info.includes("lecture")) {
-            lecturesCount++;
-        } else if (info.includes("متفرقات") || info.includes("مجلات") || info.includes("مقالات") || info.includes("magazine") || info.includes("article")) {
-            miscCount++;
-        } else if (info.includes("كتب") || info.includes("book")) {
-            booksCount++;
-        }
+    // إغلاق النوافذ عند الضغط على زر "إغلاق" أو خارج الصندوق
+    document.querySelectorAll(".close-custom-modal").forEach(btn => {
+        btn.addEventListener("click", function () {
+            const overlay = this.closest(".welcome-modal-overlay");
+            if (overlay) overlay.classList.remove("show");
+        });
     });
 
-    const totalCount = booksCount + researchCount + studiesCount + lecturesCount + miscCount;
-
-    animateStatCounter(document.getElementById("statBooksCount"), booksCount);
-    animateStatCounter(document.getElementById("statResearchCount"), researchCount);
-    animateStatCounter(document.getElementById("statStudiesCount"), studiesCount);
-    animateStatCounter(document.getElementById("statLecturesCount"), lecturesCount);
-    animateStatCounter(document.getElementById("statMiscCount"), miscCount);
-    animateStatCounter(document.getElementById("statTotalCount"), totalCount);
+    [statsModal, appModal].forEach(modal => {
+        if (!modal) return;
+        modal.addEventListener("click", function (e) {
+            if (e.target === modal) {
+                modal.classList.remove("show");
+            }
+        });
+    });
 });
 
 // ==========================================
@@ -1098,3 +1088,107 @@ function showLoginHelpModal() {
         overlay.classList.add("show");
     });
 }
+// ==========================================
+// نافذة مشاركة التطبيق عبر الباركود (تعمل بضغطة واحدة)
+// ==========================================
+function openQrShareModal() {
+    let overlay = document.getElementById("customQrShareModal");
+
+    if (!overlay) {
+        const appUrl = encodeURIComponent("https://github.io");
+        const qrImageUrl = `https://qrserver.com{appUrl}`;
+
+        overlay = document.createElement("div");
+        overlay.id = "customQrShareModal";
+        overlay.className = "welcome-modal-overlay";
+        overlay.innerHTML = `
+            <div class="welcome-modal-box" role="dialog" aria-modal="true">
+                <div class="welcome-modal-icon">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <h4 class="welcome-modal-title">امسح الكود لمشاركة التطبيق</h4>
+                <p class="welcome-modal-text">
+                    وجّه كاميرا الهاتف نحو الرمز أدناه لفتح رابط <strong>موسوعة الفن التشكيلي</strong> ومشاركته بسهولة.
+                </p>
+
+                <div class="qr-code-frame">
+                    <img src="icon/qr.png" alt="باركود مشاركة التطبيق" loading="eager">
+                </div>
+
+                <div class="welcome-modal-actions">
+                    <button type="button" id="closeQrShareBtn" class="welcome-ok-btn">
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+
+        // إجبار المتصفح على تطبيق الحركة من الضغطة الأولى
+        void overlay.offsetWidth;
+
+        document.getElementById("closeQrShareBtn").addEventListener("click", () => {
+            overlay.classList.remove("show");
+        });
+
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) {
+                overlay.classList.remove("show");
+            }
+        });
+    }
+
+    overlay.classList.add("show");
+}
+// ==========================================
+// ربط أزرار الشريط السريع (QR - الإحصائيات - تحميل التطبيق)
+// ==========================================
+document.addEventListener("DOMContentLoaded", function () {
+    const qrBtn = document.getElementById("qrShareBtn");
+    const statsBtn = document.getElementById("openStatsModalBtn");
+    const appBtn = document.getElementById("openAppModalBtn");
+
+    const statsModal = document.getElementById("customStatsModal");
+    const appModal = document.getElementById("customAppModal");
+
+    // 1. زر الباركود
+    if (qrBtn) {
+        qrBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            openQrShareModal();
+        });
+    }
+
+    // 2. زر إحصائيات الموسوعة
+    if (statsBtn && statsModal) {
+        statsBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            statsModal.classList.add("show");
+        });
+    }
+
+    // 3. زر تحميل التطبيق
+    if (appBtn && appModal) {
+        appBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            appModal.classList.add("show");
+        });
+    }
+
+    // إغلاق النوافذ عند الضغط على زر "إغلاق" أو خارج الصندوق
+    document.querySelectorAll(".close-custom-modal").forEach(btn => {
+        btn.addEventListener("click", function () {
+            const overlay = this.closest(".welcome-modal-overlay");
+            if (overlay) overlay.classList.remove("show");
+        });
+    });
+
+    [statsModal, appModal].forEach(modal => {
+        if (!modal) return;
+        modal.addEventListener("click", function (e) {
+            if (e.target === modal) {
+                modal.classList.remove("show");
+            }
+        });
+    });
+});

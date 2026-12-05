@@ -50,21 +50,16 @@
     ذاكرتُكَ المعرفيةُ ونافذتُكَ على الفنّ
   </p>
 </div>
-
-
-      <ul dir="rtl" class="nav nav-tabs">        
+                  <ul dir="rtl" class="nav nav-tabs">        
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="main.html"><h6>الصفحة الرئيسية </h6></a>
+          <a class="nav-link active" aria-current="page" href="main.html"><h6>الصفحة الرئيسية</h6></a>
         </li>
         <li class="nav-item bar">
           <a class="nav-link" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
             <h6>الأرشيف</h6>
           </a>
         </li>
-
-        </li>
       </ul>
-            
 <div class="alert alert-light textPragraph" role="alert" id="setNightMood">
   <h4 class="headerAlertPragraph"><strong>◄ ابحث في محتويات موسوعة الفن التشكيلي:</strong></h4>
 
@@ -89,135 +84,27 @@
     <div id="encyclopediaSearchResults" class="search-results-dropdown"></div>
   </div>
 </div>
+<!-- شريط الأزرار التفاعلية الثلاثة فوق بطاقة البحث -->
+<div class="quick-tools-bar">
+  <!-- 1. زر مشاركة التطبيق (QR) -->
+  <button type="button" id="qrShareBtn" class="tool-pulse-btn" title="مشاركة التطبيق عبر الباركود">
+    <span class="btn-pulse-ring"></span>
+    <i class="fa-solid fa-qrcode"></i>
+  </button>
 
+  <!-- 2. زر إحصاء الموسوعة -->
+  <button type="button" id="openStatsModalBtn" class="tool-pulse-btn" title="إحصائيات محتويات المكتبة">
+    <span class="btn-pulse-ring"></span>
+    <i class="fa-solid fa-chart-pie"></i>
+  </button>
 
+  <!-- 3. زر حمل التطبيق -->
+  <button type="button" id="openAppModalBtn" class="tool-pulse-btn" title="تحميل تطبيق الأندرويد">
+    <span class="btn-pulse-ring"></span>
+    <i class="fa-brands fa-android"></i>
+  </button>
+</div>
 
-<!-- البطاقة الإحصائية لمحتويات المكتبة (قابلة للطي) -->
-<details class="alert alert-light textPragraph collapsible-card" role="alert">
-  <summary class="collapsible-card-summary">
-    <div class="stats-header-bar mb-0">
-      <h4 class="headerAlertPragraph mb-0"><strong>◄ إحصائيات محتويات المكتبة:</strong></h4>
-      <span class="last-update-badge" id="lastUpdateDate">
-        <i class="fa-regular fa-calendar-check"></i> آخر تحديث: <b dir="ltr">2026 / 12 / 02</b>
-      </span>
-    </div>
-  </summary>
-
-  <div class="collapsible-card-body">
-    <div class="library-stats-grid mt-3">
-      <!-- الكتب -->
-      <div class="stat-card">
-        <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
-        <div class="stat-details">
-          <span class="stat-number" id="statBooksCount">0</span>
-          <span class="stat-label">الكتب</span>
-        </div>
-      </div>
-
-      <!-- الأبحاث -->
-      <div class="stat-card">
-        <div class="stat-icon"><i class="fa-solid fa-microscope"></i></div>
-        <div class="stat-details">
-          <span class="stat-number" id="statResearchCount">0</span>
-          <span class="stat-label">الأبحاث</span>
-        </div>
-      </div>
-
-      <!-- الدراسات -->
-      <div class="stat-card">
-        <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
-        <div class="stat-details">
-          <span class="stat-number" id="statStudiesCount">0</span>
-          <span class="stat-label">الدراسات</span>
-        </div>
-      </div>
-
-      <!-- المحاضرات -->
-      <div class="stat-card">
-        <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-        <div class="stat-details">
-          <span class="stat-number" id="statLecturesCount">0</span>
-          <span class="stat-label">المحاضرات</span>
-        </div>
-      </div>
-
-      <!-- المتفرقات (مجلات ومقالات) -->
-      <div class="stat-card">
-        <div class="stat-icon"><i class="fa-solid fa-newspaper"></i></div>
-        <div class="stat-details">
-          <span class="stat-number" id="statMiscCount">0</span>
-          <span class="stat-label">المتفرقات</span>
-        </div>
-      </div>
-
-      <!-- الإجمالي الكلي -->
-      <div class="stat-card total-stat-card">
-        <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
-        <div class="stat-details">
-          <span class="stat-number" id="statTotalCount">0</span>
-          <span class="stat-label">إجمالي المحتويات</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</details>
-<!-- بطاقة تحميل التطبيق (قابلة للطي) -->
-<details class="alert alert-light textPragraph collapsible-card" role="alert">
-  <summary class="collapsible-card-summary">
-    <div class="headerAlertPragraph mb-0">
-      <span class="android-header-icon">
-        <i class="fa-brands fa-android"></i>
-      </span>
-      <strong>تحميل التطبيق:</strong>
-    </div>
-  </summary>
-
-  <div class="collapsible-card-body">
-    <p class="mt-3">
-      للحصول على تطبيق الموسوعة المخصص لأجهزة الأندرويد وتصفح كافة الأقسام والكتب بسهولة، يرجى مراجعة متطلبات التشغيل ثم الضغط على زر التحميل:
-    </p>
-
-    <!-- بطاقات تفاصيل الإصدار والتوافق -->
-    <div class="app-specs-grid">
-      <div class="app-spec-card">
-        <div class="app-spec-icon">
-          <i class="fa-solid fa-code-branch"></i>
-        </div>
-        <div class="app-spec-info">
-          <span class="app-spec-title">رقم إصدار التطبيق</span>
-          <span class="app-spec-value" dir="ltr">v2.0</span>
-        </div>
-      </div>
-
-      <div class="app-spec-card">
-        <div class="app-spec-icon">
-          <i class="fa-solid fa-mobile-screen-button"></i>
-        </div>
-        <div class="app-spec-info">
-          <span class="app-spec-title">إصدارات الأندرويد المدعومة</span>
-          <span class="app-spec-value">Android 7.0 فأحدث</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="text-center mt-3">
-      <a href="#" class="loginBtn" download>تحميل</a>
-    </div>
-
-    <!-- تنويه الأنظمة الأخرى -->
-    <div class="other-systems-note">
-      <div class="other-systems-icon">
-        <i class="fa-solid fa-circle-info"></i>
-      </div>
-      <div>
-        <span class="other-systems-title">تنويه بخصوص أنظمة التشغيل الأخرى:</span>
-        لا يتوفر حالياً تطبيق مخصص لأنظمة التشغيل الأخرى مثل
-        <strong>Windows</strong> و <strong>macOS</strong> و <strong>iOS</strong>،
-        ونعمل حالياً على تطوير إصدارات مخصصة لها في المستقبل القريب.
-      </div>
-    </div>
-  </div>
-</details>
 
 <button onclick="topFunction()" id="myBtn" title="Go to top" class="fa-solid fa-bookmark" aria-hidden="true"></button>
 
@@ -725,6 +612,109 @@
            <span id="year" onload="getFullYear()"></span>  © جميع الحقوق محفوظة | موسوعة الفن التشكيلي
         </div>
       </footer>
+      <!-- 1. النافذة المنبثقة لإحصائيات الموسوعة -->
+<div id="customStatsModal" class="welcome-modal-overlay">
+  <div class="welcome-modal-box stats-popup-box" role="dialog" aria-modal="true">
+    <div class="welcome-modal-icon">
+      <i class="fa-solid fa-chart-pie"></i>
+    </div>
+    <h4 class="welcome-modal-title">إحصائيات محتويات المكتبة</h4>
+    <div class="mb-3">
+      <span id="lastUpdateDate" class="last-update-badge"></span>
+    </div>
+
+    <div class="library-stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+        <div class="stat-details">
+          <span class="stat-number" id="statBooksCount">0</span>
+          <span class="stat-label">الكتب</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-microscope"></i></div>
+        <div class="stat-details">
+          <span class="stat-number" id="statResearchCount">0</span>
+          <span class="stat-label">الأبحاث</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="stat-details">
+          <span class="stat-number" id="statStudiesCount">0</span>
+          <span class="stat-label">الدراسات</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <div class="stat-details">
+          <span class="stat-number" id="statLecturesCount">0</span>
+          <span class="stat-label">المحاضرات</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-newspaper"></i></div>
+        <div class="stat-details">
+          <span class="stat-number" id="statMiscCount">0</span>
+          <span class="stat-label">المتفرقات</span>
+        </div>
+      </div>
+
+      <div class="stat-card total-stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="stat-details">
+          <span class="stat-number" id="statTotalCount">0</span>
+          <span class="stat-label">إجمالي المحتويات</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="welcome-modal-actions mt-4">
+      <button type="button" class="welcome-ok-btn close-custom-modal">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- النافذة المنبثقة الأنيقة لتحميل التطبيق -->
+<div id="customAppModal" class="welcome-modal-overlay">
+  <div class="welcome-modal-box app-compact-modal" role="dialog" aria-modal="true">
+    <div class="welcome-modal-icon">
+      <i class="fa-brands fa-android"></i>
+    </div>
+    <h4 class="welcome-modal-title">تطبيق الموسوعة للأندرويد</h4>
+    <p class="welcome-modal-text">
+      تصفّح كافة أقسام وكتب الموسوعة بسهولة على هاتفك.
+    </p>
+
+    <div class="app-compact-specs">
+      <div class="spec-pill">
+        <i class="fa-solid fa-code-branch"></i>
+        <span>الإصدار: <b dir="ltr">v2.0</b></span>
+      </div>
+      <div class="spec-pill">
+        <i class="fa-brands fa-android"></i>
+        <span>النظام: <b dir="ltr">Android 7.0+</b></span>
+      </div>
+    </div>
+
+    <div class="welcome-modal-actions">
+      <!-- استبدل # برابط ملف APK الخاص بك -->
+      <a href="#" class="app-gold-dl-btn">
+        <i class="fa-solid fa-download"></i>
+        <span>تحميل التطبيق (APK)</span>
+      </a>
+      <button type="button" class="welcome-ok-btn close-custom-modal">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+
+
+
       <!--واجهة تحميل الصفحة-->
      <script src="search-index.js"></script>
     <script src="js/LastJs.js?v=2"></script>
