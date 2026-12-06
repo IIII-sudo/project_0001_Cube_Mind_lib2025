@@ -942,21 +942,22 @@ color: #ffffff !important;
 
 .table-responsive {
   width: calc(100% - 32px) !important;
-  max-width: 1140px !important;
-  margin: 15px auto 10px auto !important;
+  max-width: 720px !important; /* توحيد العرض مع البطاقات العلوية */
+  margin: 15px auto 25px auto !important;
   padding-bottom: 0 !important;
 }
+
 
 .table {
   direction: rtl !important;
   width: calc(100% - 32px) !important;
-  max-width: 1140px !important;
-  margin: 15px auto 10px auto !important;
+  max-width: 720px !important;
+  margin: 15px auto 25px auto !important;
   padding-bottom: 0 !important;
-  color: rgba(255, 255, 255, 0.9) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
   background-color: transparent !important;
   border-collapse: separate !important;
-  border-spacing: 0 8px !important;
+  border-spacing: 0 10px !important; /* مسافة مريحة بين الصفوف */
 }
 
 .table-responsive > .table {
@@ -964,73 +965,118 @@ color: #ffffff !important;
   margin: 0 !important;
 }
 
+/* رأس الجدول */
 .table thead th {
-  background-color: rgba(255, 255, 255, 0.06) !important;
-  color: #ffffff !important;
+  background: linear-gradient(135deg, rgba(230, 200, 138, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+  color: var(--accent-gold) !important;
   font-weight: 700 !important;
+  font-size: 16px !important;
   padding: 14px 18px !important;
-  border: none !important;
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.2) !important;
+  border-top: 1px solid rgba(230, 200, 138, 0.25) !important;
+  border-bottom: 2px solid var(--accent-gold) !important;
 }
 
 .table thead th:first-child {
-  border-top-right-radius: 12px;
-  border-bottom-right-radius: 12px;
+  border-right: 1px solid rgba(230, 200, 138, 0.25) !important;
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+  text-align: center;
+  width: 85px;
 }
 
 .table thead th:last-child {
-  border-top-left-radius: 12px;
-  border-bottom-left-radius: 12px;
+  border-left: 1px solid rgba(230, 200, 138, 0.25) !important;
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+  text-align: center;
+  width: 135px;
 }
 
+/* صفوف الجدول كبطاقات مستقلة */
 .table tbody tr {
-  background-color: #3c3c3c !important;
-  transition: background-color 0.2s ease;
+  background: linear-gradient(160deg, #404040 0%, #373737 100%) !important;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.18) !important;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease !important;
 }
 
 .table tbody tr:hover {
-  background-color: #454545 !important;
+  transform: translateY(-2px);
+  background: linear-gradient(160deg, #464646 0%, #3d3d3d 100%) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28) !important;
 }
 
 .table > :not(caption) > * > * {
   background-color: transparent !important;
-  color: rgba(255, 255, 255, 0.92) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
   padding: 14px 18px !important;
   vertical-align: middle !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  transition: border-color 0.22s ease;
+}
+.table tbody tr:hover > td {
+  border-top-color: rgba(230, 200, 138, 0.35) !important;
+  border-bottom-color: rgba(230, 200, 138, 0.35) !important;
 }
 
+/* عمود الترقيم (الأول) */
 .table tbody tr td:first-child {
-  border-right: 3px solid rgba(255, 255, 255, 0.45) !important;
-  border-top-right-radius: 10px;
-  border-bottom-right-radius: 10px;
-  font-weight: 700;
+  border-right: 3.5px solid var(--accent-gold) !important;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 16px;
   color: var(--accent-gold) !important;
 }
 
+/* عمود العنوان (الوسط) */
+.table tbody tr td:nth-child(2) {
+  font-weight: 600;
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+
+/* عمود التحميل (الأخير) */
 .table tbody tr td:last-child {
-  border-left: 1px solid rgba(255, 255, 255, 0.06) !important;
-  border-top-left-radius: 10px;
-  border-bottom-left-radius: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
   text-align: center;
 }
 
+.table tbody tr:hover td:last-child {
+  border-left-color: rgba(230, 200, 138, 0.35) !important;
+}
+
+/* زر التحميل الفاخر */
 .table .btn,
 .table .btn-dark,
 .table .btn-secondary {
-  display: inline-block;
-  padding: 7px 22px !important;
-  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 7px 20px !important;
+  border-radius: 10px !important;
   font-size: 14.5px !important;
-  font-weight: 600 !important;
-  color: #ffffff !important;
+  font-weight: 700 !important;
+  color: var(--accent-gold) !important;
+  background: var(--accent-gold-bg) !important;
+  border: 1px solid var(--accent-gold-border) !important;
   text-decoration: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  background-color: #353535 !important;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.25s ease !important;
 }
-
+/* إضافة أيقونة تحميل تلقائية بجانب النص */
+.table .btn::before,
+.table .btn-dark::before,
+.table .btn-secondary::before {
+  content: "\f019";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 13px;
+}
 .tableLink,
 .table .btn > a {
   display: inline-block;
@@ -1045,25 +1091,38 @@ color: #ffffff !important;
 .table .btn:hover,
 .table .btn-dark:hover,
 .table .btn-secondary:hover {
-  background-color: #ffffff !important;
-  color: var(--main-dark) !important;
-  border-color: #ffffff !important;
+  background: var(--accent-gold) !important;
+  color: #262626 !important;
+  border-color: var(--accent-gold) !important;
+  transform: scale(1.04);
+  box-shadow: 0 6px 16px rgba(230, 200, 138, 0.35) !important;
 }
 
+/* ==========================================================================
+   تحسين جمالي لشريط المسار وبطاقة "عن المحتوى" (الوضع الليلي)
+   ========================================================================== */
+
+/* 1. شريط المسار العلوي */
 .headerCatygoryName {
   direction: rtl;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   width: calc(100% - 32px) !important;
-  max-width: 1140px !important;
-  padding: 12px 20px !important;
-  margin: 25px auto 15px auto !important;
-  border-radius: 12px !important;
+  max-width: 720px !important; /* توحيد العرض مع البطاقة التي أسفله لتناسق بصري أفضل */
+  padding: 14px 22px !important;
+  margin: 24px auto 14px auto !important;
+  border-radius: 14px !important;
   font-weight: 700 !important;
-  font-size: 16.5px !important;
-  color: rgba(255, 255, 255, 0.92) !important;
-  background: linear-gradient(to left, rgba(255, 255, 255, 0.08) 0%, transparent 100%) !important;
-  box-shadow: inset -3.5px 0 0 rgba(255, 255, 255, 0.75);
+  font-size: 16px !important;
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.95) !important;
+  background: linear-gradient(135deg, rgba(230, 200, 138, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+  border: 1px solid rgba(230, 200, 138, 0.25) !important;
+  border-right: 4px solid var(--accent-gold) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
 }
-
 
 .headerCatygoryName > p,
 .headerCatygoryName * {
@@ -1082,19 +1141,39 @@ color: #ffffff !important;
    ------------------------------------------ */
 .alert-light.textPragraph,
 .textPragraph {
+  position: relative;
+  overflow: hidden;
   visibility: visible;
   direction: rtl;
   width: calc(100% - 32px) !important;
   max-width: 720px;
-  background-color: var(--card-bg) !important;
+  background: linear-gradient(160deg, #404040 0%, #373737 100%) !important;
   color: rgba(255, 255, 255, 0.92) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 16px !important;
-  padding: 22px 20px !important;
-  margin: 20px auto !important;
-  font-size: 18.5px;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 18px !important;
+  padding: 24px 26px !important;
+  margin: 14px auto 24px auto !important;
+  font-size: 18px;
   line-height: 2;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28) !important;
+}
+/* خط إضاءة ذهبي علوي ناعم يضفي فخامة على البطاقة */
+.textPragraph::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: linear-gradient(
+    to left,
+    transparent 0%,
+    rgba(230, 200, 138, 0.4) 30%,
+    var(--accent-gold) 50%,
+    rgba(230, 200, 138, 0.4) 70%,
+    transparent 100%
+  );
+  opacity: 0.85;
 }
 
 
@@ -1115,18 +1194,23 @@ color: #ffffff !important;
   box-shadow: inset -3.5px 0 0 rgba(255, 255, 255, 0.75);
 }
 
+/* 3. عنوان "◄ عن المحتوى:" كشارة ذهبية أنيقة */
 .textPragraph .hLine {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 6px 18px !important;
-  margin-top: 8px !important;
-  margin-bottom: 10px !important;
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+  margin-left: 10px !important;
   border-radius: 10px !important;
-  font-size: 19px !important;
-  color: #ffffff !important;
-  background: linear-gradient(to left, rgba(255, 255, 255, 0.07) 0%, transparent 100%) !important;
-  box-shadow: inset -2.5px 0 0 rgba(255, 255, 255, 0.45);
+  font-size: 17.5px !important;
+  font-weight: 700 !important;
+  color: var(--accent-gold) !important;
+  background: var(--accent-gold-bg) !important;
+  border: 1px solid var(--accent-gold-border) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
 }
-
 .headerAlertPragraph strong,
 .textPragraph .hLine strong {
   background: transparent !important;
@@ -1821,13 +1905,36 @@ transition: transform 0.3s ease, box-shadow 0.3s ease;
 transform: scale(1.04);
 box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
-.about-logo-img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-border-radius: 50%;
-display: block;
+.about-logo-ring {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  padding: 5px;
+  overflow: hidden; /* مهم لقص أي زوائد خارج الدائرة */
+  border: 2.5px solid transparent;
+  background:
+    linear-gradient(#353535, #353535) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      rgba(230, 200, 138, 0.2) 0%,
+      rgba(230, 200, 138, 0.2) 65%,
+      #ffffff 85%,
+      rgba(230, 200, 138, 0.2) 100%
+    ) border-box;
+  animation: metalBorderShine 3.8s linear infinite;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.about-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  transform: scale(1.85); /* تكبير الشعار ليملأ حواف الإطار بالكامل */
+}
+
 /* ------------------------------------------
 15. النوافذ المنبثقة (الخروج، الترحيب، الباركود، التطبيق، الإحصائيات)
 ------------------------------------------ */
@@ -3181,6 +3288,28 @@ background: #353535;
 color: #ffffff;
 border-color: #353535;
 }
+body.light-theme .headerCatygoryName {
+  color: #1f1f1f !important;
+  background: linear-gradient(135deg, rgba(124, 45, 18, 0.08) 0%, #ffffff 100%) !important;
+  border: 1px solid rgba(124, 45, 18, 0.25) !important;
+  border-right: 4px solid var(--accent-gold) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-theme .alert-light.textPragraph,
+body.light-theme .textPragraph {
+  background: linear-gradient(160deg, #ffffff 0%, #fafbfc 100%) !important;
+  color: #2b2b2b !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-theme .textPragraph .hLine {
+  color: var(--accent-gold) !important;
+  background: var(--accent-gold-bg) !important;
+  border: 1px solid var(--accent-gold-border) !important;
+  box-shadow: none !important;
+}
 /* ------------------------------------------
 6. البحث، الإحصائيات، المؤسس، وحول الموسوعة
 ------------------------------------------ */
@@ -3646,4 +3775,90 @@ display: none;
 .navbar-logout-btn {
 padding: 8px 11px;
 }
+}
+/* ==========================================================================
+   توافق الجداول مع الوضع النهاري (body.light-theme)
+   ========================================================================== */
+
+body.light-theme .table thead th {
+  background: linear-gradient(135deg, rgba(124, 45, 18, 0.1) 0%, #ffffff 100%) !important;
+  color: var(--accent-gold) !important;
+  border-top-color: rgba(124, 45, 18, 0.25) !important;
+  border-bottom: 2px solid var(--accent-gold) !important;
+}
+
+body.light-theme .table thead th:first-child {
+  border-right-color: rgba(124, 45, 18, 0.25) !important;
+}
+
+body.light-theme .table thead th:last-child {
+  border-left-color: rgba(124, 45, 18, 0.25) !important;
+}
+
+body.light-theme .table tbody tr {
+  background: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-theme .table tbody tr:hover {
+  background: #fcfcfd !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09) !important;
+}
+
+body.light-theme .table > :not(caption) > * > * {
+  color: #2b2b2b !important;
+  border-color: rgba(0, 0, 0, 0.07) !important;
+}
+
+body.light-theme .table tbody tr:hover > td {
+  border-top-color: rgba(124, 45, 18, 0.3) !important;
+  border-bottom-color: rgba(124, 45, 18, 0.3) !important;
+}
+
+body.light-theme .table tbody tr td:first-child {
+  border-right-color: var(--accent-gold) !important;
+  color: var(--accent-gold) !important;
+}
+
+body.light-theme .table tbody tr:hover td:last-child {
+  border-left-color: rgba(124, 45, 18, 0.3) !important;
+}
+
+body.light-theme .table .btn,
+body.light-theme .table .btn-dark,
+body.light-theme .table .btn-secondary {
+  background: var(--accent-gold-bg) !important;
+  color: var(--accent-gold) !important;
+  border: 1px solid var(--accent-gold-border) !important;
+  box-shadow: none !important;
+}
+
+body.light-theme .table .btn:hover,
+body.light-theme .table .btn-dark:hover,
+body.light-theme .table .btn-secondary:hover {
+  background: var(--accent-gold) !important;
+  color: #ffffff !important;
+  border-color: var(--accent-gold) !important;
+  box-shadow: 0 5px 14px rgba(124, 45, 18, 0.25) !important;
+}
+
+/* تحسين عرض الجدول على شاشات الهواتف الصغيرة */
+@media (max-width: 576px) {
+  .table thead th,
+  .table > :not(caption) > * > * {
+    padding: 11px 10px !important;
+    font-size: 14.5px !important;
+  }
+  .table thead th:first-child {
+    width: 60px;
+  }
+  .table thead th:last-child {
+    width: 105px;
+  }
+  .table .btn,
+  .table .btn-dark,
+  .table .btn-secondary {
+    padding: 6px 12px !important;
+    font-size: 13.5px !important;
+  }
 }
